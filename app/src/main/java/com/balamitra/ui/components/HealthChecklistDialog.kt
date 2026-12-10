@@ -1,8 +1,11 @@
 package com.balamitra.ui.components
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -182,6 +185,12 @@ fun HealthChecklistDialog(
         }
     }
 
+    val cameraPermLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) {
+            try { cameraLauncher.launch(null) } catch (_: Throwable) {}
+        }
+    }
+
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
@@ -332,7 +341,13 @@ fun HealthChecklistDialog(
                         Text("Guardian consent obtained for reference photo", fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                     }
                     if (guardianConsent) {
-                        OutlinedButton(onClick = { cameraLauncher.launch(null) }) {
+                        OutlinedButton(onClick = {
+                            if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                                try { cameraLauncher.launch(null) } catch (_: Throwable) {}
+                            } else {
+                                cameraPermLauncher.launch(Manifest.permission.CAMERA)
+                            }
+                        }) {
                             Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(if (capturedBitmap == null) "Capture Clinical Photo" else "Retake Photo ✓", fontSize = 11.5.sp)

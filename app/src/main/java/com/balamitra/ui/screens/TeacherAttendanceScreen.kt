@@ -1,8 +1,11 @@
 package com.balamitra.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -67,11 +70,18 @@ fun TeacherAttendanceScreen(
 ) {
     var enrollTargetChild by remember { mutableStateOf<ChildEntity?>(null) }
     var lastScannedBitmap by remember { mutableStateOf<Bitmap?>(null) }
+    val context = androidx.compose.ui.platform.LocalContext.current
 
     val scanLauncher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { bmp ->
         if (bmp != null) {
             lastScannedBitmap = bmp
             viewModel.runFacialAttendanceRecognition(bmp)
+        }
+    }
+
+    val scanCameraPermLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) {
+            try { scanLauncher.launch(null) } catch (_: Throwable) {}
         }
     }
 
@@ -143,7 +153,13 @@ fun TeacherAttendanceScreen(
                     )
                     Spacer(modifier = Modifier.height(10.dp))
                     Button(
-                        onClick = { scanLauncher.launch(null) },
+                        onClick = {
+                            if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                                try { scanLauncher.launch(null) } catch (_: Throwable) {}
+                            } else {
+                                scanCameraPermLauncher.launch(Manifest.permission.CAMERA)
+                            }
+                        },
                         colors = ButtonDefaults.buttonColors(containerColor = BrandYellowPrimary, contentColor = DeepBlack),
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -276,9 +292,16 @@ private fun EnrollFaceConsentDialog(
     var consent by remember { mutableStateOf(false) }
     var guardianName by remember { mutableStateOf(child.motherName) }
     var captured by remember { mutableStateOf<Bitmap?>(null) }
+    val context = androidx.compose.ui.platform.LocalContext.current
 
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { bmp ->
         if (bmp != null) captured = bmp
+    }
+
+    val enrollCameraPermLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) {
+            try { launcher.launch(null) } catch (_: Throwable) {}
+        }
     }
 
     AlertDialog(
@@ -297,7 +320,16 @@ private fun EnrollFaceConsentDialog(
                     Text("Parental/Guardian biometric consent granted", fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
                 }
                 if (consent) {
-                    Button(onClick = { launcher.launch(null) }, colors = ButtonDefaults.buttonColors(containerColor = BrandYellowPrimary, contentColor = DeepBlack)) {
+                    Button(
+                        onClick = {
+                            if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                                try { launcher.launch(null) } catch (_: Throwable) {}
+                            } else {
+                                enrollCameraPermLauncher.launch(Manifest.permission.CAMERA)
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = BrandYellowPrimary, contentColor = DeepBlack)
+                    ) {
                         Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(if (captured == null) "Capture Child Photo" else "Retake Photo ✓")

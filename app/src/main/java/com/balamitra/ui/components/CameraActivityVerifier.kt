@@ -211,7 +211,11 @@ fun CameraActivityVerifierDialog(
                 for (step in 1..10) {
                     delay(300)
                     val tv = activeTextureView
-                    val bmp = tv?.getBitmap(160, 120)
+                    val bmp = try {
+                        if (tv != null && tv.isAvailable) tv.getBitmap(160, 120) else null
+                    } catch (_: Throwable) {
+                        null
+                    }
                     if (bmp != null) {
                         when (selectedActivityIndex) {
                             0 -> { // Pick the blue ball (act_blue_ball)
@@ -960,10 +964,14 @@ fun RealCameraPreview(
                         private var captureSession: CameraCaptureSession? = null
                         private var bgThread: HandlerThread? = null
                         private var bgHandler: Handler? = null
+                        @Volatile
+                        private var isDestroyed = false
 
                         private fun startBgThread() {
-                            bgThread = HandlerThread("Camera2Background").also { it.start() }
-                            bgHandler = Handler(bgThread?.looper ?: Looper.getMainLooper())
+                            if (bgThread == null) {
+                                bgThread = HandlerThread("Camera2Background").also { it.start() }
+                                bgHandler = Handler(bgThread?.looper ?: Looper.getMainLooper())
+                            }
                         }
 
                         private fun stopBgThread() {
@@ -972,10 +980,11 @@ fun RealCameraPreview(
                                 bgThread?.join(300)
                                 bgThread = null
                                 bgHandler = null
-                            } catch (_: Exception) {}
+                            } catch (_: Throwable) {}
                         }
 
                         override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
+                            isDestroyed = false
                             startBgThread()
                             openCamera(ctx, surface, width, height)
                         }
@@ -983,6 +992,7 @@ fun RealCameraPreview(
                         override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, width: Int, height: Int) {}
 
                         override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
+                            isDestroyed = true
                             closeCamera()
                             stopBgThread()
                             return true
@@ -998,41 +1008,56 @@ fun RealCameraPreview(
                                     chars.get(CameraCharacteristics.LENS_FACING) == CameraCharacteristics.LENS_FACING_BACK
                                 } ?: manager.cameraIdList.firstOrNull() ?: return
 
+                                val chars = manager.getCameraCharacteristics(backCameraId)
+                                val map = chars.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
+                                val previewSize = map?.getOutputSizes(SurfaceTexture::class.java)
+                                    ?.filter { it.width <= 1280 && it.height <= 960 }
+                                    ?.maxByOrNull { it.width * it.height }
+                                    ?: android.util.Size(640, 480)
+
                                 if (ContextCompat.checkSelfPermission(c, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
                                     manager.openCamera(backCameraId, object : CameraDevice.StateCallback() {
                                         override fun onOpened(camera: CameraDevice) {
+                                            if (isDestroyed) {
+                                                try { camera.close() } catch (_: Throwable) {}
+                                                return
+                                            }
                                             cameraDevice = camera
                                             try {
-                                                surface.setDefaultBufferSize(width.coerceAtLeast(640), height.coerceAtLeast(480))
+                                                surface.setDefaultBufferSize(previewSize.width, previewSize.height)
                                                 val previewSurface = Surface(surface)
                                                 val reqBuilder = camera.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW).apply {
                                                     addTarget(previewSurface)
-                                                    set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE)
                                                 }
+                                                @Suppress("DEPRECATION")
                                                 camera.createCaptureSession(listOf(previewSurface), object : CameraCaptureSession.StateCallback() {
                                                     override fun onConfigured(session: CameraCaptureSession) {
+                                                        if (isDestroyed) {
+                                                            try { session.close() } catch (_: Throwable) {}
+                                                            return
+                                                        }
                                                         captureSession = session
                                                         try {
                                                             session.setRepeatingRequest(reqBuilder.build(), null, bgHandler)
-                                                        } catch (_: Exception) {}
+                                                        } catch (_: Throwable) {}
                                                     }
                                                     override fun onConfigureFailed(session: CameraCaptureSession) {}
                                                 }, bgHandler)
-                                            } catch (_: Exception) {}
+                                            } catch (_: Throwable) {}
                                         }
 
                                         override fun onDisconnected(camera: CameraDevice) {
-                                            camera.close()
+                                            try { camera.close() } catch (_: Throwable) {}
                                             cameraDevice = null
                                         }
 
                                         override fun onError(camera: CameraDevice, error: Int) {
-                                            camera.close()
+                                            try { camera.close() } catch (_: Throwable) {}
                                             cameraDevice = null
                                         }
                                     }, bgHandler)
                                 }
-                            } catch (_: Exception) {}
+                            } catch (_: Throwable) {}
                         }
 
                         private fun closeCamera() {
@@ -1041,7 +1066,7 @@ fun RealCameraPreview(
                                 captureSession = null
                                 cameraDevice?.close()
                                 cameraDevice = null
-                            } catch (_: Exception) {}
+                            } catch (_: Throwable) {}
                         }
                     }
                 }
