@@ -12,7 +12,7 @@ BALAMITRA helps bring those observations together, understand them in context an
 
 ## Why we built BALAMITRA
 
-As part of our design process, we visited an Anganwadi centre in Hyderabad and spoke with an Anganwadi worker about her day-to-day workflow.
+As part of our field research and iterative validation, we visited **3 Anganwadi centres and 1 government pre-primary school** and spoke directly with Anganwadi workers and pre-primary teachers about their day-to-day workflows.
 
 We found that workers deal with:
 
@@ -33,13 +33,28 @@ We wanted to build something that supports that work rather than adding another 
 
 ---
 
+## Field Validation & System Stats
+
+| Metric / Capability | Coverage in BALAMITRA |
+| --- | --- |
+| **Field Visits Completed** | **3 Anganwadi centres + 1 government pre-primary school** |
+| **Supported Languages** | **5 languages** (Telugu, Hindi, English, Kannada, Marathi) |
+| **Role-Based Dashboards** | **3 roles** (Anganwadi Worker, Pre-Primary Teacher, Combined Access) |
+| **Age-Wise Child Groups** | **5 categories** (0–6m, 6–12m, 1–3y, 3–6y, 6y+) |
+| **Visual Health Screening Gallery** | **9 Normal vs Refer guides** with automatic PHC/RBSK doctor referral alerts |
+| **Developmental Domains Tracked** | **5 domains** (Cognitive, Language, Physical/Motor, Social/Emotional, Adaptive) |
+| **Offline-First Local Database** | **15 Room SQLite entities** + conflict-safe sync queue |
+| **Biometric & Government Exports** | On-device facial attendance (consent-gated) + Poshan Tracker CSV export |
+
+---
+
 # What BALAMITRA does
 
 ## 1. Voice-based observations
 
-Workers can record observations through voice in:
+Workers can record observations and navigate the app through voice in:
 
-**Telugu | Hindi | English**
+**Telugu | Hindi | English | Kannada | Marathi**
 
 Instead of filling out another form, the worker can describe what she observed naturally.
 
