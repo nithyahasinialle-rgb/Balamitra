@@ -23,10 +23,13 @@ import androidx.compose.material.icons.automirrored.filled.CompareArrows
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Collections
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.LocalHospital
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Restaurant
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -213,20 +216,90 @@ fun ChildStoryScreen(
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1B4F72), contentColor = Color.White),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Text("Health Checklist", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            Text("Health Checklist", fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                         }
+                    }
+
+                    Spacer(modifier = Modifier.height(6.dp))
+                    OutlinedButton(
+                        onClick = { viewModel.openHealthGallery(child) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(10.dp)
+                    ) {
+                        Icon(Icons.Default.Collections, contentDescription = null, modifier = Modifier.size(15.dp), tint = Color(0xFF1B4F72))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Disease & Health Picture Gallery (9 Guides)", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1B4F72))
                     }
 
                     val childChecklists = state.healthChecklists.filter { it.childId == child.id }
                     if (childChecklists.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(8.dp))
                         val latestCheck = childChecklists.first()
-                        Text(
-                            text = "Latest Health Screening: ${latestCheck.outcome.name.replace('_', ' ')} (${latestCheck.referralStatus})",
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = Color(0xFFC0392B)
-                        )
+                        val needsDoctor = latestCheck.outcome != com.balamitra.core.model.HealthScreeningOutcome.NO_CONCERN ||
+                            latestCheck.referralStatus == "PENDING_PHC"
+                        val observedList = listOf(
+                            latestCheck.headSkullSigns,
+                            latestCheck.eyeSigns,
+                            latestCheck.tongueOralSigns,
+                            latestCheck.syndromicFaceSigns,
+                            latestCheck.adenoidFaciesSigns,
+                            latestCheck.otherPhysicalSigns,
+                            latestCheck.nailSigns,
+                            latestCheck.boneLegSigns,
+                            latestCheck.spinalPostureSigns
+                        ).filter { it.isNotBlank() }.joinToString(" • ")
+
+                        if (needsDoctor) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(Color(0xFFFDEDEC))
+                                    .border(1.dp, Color(0xFFE74C3C), RoundedCornerShape(10.dp))
+                                    .padding(10.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(Icons.Default.LocalHospital, contentDescription = null, tint = Color(0xFFC0392B), modifier = Modifier.size(16.dp))
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(
+                                        text = "Doctor Visit Suggested (PHC / RBSK)",
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color(0xFF922B21)
+                                    )
+                                }
+                                if (observedList.isNotBlank()) {
+                                    Text("Observed: $observedList", fontSize = 11.sp, color = Color(0xFF78281F), fontWeight = FontWeight.Medium)
+                                }
+                                if (latestCheck.followUpComments.isNotBlank()) {
+                                    Text(latestCheck.followUpComments, fontSize = 10.5.sp, color = Color(0xFF78281F))
+                                }
+                                val ctx = androidx.compose.ui.platform.LocalContext.current
+                                OutlinedButton(
+                                    onClick = {
+                                        val msg = "Balamitra Doctor Referral for ${child.name}: Observed [$observedList]. ${latestCheck.followUpComments.ifBlank { "Please visit nearest PHC / RBSK / Pediatrician." }}"
+                                        val shareIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                                            type = "text/plain"
+                                            putExtra(android.content.Intent.EXTRA_TEXT, msg)
+                                        }
+                                        ctx.startActivity(android.content.Intent.createChooser(shareIntent, "Share Doctor Referral"))
+                                    },
+                                    shape = RoundedCornerShape(8.dp)
+                                ) {
+                                    Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(14.dp), tint = Color(0xFF922B21))
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text("Share Doctor Advice with Parent", fontSize = 11.sp, color = Color(0xFF922B21), fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        } else {
+                            Text(
+                                text = "Latest Health Screening: No Concerning Signs Observed",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = Color(0xFF27AE60)
+                            )
+                        }
                     }
 
                     Spacer(modifier = Modifier.height(14.dp))

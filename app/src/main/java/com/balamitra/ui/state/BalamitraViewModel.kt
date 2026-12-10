@@ -81,6 +81,8 @@ data class BalamitraUiState(
     val healthChecklists: List<HealthChecklistEntity> = emptyList(),
     val isHealthChecklistDialogOpen: Boolean = false,
     val healthChecklistTargetChild: ChildEntity? = null,
+    val isHealthGalleryOpen: Boolean = false,
+    val healthGalleryTargetChild: ChildEntity? = null,
     val isFamilyProfileDialogOpen: Boolean = false,
     val selectedFamilyProfile: FamilyProfileEntity? = null,
     val faceTemplates: List<FaceTemplateEntity> = emptyList(),
@@ -749,13 +751,31 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
         _uiState.update { it.copy(isHealthChecklistDialogOpen = false) }
     }
 
+    fun openHealthGallery(child: ChildEntity? = null) {
+        _uiState.update {
+            it.copy(
+                healthGalleryTargetChild = child ?: it.selectedChild ?: it.children.firstOrNull(),
+                isHealthGalleryOpen = true
+            )
+        }
+    }
+
+    fun closeHealthGallery() {
+        _uiState.update { it.copy(isHealthGalleryOpen = false) }
+    }
+
     fun saveHealthChecklist(checklist: HealthChecklistEntity) {
         viewModelScope.launch {
             repository.saveHealthChecklist(checklist)
+            val toast = if (checklist.outcome == com.balamitra.core.model.HealthScreeningOutcome.MEDICAL_EVALUATION_RECOMMENDED) {
+                "✓ Doctor Visit Suggested! PHC/RBSK referral saved for ${checklist.childName}."
+            } else {
+                "✓ Health screening saved (${checklist.outcome.name.replace('_', ' ')})"
+            }
             _uiState.update {
                 it.copy(
                     isHealthChecklistDialogOpen = false,
-                    toastMessage = "✓ Health screening saved (${checklist.outcome.name.replace('_', ' ')})"
+                    toastMessage = toast
                 )
             }
         }

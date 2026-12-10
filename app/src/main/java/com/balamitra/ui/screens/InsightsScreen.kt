@@ -738,6 +738,12 @@ fun InsightsScreen(
                             Text("Share Summary", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         }
                     }
+                    OutlinedButton(
+                        onClick = { viewModel.openHealthGallery(null) },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Open Disease & Health Picture Gallery (9 Guides)", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1B4F72))
+                    }
                 }
             }
         }

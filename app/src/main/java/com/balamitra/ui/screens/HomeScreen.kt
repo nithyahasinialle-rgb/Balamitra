@@ -23,6 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Collections
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Restaurant
@@ -299,6 +300,68 @@ fun HomeScreen(
                         fontSize = 10.5.sp,
                         color = Color(0xFF117A65)
                     )
+                }
+            }
+        }
+
+        // Visual Disease & Health Picture Gallery Quick Card
+        item {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = Color(0xFFEBF5FB)),
+                shape = RoundedCornerShape(14.dp),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFAED6F1)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { viewModel.openHealthGallery(null) }
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(12.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(Color(0xFF1B4F72)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Collections,
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Column {
+                            Text(
+                                text = "Disease & Health Picture Gallery",
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFF154360),
+                                fontSize = 13.sp
+                            )
+                            Text(
+                                text = "9 Visual Normal vs Refer Guides • Instant Doctor Referral",
+                                fontSize = 10.5.sp,
+                                color = Color(0xFF2874A6)
+                            )
+                        }
+                    }
+                    Button(
+                        onClick = { viewModel.openHealthGallery(null) },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFF1B4F72),
+                            contentColor = Color.White
+                        ),
+                        shape = RoundedCornerShape(8.dp),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+                    ) {
+                        Text("Open", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    }
                 }
             }
         }

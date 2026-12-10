@@ -30,6 +30,7 @@ import com.balamitra.core.localization.ExtendedStrings
 import com.balamitra.core.model.UserRole
 import com.balamitra.ui.components.FamilyProfileDialog
 import com.balamitra.ui.components.HealthChecklistDialog
+import com.balamitra.ui.components.HealthPictureGalleryDialog
 import com.balamitra.ui.components.UniversalVoiceDialog
 import com.balamitra.ui.screens.MaternalScreen
 import com.balamitra.ui.screens.TeacherAttendanceScreen
@@ -326,6 +327,15 @@ fun BalamitraApp(
                     state = state,
                     viewModel = viewModel,
                     onDismiss = { viewModel.closeHealthChecklist() }
+                )
+            }
+
+            if (state.isHealthGalleryOpen) {
+                HealthPictureGalleryDialog(
+                    initialChild = state.healthGalleryTargetChild,
+                    state = state,
+                    viewModel = viewModel,
+                    onDismiss = { viewModel.closeHealthGallery() }
                 )
             }
 
