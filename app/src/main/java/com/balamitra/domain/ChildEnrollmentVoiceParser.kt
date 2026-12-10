@@ -84,18 +84,8 @@ object ChildEnrollmentVoiceParser {
             "M"
         }
 
-        // 4. Weight Extraction (Kg)
-        var extractedWeight: Double? = null
-        val weightRegex = Regex(
-            """(?:\u0C2C\u0C30\u0C41\u0C35\u0C41|weight|\u0935\u091C\u0928|wt)\s*[:=\-]?\s*(\d{1,2}(?:\.\d{1,2})?)|(\d{1,2}(?:\.\d{1,2})?)\s*(?:\u0C15\u0C3F\u0C32\u0C4B\u0C32\u0C41|\u0C15\u0C47\u0C1C\u0C40\u0C32\u0C41|\u0C15\u0C47\u0C1C\u0C40|kg|kgs|\u0915\u093F\u0932\u094B)""",
-            RegexOption.IGNORE_CASE
-        )
-        val weightMatch = weightRegex.find(clean)
-        if (weightMatch != null) {
-            val numStr = weightMatch.groupValues[1].ifEmpty { weightMatch.groupValues[2] }
-            val w = numStr.toDoubleOrNull()
-            if (w != null && w in 4.0..45.0) extractedWeight = w
-        }
+        // 4. Weight Extraction (Kg) using unified Indic number & unit normalizer
+        val extractedWeight: Double? = com.balamitra.ai.OnDeviceIndicNluEngine.extractWeightKg(clean)
 
         // 5. Height Extraction (Cm)
         var extractedHeight: Double? = null
