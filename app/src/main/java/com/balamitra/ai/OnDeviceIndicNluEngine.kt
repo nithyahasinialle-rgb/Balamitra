@@ -195,7 +195,7 @@ class OnDeviceIndicNluEngine : LLMEngine {
         if (lower.contains("rice") || text.contains("चावल") || text.contains("भात") || text.contains("అన్నం") || text.contains("బియ్యం") || text.contains("ಅನ್ನ")) foods.add("Rice")
         if (lower.contains("dal") || lower.contains("daal") || text.contains("दाल") || text.contains("डाळ") || text.contains("పప్పు") || text.contains("ಬೇಳೆ")) foods.add("Dal")
         if (lower.contains("banana") || text.contains("केला") || text.contains("केळे") || text.contains("అరటిపండు") || text.contains("అరటి") || text.contains("ಬಾಳೆಹಣ್ಣು")) foods.add("Banana")
-        if (lower.contains("egg") || text.contains("अंडा") || text.contains("अंडी") || text.contains("గుడ్డు") || text.contains("కోడిగుడ్డు") || text.contains("ಮೊಟ್ಟೆ")) foods.add("Egg")
+        if (lower.contains("egg") || lower.contains("guddu") || lower.contains("guttu") || lower.contains("gudlu") || text.contains("अंडा") || text.contains("अंडी") || text.contains("గుడ్డు") || text.contains("గుట్టు") || text.contains("గుడ్లు") || text.contains("కోడిగుడ్డు") || text.contains("ಮೊಟ್ಟೆ")) foods.add("Egg")
         if (lower.contains("milk") || text.contains("दूध") || text.contains("పాలు") || text.contains("ಹಾಲು")) foods.add("Milk")
         if (lower.contains("khichdi") || text.contains("खिचड़ी") || text.contains("కిచిడీ") || text.contains("ఖిచ్డీ") || text.contains("ಕಿಚಡಿ")) foods.add("Khichdi")
         if (lower.contains("roti") || lower.contains("chapati") || text.contains("रोटी") || text.contains("पोळी") || text.contains("రొట్టె") || text.contains("చపాతీ")) foods.add("Roti")

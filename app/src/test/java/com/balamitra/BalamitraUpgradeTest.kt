@@ -96,13 +96,14 @@ class BalamitraUpgradeTest {
         assertNull(OnDeviceIndicNluEngine.extractWeightKg("95 cm"))
         assertNull(OnDeviceIndicNluEngine.extractWeightKg("బరువు 2026"))
 
-        // 9. Full NLU + Enrollment parser integration in Telugu
+        // 9. Full NLU + Enrollment parser integration in Telugu (including ASR "గుట్టు" -> Egg)
         val engine = OnDeviceIndicNluEngine()
-        val (draft, _) = engine.extractStructuredObservation("శివ బరువు పదిహేను పాయింట్ ఎనిమిది కిలోలు, అన్నం పప్పు తిన్నాడు", "te")
+        val (draft, _) = engine.extractStructuredObservation("శివ బరువు పదిహేను పాయింట్ ఎనిమిది కిలోలు, అన్నం పప్పు గుట్టు తిన్నాడు", "te")
         assertEquals("Shiva", draft.childName)
         assertEquals(15.8, draft.weightKg!!, 0.01)
         assertTrue(draft.foodsObserved.contains("Rice"))
         assertTrue(draft.foodsObserved.contains("Dal"))
+        assertTrue(draft.foodsObserved.contains("Egg"))
 
         val enrolled = ChildEnrollmentVoiceParser.parse("రాజు వయస్సు 2 సంవత్సరాలు బరువు పదిన్నర కిలోలు")
         assertEquals(10.5, enrolled.weightKg!!, 0.01)
