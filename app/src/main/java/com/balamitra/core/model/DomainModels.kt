@@ -2,10 +2,55 @@ package com.balamitra.core.model
 
 import kotlinx.serialization.Serializable
 
-enum class Language(val code: String, val displayName: String, val nativeName: String) {
-    ENGLISH("en", "English", "English"),
-    HINDI("hi", "Hindi", "हिंदी"),
-    TELUGU("te", "Telugu", "తెలుగు")
+enum class Language(
+    val code: String,
+    val displayName: String,
+    val nativeName: String,
+    val localeTag: String
+) {
+    ENGLISH("en", "English", "English", "en-IN"),
+    HINDI("hi", "Hindi", "हिन्दी", "hi-IN"),
+    TELUGU("te", "Telugu", "తెలుగు", "te-IN"),
+    KANNADA("kn", "Kannada", "ಕನ್ನಡ", "kn-IN"),
+    MARATHI("mr", "Marathi", "मराठी", "mr-IN")
+}
+
+enum class UserRole(val id: String) {
+    ANGANWADI_WORKER("ANGANWADI_WORKER"),
+    PRE_PRIMARY_TEACHER("PRE_PRIMARY_TEACHER"),
+    COMBINED("COMBINED")
+}
+
+enum class AgeCategory(val minMonths: Int, val maxMonths: Int) {
+    INFANT_0_6M(0, 6),
+    INFANT_6_12M(6, 12),
+    TODDLER_1_3Y(12, 36),
+    PRESCHOOL_3_6Y(36, 72),
+    ABOVE_6Y(72, 240);
+
+    companion object {
+        fun fromDob(dobEpochMs: Long, nowMs: Long = System.currentTimeMillis()): AgeCategory {
+            val months = calculateAgeMonths(dobEpochMs, nowMs)
+            return when {
+                months < 6 -> INFANT_0_6M
+                months < 12 -> INFANT_6_12M
+                months < 36 -> TODDLER_1_3Y
+                months <= 72 -> PRESCHOOL_3_6Y
+                else -> ABOVE_6Y
+            }
+        }
+
+        fun calculateAgeMonths(dobEpochMs: Long, nowMs: Long = System.currentTimeMillis()): Int {
+            val diffDays = ((nowMs - dobEpochMs).coerceAtLeast(0L) / 86_400_000L).toInt()
+            return (diffDays / 30.4375).toInt().coerceAtLeast(0)
+        }
+    }
+}
+
+enum class HealthScreeningOutcome {
+    NO_CONCERN,
+    FOLLOW_UP_RECOMMENDED,
+    MEDICAL_EVALUATION_RECOMMENDED
 }
 
 enum class GrowthStatus {

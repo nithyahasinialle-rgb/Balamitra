@@ -111,7 +111,7 @@ object MultiDayNutritionEngine {
                 val recs = listOf("सहजन (मुनगा) की दाल", "उबला अंडा", "ताजा केला / फल")
                 Triple(obs, sug, recs)
             }
-            Language.ENGLISH -> {
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> {
                 val obs = if (dds <= 2) {
                     "Over the past ${summaries.size} days, $childName's meals consisted predominantly of rice and carbohydrates with low dietary protein/iron diversity."
                 } else if (dds <= 3) {

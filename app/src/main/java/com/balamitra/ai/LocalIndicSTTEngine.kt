@@ -30,6 +30,8 @@ class LocalIndicSTTEngine(private val context: Context) : STTEngine {
         val locale = when (language) {
             Language.HINDI -> Locale("hi", "IN")
             Language.TELUGU -> Locale("te", "IN")
+            Language.KANNADA -> Locale("kn", "IN")
+            Language.MARATHI -> Locale("mr", "IN")
             Language.ENGLISH -> Locale("en", "IN")
         }
 
@@ -112,6 +114,8 @@ class LocalIndicSTTEngine(private val context: Context) : STTEngine {
         return when (language) {
             Language.TELUGU -> "రవికి నాలుగు సంవత్సరాలు. ఈరోజు అతని బరువు 12.8 కిలోలు. అన్నం, పప్పు, అరటిపండు తిన్నాడు. రంగులను బాగా గుర్తించాడు, కానీ రెండు సూచనలు వరుసగా పాటించడానికి కొంచెం సహాయం కావాలి."
             Language.HINDI -> "रवि चार साल का है। आज उसका वजन 12.8 किलो है। उसने दाल, चावल और केला खाया। उसने रंगों को सही पहचाना, लेकिन दो निर्देशों का एक साथ पालन करने में मदद चाहिए।"
+            Language.KANNADA -> "ರವಿಗೆ ನಾಲ್ಕು ವರ್ಷ. ಇಂದು ಅವನ ತೂಕ 12.8 ಕೆಜಿ. ಅನ್ನ, ಬೇಳೆ ಮತ್ತು ಬಾಳೆಹಣ್ಣು ತಿಂದಿದ್ದಾನೆ. ಬಣ್ಣಗಳನ್ನು ಗುರುತಿಸಿದನು."
+            Language.MARATHI -> "रवी चार वर्षांचा आहे. आज त्याचे वजन 12.8 किलो आहे. त्याने भात, डाळ आणि केळे खाल्ले. त्याने रंग ओळखले."
             Language.ENGLISH -> "Ravi is four years old. His weight today is 12.8 kilos. He ate rice, dal and banana. He identified colours but needed help following two instructions."
         }
     }

@@ -81,7 +81,7 @@ fun DataUsageMonitorDialog(
                         text = when (lang) {
                             Language.TELUGU -> "డేటా వినియోగం & క్లౌడ్ సింక్"
                             Language.HINDI -> "डेटा उपयोग और क्लाउड सिंक"
-                            Language.ENGLISH -> "Data Monitor & Cloud Sync"
+                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Data Monitor & Cloud Sync"
                         },
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,

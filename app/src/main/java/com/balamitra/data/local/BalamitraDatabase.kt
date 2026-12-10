@@ -18,9 +18,16 @@ import kotlinx.coroutines.launch
         ActivityEntity::class,
         ActivityAttemptEntity::class,
         MaterialInventoryEntity::class,
-        WorkerOverrideLogEntity::class
+        WorkerOverrideLogEntity::class,
+        FamilyProfileEntity::class,
+        PregnantWomanEntity::class,
+        PostnatalWomanEntity::class,
+        HealthChecklistEntity::class,
+        FaceTemplateEntity::class,
+        AttendanceRecordEntity::class,
+        SyncQueueEntity::class
     ],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 abstract class BalamitraDatabase : RoomDatabase() {
@@ -30,6 +37,11 @@ abstract class BalamitraDatabase : RoomDatabase() {
     abstract fun activityAttemptDao(): ActivityAttemptDao
     abstract fun materialDao(): MaterialDao
     abstract fun workerOverrideDao(): WorkerOverrideDao
+    abstract fun familyDao(): FamilyDao
+    abstract fun maternalDao(): MaternalDao
+    abstract fun healthChecklistDao(): HealthChecklistDao
+    abstract fun biometricAttendanceDao(): BiometricAttendanceDao
+    abstract fun syncQueueDao(): SyncQueueDao
 
     companion object {
         @Volatile
@@ -48,22 +60,31 @@ abstract class BalamitraDatabase : RoomDatabase() {
                         super.onOpen(db)
                         CoroutineScope(Dispatchers.IO).launch {
                             val database = getInstance(context)
-                            database.childDao().insertChildren(SeedData.children)
+                            database.childDao().insertChildren(SeedData.children + ExtendedSeedData.extraAgeCategoryChildren)
                             database.activityDao().insertActivities(SeedData.activities)
                             database.materialDao().insertMaterials(SeedData.materials)
+                            database.familyDao().insertFamilies(ExtendedSeedData.families)
+                            database.maternalDao().insertPregnantWomen(ExtendedSeedData.pregnantWomen)
+                            database.maternalDao().insertPostnatalWomen(ExtendedSeedData.postnatalWomen)
                         }
                     }
                     override fun onCreate(db: SupportSQLiteDatabase) {
                         super.onCreate(db)
                         CoroutineScope(Dispatchers.IO).launch {
                             val database = getInstance(context)
-                            database.childDao().insertChildren(SeedData.children)
+                            database.childDao().insertChildren(SeedData.children + ExtendedSeedData.extraAgeCategoryChildren)
                             database.observationDao().insertGrowths(SeedData.growthObservations)
                             database.observationDao().insertNutritions(SeedData.nutritionObservations)
                             database.observationDao().insertDevelopments(SeedData.developmentObservations)
                             database.activityDao().insertActivities(SeedData.activities)
                             database.activityAttemptDao().insertAttempts(SeedData.activityAttempts)
                             database.materialDao().insertMaterials(SeedData.materials)
+                            database.familyDao().insertFamilies(ExtendedSeedData.families)
+                            database.maternalDao().insertPregnantWomen(ExtendedSeedData.pregnantWomen)
+                            database.maternalDao().insertPostnatalWomen(ExtendedSeedData.postnatalWomen)
+                            ExtendedSeedData.healthChecklists.forEach {
+                                database.healthChecklistDao().insertChecklist(it)
+                            }
                         }
                     }
                 }).build()

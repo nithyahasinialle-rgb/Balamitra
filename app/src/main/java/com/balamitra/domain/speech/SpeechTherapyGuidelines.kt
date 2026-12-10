@@ -122,7 +122,7 @@ object SpeechTherapyGuidelines {
                     parentGuidance = "प्रतिदिन रात को छोटी कहानियां सुनाएं और बच्चे से अपने शब्दों में दोहराने को कहें।"
                 )
             }
-            Language.ENGLISH -> when {
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> when {
                 ageYears <= 2 -> SpeechTherapyReferralGuideline(
                     ageYears = ageYears,
                     whenToReferSummary = "Speech-Language Pathology (SLP) screening is recommended if an 18-24 month child uses fewer than 6 words or does not orient to their name.",

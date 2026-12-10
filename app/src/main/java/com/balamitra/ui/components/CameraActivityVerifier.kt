@@ -300,17 +300,17 @@ fun CameraActivityVerifierDialog(
                     0 -> when (language) {
                         Language.TELUGU -> "❌ నీలం బంతి కెమెరాలో కనిపించలేదు. బ్లూ పిక్సెల్స్: ${String.format(java.util.Locale.US, "%.1f", maxMetric)}% (కనిష్టంగా 2.0% ఉండాలి). దయచేసి నీలం రంగు బంతిని కెమెరా ముందు ఉంచండి."
                         Language.HINDI -> "❌ नीली गेंद कैमरे में नहीं दिखी। नीला रंग: ${String.format(java.util.Locale.US, "%.1f", maxMetric)}% (न्यूनतम 2.0% आवश्यक)। कृपया नीली गेंद को कैमरे के सामने रखें।"
-                        Language.ENGLISH -> "❌ Blue ball not detected in camera frame. Blue chroma: ${String.format(java.util.Locale.US, "%.1f", maxMetric)}% (Requires >= 2.0%). Please bring the blue ball into view."
+                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "❌ Blue ball not detected in camera frame. Blue chroma: ${String.format(java.util.Locale.US, "%.1f", maxMetric)}% (Requires >= 2.0%). Please bring the blue ball into view."
                     }
                     1 -> when (language) {
                         Language.TELUGU -> "❌ పేర్చడానికి కప్పులు లేదా వస్తువులు కనిపించలేదు. దయచేసి 3 కప్పులను కెమెరా పరిధిలో ఉంచండి."
                         Language.HINDI -> "❌ कप या वस्तुएं कैमरे में नहीं दिखीं। कृपया कपों को कैमरे के सामने रखें।"
-                        Language.ENGLISH -> "❌ Cups or stackable objects not detected in camera frame. Please place 3 cups within view."
+                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "❌ Cups or stackable objects not detected in camera frame. Please place 3 cups within view."
                     }
                     else -> when (language) {
                         Language.TELUGU -> "❌ పిల్లవాడి కదలిక లేదా చప్పట్లు గుర్తించబడలేదు. దయచేసి మళ్ళీ ప్రయత్నించండి."
                         Language.HINDI -> "❌ बच्चे की गतिविधि या ताली नहीं दिखी। कृपया पुनः प्रयास करें।"
-                        Language.ENGLISH -> "❌ Child movement or clapping not detected. Please try again."
+                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "❌ Child movement or clapping not detected. Please try again."
                     }
                 }
             }
@@ -377,7 +377,7 @@ fun CameraActivityVerifierDialog(
                     text = when (language) {
                         Language.TELUGU -> "ధృవీకరించాల్సిన కార్యాచరణను ఎంచుకోండి:"
                         Language.HINDI -> "सत्यापन के लिए गतिविधि चुनें:"
-                        Language.ENGLISH -> "Select Activity to Verify:"
+                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Select Activity to Verify:"
                     },
                     color = Color(0xFF94A3B8),
                     fontSize = 11.sp,
@@ -439,7 +439,7 @@ fun CameraActivityVerifierDialog(
                         val instruction = when (language) {
                             Language.TELUGU -> currentActivity.titleTe
                             Language.HINDI -> currentActivity.titleHi
-                            Language.ENGLISH -> currentActivity.titleEn
+                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> currentActivity.titleEn
                         }
                         Text(
                             text = "\"$instruction\"",
@@ -683,7 +683,7 @@ fun CameraActivityVerifierDialog(
                                     text = when (language) {
                                         Language.TELUGU -> "వస్తువు గుర్తించబడలేదు (Not Detected)"
                                         Language.HINDI -> "वस्तु नहीं मिली (Not Detected)"
-                                        Language.ENGLISH -> "Target Object Not Detected"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Target Object Not Detected"
                                     },
                                     color = Color.White,
                                     fontWeight = FontWeight.Bold,
@@ -755,7 +755,7 @@ fun CameraActivityVerifierDialog(
                             val evidence = when (language) {
                                 Language.TELUGU -> currentActivity.verificationEvidenceTe
                                 Language.HINDI -> currentActivity.verificationEvidenceHi
-                                Language.ENGLISH -> currentActivity.verificationEvidenceEn
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> currentActivity.verificationEvidenceEn
                             }
                             Text(
                                 text = evidence,
@@ -784,7 +784,7 @@ fun CameraActivityVerifierDialog(
                                         when (language) {
                                             Language.TELUGU -> "స్వతంత్రంగా పూర్తి చేశాడు (సహాయం లేకుండా)"
                                             Language.HINDI -> "स्वतंत्र रूप से किया (बिना किसी सहायता)"
-                                            Language.ENGLISH -> "Completed action without adult assistance"
+                                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Completed action without adult assistance"
                                         }
                                     ),
                                     Triple(
@@ -793,7 +793,7 @@ fun CameraActivityVerifierDialog(
                                         when (language) {
                                             Language.TELUGU -> "సహాయంతో చేశాడు (సూచన లేదా ప్రోత్సాహం)"
                                             Language.HINDI -> "सहायता के साथ किया (मार्गदर्शन के साथ)"
-                                            Language.ENGLISH -> "Completed with prompt or adult guidance"
+                                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Completed with prompt or adult guidance"
                                         }
                                     ),
                                     Triple(
@@ -802,7 +802,7 @@ fun CameraActivityVerifierDialog(
                                         when (language) {
                                             Language.TELUGU -> "చేయలేకపోయాడు (తిరిగి సాధన అవసరం)"
                                             Language.HINDI -> "नहीं कर पाया (पुनः अभ्यास की आवश्यकता)"
-                                            Language.ENGLISH -> "Could not accomplish the target milestone"
+                                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Could not accomplish the target milestone"
                                         }
                                     )
                                 ).forEach { (outcome, label, desc) ->

@@ -553,6 +553,8 @@ fun getStrings(language: Language): Strings {
     return when (language) {
         Language.TELUGU -> TeluguStrings
         Language.HINDI -> HindiStrings
+        Language.KANNADA -> KannadaStrings
+        Language.MARATHI -> MarathiStrings
         Language.ENGLISH -> EnglishStrings
     }
 }
@@ -565,36 +567,50 @@ fun getDayOfWeekLocalized(calendarDay: Int, lang: Language): String {
         Calendar.MONDAY -> when (lang) {
             Language.TELUGU -> "సోమవారం"
             Language.HINDI -> "सोमवार"
+            Language.KANNADA -> "ಸೋಮವಾರ"
+            Language.MARATHI -> "सोमवार"
             Language.ENGLISH -> "Monday"
         }
         Calendar.TUESDAY -> when (lang) {
             Language.TELUGU -> "మంగళవారం"
             Language.HINDI -> "मंगलवार"
+            Language.KANNADA -> "ಮಂಗಳವಾರ"
+            Language.MARATHI -> "मंगळवार"
             Language.ENGLISH -> "Tuesday"
         }
         Calendar.WEDNESDAY -> when (lang) {
             Language.TELUGU -> "బుధవారం"
             Language.HINDI -> "बुधवार"
+            Language.KANNADA -> "ಬುಧವಾರ"
+            Language.MARATHI -> "बुधवार"
             Language.ENGLISH -> "Wednesday"
         }
         Calendar.THURSDAY -> when (lang) {
             Language.TELUGU -> "గురువారం"
             Language.HINDI -> "गुरुवार"
+            Language.KANNADA -> "ಗುರುವಾರ"
+            Language.MARATHI -> "गुरुवार"
             Language.ENGLISH -> "Thursday"
         }
         Calendar.FRIDAY -> when (lang) {
             Language.TELUGU -> "శుక్రవారం"
             Language.HINDI -> "शुक्रवार"
+            Language.KANNADA -> "ಶುಕ್ರವಾರ"
+            Language.MARATHI -> "शुक्रवार"
             Language.ENGLISH -> "Friday"
         }
         Calendar.SATURDAY -> when (lang) {
             Language.TELUGU -> "శనివారం"
             Language.HINDI -> "शनिवार"
+            Language.KANNADA -> "ಶನಿವಾರ"
+            Language.MARATHI -> "शनिवार"
             Language.ENGLISH -> "Saturday"
         }
         else -> when (lang) {
             Language.TELUGU -> "ఆదివారం"
             Language.HINDI -> "रविवार"
+            Language.KANNADA -> "ಭಾನುವಾರ"
+            Language.MARATHI -> "रविवार"
             Language.ENGLISH -> "Sunday"
         }
     }

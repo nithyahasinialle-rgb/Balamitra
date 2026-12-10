@@ -37,7 +37,7 @@ object ActivityLocalization {
                     whatToObserve = "क्या बच्चा आवाज़ की दिशा में सिर घुमाता है और दोनों हथेलियों से ताली बजाता है?",
                     parentExplanation = "आज हमने ताली बजाने और आवाज़ सुनने का अभ्यास किया। घर पर भी ताली बजाकर गाने गाएं।"
                 )
-                Language.ENGLISH -> LocalizedActivityContent(
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> LocalizedActivityContent(
                     title = "Rattle & Clap Rhythm",
                     requiredMaterials = listOf("Rattle", "Hands"),
                     steps = listOf(
@@ -73,7 +73,7 @@ object ActivityLocalization {
                     whatToObserve = "क्या बच्चा दोनों हाथों से गेंद रोककर आगे धकेल पाता है?",
                     parentExplanation = "गेंद लुढ़काने से बच्चे का संतुलन और हाथों की ताकत बढ़ती है।"
                 )
-                Language.ENGLISH -> LocalizedActivityContent(
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> LocalizedActivityContent(
                     title = "Gentle Rolling Ball",
                     requiredMaterials = listOf("Soft cloth ball"),
                     steps = listOf(
@@ -109,7 +109,7 @@ object ActivityLocalization {
                     whatToObserve = "क्या बच्चा दो निर्देशों को याद रखकर क्रम से पूरा कर पा रहा है?",
                     parentExplanation = "आज $childName ने 5 मिनट का कप खेल खेला। घर पर कहें: 'चम्मच उठाओ और थाली में रखो'।"
                 )
-                Language.ENGLISH -> LocalizedActivityContent(
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> LocalizedActivityContent(
                     title = "Colour Cup Challenge",
                     requiredMaterials = listOf("Cups", "Bottle caps"),
                     steps = listOf(
@@ -145,7 +145,7 @@ object ActivityLocalization {
                     whatToObserve = "क्या बच्चा आकार पहचानकर अलग कर पाता है?",
                     parentExplanation = "आज हमने बड़े और छोटे पत्तों को अलग करना सीखा। घर पर भी बड़े और छोटे चम्मच अलग करवाएं।"
                 )
-                Language.ENGLISH -> LocalizedActivityContent(
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> LocalizedActivityContent(
                     title = "Big & Small Leaf Matching",
                     requiredMaterials = listOf("Leaves", "Paper"),
                     steps = listOf(
@@ -181,7 +181,7 @@ object ActivityLocalization {
                     whatToObserve = "क्या बच्चा आवाज़ों की नकल कर पाता है?",
                     parentExplanation = "जानवरों की आवाज़ें निकालने से बच्चे की बोलने की क्षमता बढ़ती है।"
                 )
-                Language.ENGLISH -> LocalizedActivityContent(
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> LocalizedActivityContent(
                     title = "Animal Sound Safari",
                     requiredMaterials = listOf("Animal picture cards"),
                     steps = listOf(
@@ -217,7 +217,7 @@ object ActivityLocalization {
                     whatToObserve = "क्या बच्चा सही मुद्रा में चॉक पकड़कर अक्षर बना पाता है?",
                     parentExplanation = "स्लेट पर अक्षरों का अभ्यास बच्चे को पहली कक्षा के लिए तैयार करता है।"
                 )
-                Language.ENGLISH -> LocalizedActivityContent(
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> LocalizedActivityContent(
                     title = "Slate Letter Tracing & Sounds",
                     requiredMaterials = listOf("Slate", "Chalk"),
                     steps = listOf(
@@ -253,7 +253,7 @@ object ActivityLocalization {
                     whatToObserve = "क्या बच्चा आंखों या उंगली के इशारे से अपनी बात व्यक्त करता है?",
                     parentExplanation = "चित्रों और इशारों से बोलने में देरी वाले बच्चों का आत्मविश्वास बढ़ता है।"
                 )
-                Language.ENGLISH -> LocalizedActivityContent(
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> LocalizedActivityContent(
                     title = "Visual Flashcards & Gestural Naming",
                     requiredMaterials = listOf("Picture cards (water, milk, ball)", "Hands"),
                     steps = listOf(
@@ -289,7 +289,7 @@ object ActivityLocalization {
                     whatToObserve = "क्या बच्चा बिना खड़े हुए हाथों की पकड़ और उंगलियों का सही उपयोग कर पाता है?",
                     parentExplanation = "बैठकर आटा दबाने से चलने में असमर्थ बच्चों के हाथों की ताकत सुरक्षित रूप से बढ़ती है।"
                 )
-                Language.ENGLISH -> LocalizedActivityContent(
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> LocalizedActivityContent(
                     title = "Seated Clay Press & Finger Rolling",
                     requiredMaterials = listOf("Soft wheat dough or natural clay", "Mat"),
                     steps = listOf(
@@ -325,7 +325,7 @@ object ActivityLocalization {
                     whatToObserve = "क्या बच्चे का संवेदी तनाव कम होकर एकाग्रता बढ़ती है?",
                     parentExplanation = "अलग-अलग सतहों को छूने से संवेदी रूप से संवेदनशील बच्चे शांत और सुरक्षित महसूस करते हैं।"
                 )
-                Language.ENGLISH -> LocalizedActivityContent(
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> LocalizedActivityContent(
                     title = "Calming Tactile Texture Path",
                     requiredMaterials = listOf("Cloth pieces, dry pulses, smooth stones, quiet corner mat"),
                     steps = listOf(
@@ -361,7 +361,7 @@ object ActivityLocalization {
                     whatToObserve = "बच्चे की एकाग्रता और रुचि देखें।",
                     parentExplanation = "आज बच्चे के साथ विकास गतिविधि की गई।"
                 )
-                Language.ENGLISH -> LocalizedActivityContent(
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> LocalizedActivityContent(
                     title = "Developmental Activity",
                     requiredMaterials = listOf("Center materials"),
                     steps = listOf(

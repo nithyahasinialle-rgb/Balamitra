@@ -60,7 +60,7 @@ object ConnectTheDotsEngine {
                     evidencePoints.add("पिछली चुनौती: वर्गीकरण खेल में मौखिक मार्गदर्शन की आवश्यकता पड़ी।")
                 }
             }
-            Language.ENGLISH -> {
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> {
                 sequentialIssues.forEach { obs ->
                     evidencePoints.add("Observation: \"${obs.observationText}\"")
                 }
@@ -92,7 +92,7 @@ object ConnectTheDotsEngine {
                     "${child.name} शारीरिक और भाषाई गतिविधियों में संतुलित प्रगति दिखा रहा है।"
                 }
             }
-            Language.ENGLISH -> {
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> {
                 if (sequentialIssues.isNotEmpty() && tactileSuccess.isNotEmpty()) {
                     "${child.name} has needed support with two-step instructions across recent observations, but responded with significantly higher focus and independent success to activities involving concrete physical objects."
                 } else if (sequentialIssues.isNotEmpty()) {
@@ -118,7 +118,7 @@ object ConnectTheDotsEngine {
                     "कक्षा में साथियों के साथ साझा खेल को प्रोत्साहित करें।"
                 }
             }
-            Language.ENGLISH -> {
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> {
                 if (sequentialIssues.isNotEmpty()) {
                     "Consider a short 5-minute activity pairing two sequential instructions with familiar tactile items (e.g. cups and bottle caps). Physical touch anchors verbal memory."
                 } else {
@@ -130,7 +130,7 @@ object ConnectTheDotsEngine {
         val title = when (language) {
             Language.TELUGU -> "${child.name} అభివృద్ధి నమూనా (గుర్తించిన అంశాలు)"
             Language.HINDI -> "${child.name} के लिए पहचाना गया पैटर्न"
-            Language.ENGLISH -> "Pattern Identified for ${child.name}"
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Pattern Identified for ${child.name}"
         }
 
         return ConnectTheDotsResult(
@@ -140,7 +140,7 @@ object ConnectTheDotsEngine {
                 when (language) {
                     Language.TELUGU -> listOf("ఇటీవలి రోజుల్లో ప్రాథమిక అభివృద్ధి పరిశీలనలు నమోదు చేయబడ్డాయి.")
                     Language.HINDI -> listOf("हाल के दिनों में बुनियादी विकासात्मक अवलोकन दर्ज किए गए हैं।")
-                    Language.ENGLISH -> listOf("Baseline developmental observations logged across recent days.")
+                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> listOf("Baseline developmental observations logged across recent days.")
                 }
             },
             recommendation = recommendation,

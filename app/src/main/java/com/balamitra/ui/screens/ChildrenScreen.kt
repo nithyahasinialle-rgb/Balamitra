@@ -49,7 +49,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.balamitra.core.localization.ExtendedStrings
 import com.balamitra.core.localization.LocalAppStrings
+import com.balamitra.core.model.AgeCategory
 import com.balamitra.core.model.Language
 import com.balamitra.data.local.ChildEntity
 import com.balamitra.ui.state.BalamitraUiState
@@ -76,14 +78,12 @@ fun ChildrenScreen(
     val s = LocalAppStrings.current
     val lang = state.currentLanguage
     var viewingStoryOfChild by remember { mutableStateOf<ChildEntity?>(state.selectedChild) }
-    var searchQuery by remember { mutableStateOf("") }
+    val searchQuery = state.childrenSearchQuery
     var activeFilter by remember { mutableStateOf(ChildRegisterFilter.ALL) }
     val enrollmentDateFormat = remember { SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH) }
 
     androidx.compose.runtime.LaunchedEffect(state.selectedChild) {
-        if (state.selectedChild != null) {
-            viewingStoryOfChild = state.selectedChild
-        }
+        viewingStoryOfChild = state.selectedChild
     }
 
     if (viewingStoryOfChild != null) {
@@ -107,7 +107,7 @@ fun ChildrenScreen(
                         text = when (lang) {
                             Language.TELUGU -> "అంగన్‌వాడీ విద్యార్థి ప్రొఫైల్"
                             Language.HINDI -> "आंगनवाड़ी विद्यार्थी प्रोफ़ाइल"
-                            Language.ENGLISH -> "Anganwadi Student Profile"
+                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Anganwadi Student Profile"
                         },
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
@@ -116,7 +116,7 @@ fun ChildrenScreen(
                         text = when (lang) {
                             Language.TELUGU -> "నమోదు రిజిస్టర్ 1 & పోషణ్ ట్రాకర్ రికార్డు"
                             Language.HINDI -> "प्रवेश रजिस्टर 1 एवं पोषण ट्रैकर रिकॉर्ड"
-                            Language.ENGLISH -> "ICDS Register 1 & Poshan Tracker Record"
+                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "ICDS Register 1 & Poshan Tracker Record"
                         },
                         fontSize = 11.sp,
                         color = Color(0xFF7F8C8D)
@@ -130,9 +130,13 @@ fun ChildrenScreen(
             )
         }
     } else {
-        // Filter and Search logic
-        val filteredChildren = remember(state.children, searchQuery, activeFilter) {
+        // Filter and Search logic (includes Automatic Age Category from DOB)
+        val filteredChildren = remember(state.children, searchQuery, activeFilter, state.selectedAgeCategoryFilter) {
             state.children.filter { child ->
+                val ageCat = AgeCategory.fromDob(child.effectiveDobEpochMs())
+                if (state.selectedAgeCategoryFilter != null && ageCat != state.selectedAgeCategoryFilter) {
+                    return@filter false
+                }
                 val passesFilter = when (activeFilter) {
                     ChildRegisterFilter.ALL -> true
                     ChildRegisterFilter.THR_6M_3Y -> child.ageYears < 3
@@ -148,6 +152,7 @@ fun ChildrenScreen(
                 child.fatherName.lowercase().contains(q) ||
                 child.motherName.lowercase().contains(q) ||
                 child.enrollmentId.lowercase().contains(q) ||
+                child.familyId.lowercase().contains(q) ||
                 child.villageWard.lowercase().contains(q) ||
                 (child.specialNeedsTitle?.lowercase()?.contains(q) == true) ||
                 child.aadhaarLast4.contains(q)
@@ -172,7 +177,7 @@ fun ChildrenScreen(
                             text = when (lang) {
                                 Language.TELUGU -> "అంగన్‌వాడీ పిల్లల రిజిస్టర్"
                                 Language.HINDI -> "आंगनवाड़ी बाल पंजीयन रजिस्टर"
-                                Language.ENGLISH -> "Anganwadi Master Register"
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Anganwadi Master Register"
                             },
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
@@ -182,7 +187,7 @@ fun ChildrenScreen(
                             text = when (lang) {
                                 Language.TELUGU -> "ఐసీడీఎస్ రిజిస్టర్ 1 & 4 (కుటుంబ సర్వే & హాజరు)"
                                 Language.HINDI -> "ICDS रजिस्टर 1 व 4 (पारिवारिक सर्वेक्षण व उपस्थिति)"
-                                Language.ENGLISH -> "ICDS Register 1 & 4 (Family Survey & Enrollment)"
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "ICDS Register 1 & 4 (Family Survey & Enrollment)"
                             },
                             style = MaterialTheme.typography.bodyMedium,
                             fontSize = 11.5.sp,
@@ -212,7 +217,7 @@ fun ChildrenScreen(
                             text = when (lang) {
                                 Language.TELUGU -> "+ కొత్త నమోదు"
                                 Language.HINDI -> "+ नया पंजीयन"
-                                Language.ENGLISH -> "+ Add Child"
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "+ Add Child"
                             },
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
@@ -253,7 +258,7 @@ fun ChildrenScreen(
                                 text = when (lang) {
                                     Language.TELUGU -> "బాచుపల్లి-1 అంగన్‌వాడీ కేంద్రం (కోడ్: 3601050201)"
                                     Language.HINDI -> "बाचुपल्ली-1 आंगनवाड़ी केंद्र (कोड: 3601050201)"
-                                    Language.ENGLISH -> "Bachupally-1 AWC Centre (Code: 3601050201)"
+                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Bachupally-1 AWC Centre (Code: 3601050201)"
                                 },
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
@@ -263,7 +268,7 @@ fun ChildrenScreen(
                                 text = when (lang) {
                                     Language.TELUGU -> "మేడ్చల్ సెక్టార్ • కుత్బుల్లాపూర్ ప్రాజెక్ట్ • మొత్తం నమోదు: ${state.children.size} మంది"
                                     Language.HINDI -> "मेडचल सेक्टर • कुथबुल्लापुर प्रोजेक्ट • कुल पंजीकृत: ${state.children.size} बच्चे"
-                                    Language.ENGLISH -> "Medchal Sector • Quthbullapur Project • Enrolled: ${state.children.size} children"
+                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Medchal Sector • Quthbullapur Project • Enrolled: ${state.children.size} children"
                                 },
                                 fontSize = 10.5.sp,
                                 color = Color(0xFF2C3E50)
@@ -277,7 +282,7 @@ fun ChildrenScreen(
             item {
                 OutlinedTextField(
                     value = searchQuery,
-                    onValueChange = { searchQuery = it },
+                    onValueChange = { viewModel.setChildrenSearchQuery(it) },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
                     leadingIcon = {
@@ -290,7 +295,7 @@ fun ChildrenScreen(
                     },
                     trailingIcon = {
                         if (searchQuery.isNotEmpty()) {
-                            IconButton(onClick = { searchQuery = "" }) {
+                            IconButton(onClick = { viewModel.setChildrenSearchQuery("") }) {
                                 Icon(
                                     imageVector = Icons.Default.Clear,
                                     contentDescription = "Clear",
@@ -305,7 +310,7 @@ fun ChildrenScreen(
                             text = when (lang) {
                                 Language.TELUGU -> "పేరు, ఐడీ, తల్లిదండ్రులు, వార్డ్ ద్వారా వెతకండి..."
                                 Language.HINDI -> "नाम, आईडी, माता-पिता या वार्ड से खोजें..."
-                                Language.ENGLISH -> "Search by name, ID, parents, ward..."
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Search by name, ID, parents, ward..."
                             },
                             fontSize = 12.sp,
                             color = Color(0xFF95A5A6)
@@ -340,7 +345,7 @@ fun ChildrenScreen(
                                     text = when (lang) {
                                         Language.TELUGU -> "మొత్తం (${state.children.size})"
                                         Language.HINDI -> "सभी (${state.children.size})"
-                                        Language.ENGLISH -> "All (${state.children.size})"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "All (${state.children.size})"
                                     },
                                     fontSize = 11.sp,
                                     fontWeight = if (activeFilter == ChildRegisterFilter.ALL) FontWeight.Bold else FontWeight.Normal
@@ -362,7 +367,7 @@ fun ChildrenScreen(
                                     text = when (lang) {
                                         Language.TELUGU -> "📦 6నెలలు-3సం: రేషన్ ($thrCount)"
                                         Language.HINDI -> "📦 6माह-3वर्ष: राशन ($thrCount)"
-                                        Language.ENGLISH -> "📦 6m-3y: THR ($thrCount)"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "📦 6m-3y: THR ($thrCount)"
                                     },
                                     fontSize = 11.sp,
                                     fontWeight = if (activeFilter == ChildRegisterFilter.THR_6M_3Y) FontWeight.Bold else FontWeight.Normal
@@ -384,7 +389,7 @@ fun ChildrenScreen(
                                     text = when (lang) {
                                         Language.TELUGU -> "🍲 3-6సం: భోజనం & పూర్వ విద్య ($hcmCount)"
                                         Language.HINDI -> "🍲 3-6वर्ष: भोजन व शिक्षा ($hcmCount)"
-                                        Language.ENGLISH -> "🍲 3-6y: HCM ($hcmCount)"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "🍲 3-6y: HCM ($hcmCount)"
                                     },
                                     fontSize = 11.sp,
                                     fontWeight = if (activeFilter == ChildRegisterFilter.HCM_3Y_6Y) FontWeight.Bold else FontWeight.Normal
@@ -406,7 +411,7 @@ fun ChildrenScreen(
                                     text = when (lang) {
                                         Language.TELUGU -> "🌟 ప్రత్యేక శ్రద్ధ ($specialCount)"
                                         Language.HINDI -> "🌟 विशेष आवश्यकता ($specialCount)"
-                                        Language.ENGLISH -> "🌟 Special Care ($specialCount)"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "🌟 Special Care ($specialCount)"
                                     },
                                     fontSize = 11.sp,
                                     fontWeight = if (activeFilter == ChildRegisterFilter.SPECIAL_NEEDS) FontWeight.Bold else FontWeight.Normal
@@ -416,6 +421,31 @@ fun ChildrenScreen(
                                 selectedContainerColor = Color(0xFFE8F8F5),
                                 selectedLabelColor = Color(0xFF117A65)
                             )
+                        )
+                    }
+                }
+            }
+
+            // Age-Wise Automatic Categorization Chips (0-6m, 6-12m, 1-3y, 3-6y, >6y)
+            item {
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    item {
+                        FilterChip(
+                            selected = state.selectedAgeCategoryFilter == null,
+                            onClick = { viewModel.setAgeCategoryFilter(null) },
+                            label = { Text("All Ages", fontSize = 10.5.sp) }
+                        )
+                    }
+                    items(AgeCategory.entries.size) { idx ->
+                        val cat = AgeCategory.entries[idx]
+                        val count = state.children.count { AgeCategory.fromDob(it.effectiveDobEpochMs()) == cat }
+                        FilterChip(
+                            selected = state.selectedAgeCategoryFilter == cat,
+                            onClick = { viewModel.setAgeCategoryFilter(if (state.selectedAgeCategoryFilter == cat) null else cat) },
+                            label = { Text("${ExtendedStrings.ageCategoryLabel(cat, lang)} ($count)", fontSize = 10.5.sp) }
                         )
                     }
                 }
@@ -432,7 +462,7 @@ fun ChildrenScreen(
                         text = when (lang) {
                             Language.TELUGU -> "రిజిస్టర్ రికార్డులు: ${filteredChildren.size} పిల్లలు"
                             Language.HINDI -> "पंजीकृत रिकॉर्ड: ${filteredChildren.size} बच्चे"
-                            Language.ENGLISH -> "Active Records: ${filteredChildren.size} children"
+                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Active Records: ${filteredChildren.size} children"
                         },
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -444,13 +474,13 @@ fun ChildrenScreen(
                             text = when (lang) {
                                 Language.TELUGU -> "ఫిల్టర్లు క్లియర్ చేయి"
                                 Language.HINDI -> "फ़िल्टर हटाएं"
-                                Language.ENGLISH -> "Clear Filters"
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Clear Filters"
                             },
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.clickable {
-                                searchQuery = ""
+                                viewModel.setChildrenSearchQuery("")
                                 activeFilter = ChildRegisterFilter.ALL
                             }
                         )
@@ -480,7 +510,7 @@ fun ChildrenScreen(
                                 text = when (lang) {
                                     Language.TELUGU -> "శోధన ఫలితాలు లేవు"
                                     Language.HINDI -> "कोई परिणाम नहीं मिला"
-                                    Language.ENGLISH -> "No Records Found"
+                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "No Records Found"
                                 },
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp
@@ -490,7 +520,7 @@ fun ChildrenScreen(
                                 text = when (lang) {
                                     Language.TELUGU -> "\"$searchQuery\" సరిపోయే రికార్డు లేదు. వేరే పేరుతో వెతకండి."
                                     Language.HINDI -> "\"$searchQuery\" से मेल खाता कोई रिकॉर्ड नहीं मिला।"
-                                    Language.ENGLISH -> "No child matched \"$searchQuery\". Try checking the spelling."
+                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "No child matched \"$searchQuery\". Try checking the spelling."
                                 },
                                 fontSize = 11.5.sp,
                                 color = Color(0xFF7F8C8D)
@@ -498,7 +528,7 @@ fun ChildrenScreen(
                             Spacer(modifier = Modifier.height(10.dp))
                             Button(
                                 onClick = {
-                                    searchQuery = ""
+                                    viewModel.setChildrenSearchQuery("")
                                     activeFilter = ChildRegisterFilter.ALL
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = BrandYellowPrimary)
@@ -643,7 +673,7 @@ fun ChildrenScreen(
                                         text = when (lang) {
                                             Language.TELUGU -> "📅 చేరిన తేదీ: $enrolledDateFormatted"
                                             Language.HINDI -> "📅 प्रवेश तिथि: $enrolledDateFormatted"
-                                            Language.ENGLISH -> "📅 Enrolled: $enrolledDateFormatted"
+                                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "📅 Enrolled: $enrolledDateFormatted"
                                         },
                                         fontSize = 10.5.sp,
                                         fontWeight = FontWeight.Medium,

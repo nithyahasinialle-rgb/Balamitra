@@ -170,7 +170,7 @@ fun AddChildDialog(
             val langTag = when (lang) {
                 Language.TELUGU -> "te-IN"
                 Language.HINDI -> "hi-IN"
-                Language.ENGLISH -> "en-IN"
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "en-IN"
             }
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
@@ -198,7 +198,7 @@ fun AddChildDialog(
             val langTag = when (lang) {
                 Language.TELUGU -> "te-IN"
                 Language.HINDI -> "hi-IN"
-                Language.ENGLISH -> "en-IN"
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "en-IN"
             }
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
@@ -268,7 +268,7 @@ fun AddChildDialog(
                                         text = when (lang) {
                                             Language.TELUGU -> "కొత్త విద్యార్థి నమోదు"
                                             Language.HINDI -> "नया बच्चा नामांकन"
-                                            Language.ENGLISH -> "New Child Enrollment"
+                                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "New Child Enrollment"
                                         },
                                         fontSize = 16.sp,
                                         fontWeight = FontWeight.Bold,
@@ -351,7 +351,7 @@ fun AddChildDialog(
                                             text = when (lang) {
                                                 Language.TELUGU -> "వాయిస్ ద్వారా నమోదు చేయండి"
                                                 Language.HINDI -> "आवाज से बच्चे का विवरण दर्ज करें"
-                                                Language.ENGLISH -> "Voice-Assisted Enrollment"
+                                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Voice-Assisted Enrollment"
                                             },
                                             fontSize = 11.5.sp,
                                             fontWeight = FontWeight.Bold,

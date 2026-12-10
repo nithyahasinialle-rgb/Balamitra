@@ -52,20 +52,30 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
 import com.balamitra.app.R
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material3.FilterChip
+import androidx.compose.runtime.collectAsState
+import com.balamitra.core.localization.ExtendedStrings
 import com.balamitra.core.localization.LocalAppStrings
+import com.balamitra.core.model.Language
+import com.balamitra.core.model.UserRole
 import com.balamitra.data.model.DefaultWorkerSession
 import com.balamitra.ui.state.BalamitraViewModel
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LoginScreen(
     viewModel: BalamitraViewModel,
     modifier: Modifier = Modifier
 ) {
     val s = LocalAppStrings.current
+    val state by viewModel.uiState.collectAsState()
 
     var workerId by remember { mutableStateOf(DefaultWorkerSession.defaultWorker.workerId) }
     var centerCode by remember { mutableStateOf(DefaultWorkerSession.defaultWorker.centerCode) }
     var pin by remember { mutableStateOf("1234") }
+    var selectedRole by remember { mutableStateOf(UserRole.COMBINED) }
 
     Surface(
         modifier = modifier.fillMaxSize(),
@@ -219,10 +229,38 @@ fun LoginScreen(
                         singleLine = true
                     )
 
-                    Spacer(modifier = Modifier.height(18.dp))
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    Text("Select Language (5 Languages):", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Language.entries.forEach { lang ->
+                            FilterChip(
+                                selected = state.currentLanguage == lang,
+                                onClick = { viewModel.setLanguage(lang) },
+                                label = { Text(lang.nativeName, fontSize = 11.sp) }
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    Text("Select Demo Role:", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        UserRole.entries.forEach { role ->
+                            FilterChip(
+                                selected = selectedRole == role,
+                                onClick = { selectedRole = role },
+                                label = { Text(ExtendedStrings.roleLabel(role, state.currentLanguage), fontSize = 11.sp) }
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(14.dp))
 
                     Button(
-                        onClick = { viewModel.login(workerId, centerCode, pin) },
+                        onClick = { viewModel.login(workerId, centerCode, pin, selectedRole) },
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.primary,
@@ -236,7 +274,7 @@ fun LoginScreen(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     OutlinedButton(
-                        onClick = { viewModel.login("AWW-TG-HYD-108", "AWC-TG-HYD-BCH-042", "1234") },
+                        onClick = { viewModel.login("AWW-TG-HYD-108", "AWC-TG-HYD-BCH-042", "1234", selectedRole) },
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(10.dp),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.secondary)

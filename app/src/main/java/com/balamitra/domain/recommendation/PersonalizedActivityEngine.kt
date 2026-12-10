@@ -80,7 +80,7 @@ object PersonalizedActivityEngine {
                 }
                 evidencePoints.add("सामग्री: ${localized.requiredMaterials.joinToString(", ")} केंद्र में उपलब्ध है।")
             }
-            Language.ENGLISH -> {
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> {
                 evidencePoints.add("Age Appropriate: Tailored for ${child.ageYears}-year-old developmental milestones.")
                 if (child.specialNeedsTitle != null) {
                     evidencePoints.add("Inclusive Pathway: Customized for ${child.specialNeedsTitle}.")
@@ -95,13 +95,13 @@ object PersonalizedActivityEngine {
         val conclusion = when (language) {
             Language.TELUGU -> "బాలమిత్ర '${localized.title}' ఆటను సూచిస్తోంది, ఎందుకంటే ${child.name} ఈ 5 నిమిషాల ఆట ద్వారా సహజంగా మరియు ఒత్తిడి లేకుండా నైపుణ్యాలను నేర్చుకుంటారు."
             Language.HINDI -> "बालमित्र '${localized.title}' का सुझाव देता है क्योंकि ${child.name} इस 5 मिनट की गतिविधि से खेल-खेल में आसानी से सीखेंगे।"
-            Language.ENGLISH -> "BALAMITRA suggests '${localized.title}' because it reinforces core milestones for ${child.name} in a fun, low-pressure 5-minute activity."
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "BALAMITRA suggests '${localized.title}' because it reinforces core milestones for ${child.name} in a fun, low-pressure 5-minute activity."
         }
 
         val whyTitle = when (language) {
             Language.TELUGU -> "'${localized.title}' ఎందుకు ఎంచుకున్నాము?"
             Language.HINDI -> "'${localized.title}' क्यों चुना गया?"
-            Language.ENGLISH -> "Evidence Behind Recommending: ${localized.title}"
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Evidence Behind Recommending: ${localized.title}"
         }
 
         val whyResult = WhyEvidenceResult(

@@ -48,7 +48,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.balamitra.core.localization.ExtendedStrings
 import com.balamitra.core.localization.LocalAppStrings
+import com.balamitra.core.model.AgeCategory
 import com.balamitra.core.model.GrowthStatus
 import com.balamitra.core.model.Language
 import com.balamitra.core.model.OverrideReason
@@ -149,7 +151,7 @@ fun ChildStoryScreen(
                             val admissionText = when (state.currentLanguage) {
                                 Language.TELUGU -> "అంగన్‌వాడీ చేరిన తేదీ: ${sdfAdmission.format(Date(child.createdAtEpochMs))}"
                                 Language.HINDI -> "आंगनवाड़ी प्रवेश तिथि: ${sdfAdmission.format(Date(child.createdAtEpochMs))}"
-                                Language.ENGLISH -> "Anganwadi Admission: ${sdfAdmission.format(Date(child.createdAtEpochMs))}"
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Anganwadi Admission: ${sdfAdmission.format(Date(child.createdAtEpochMs))}"
                             }
                             Text(
                                 text = "📅 $admissionText",
@@ -161,13 +163,13 @@ fun ChildStoryScreen(
                                 when (state.currentLanguage) {
                                     Language.TELUGU -> "పోషకాహారం: టేక్ హోమ్ రేషన్ (THR - బాలామృతం)"
                                     Language.HINDI -> "पोषण: टेक होम राशन (THR - बालमृतम)"
-                                    Language.ENGLISH -> "Nutrition: Take Home Ration (THR - Balamrutham)"
+                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Nutrition: Take Home Ration (THR - Balamrutham)"
                                 }
                             } else {
                                 when (state.currentLanguage) {
                                     Language.TELUGU -> "పోషకాహారం: వేడి వండిన భోజనం (HCM - అన్నం, పప్పు, గుడ్డు)"
                                     Language.HINDI -> "पोषण: गर्म पका भोजन (HCM - चावल, दाल, अंडा)"
-                                    Language.ENGLISH -> "Nutrition: Hot Cooked Meal (HCM - Rice, Dal, Egg)"
+                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Nutrition: Hot Cooked Meal (HCM - Rice, Dal, Egg)"
                                 }
                             }
                             Text(
@@ -177,11 +179,54 @@ fun ChildStoryScreen(
                                 color = Color(0xFF1E8449)
                             )
                             Text(
-                                text = "🆔 ${s.enrollmentId}: ${child.enrollmentId} • ${child.villageWard} • ఆధార్: •••• ${child.aadhaarLast4}",
+                                text = "🆔 ${s.enrollmentId}: ${child.enrollmentId} • Family: ${child.familyId}",
                                 fontSize = 10.sp,
                                 color = Color(0xFF7F8C8D)
                             )
+                            val ageCat = AgeCategory.fromDob(child.effectiveDobEpochMs())
+                            Text(
+                                text = "Age Group: ${ExtendedStrings.ageCategoryLabel(ageCat, state.currentLanguage)} • Vaccines: ${child.immunizationSummary}",
+                                fontSize = 10.sp,
+                                color = Color(0xFF1B4F72),
+                                fontWeight = FontWeight.Medium
+                            )
                         }
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    // Family Profile & 9-Category Health Checklist Action Row
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = { viewModel.openFamilyProfile(child.familyId) },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(10.dp)
+                        ) {
+                            Text("Family History", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+                        Button(
+                            onClick = { viewModel.openHealthChecklist(child) },
+                            modifier = Modifier.weight(1f),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1B4F72), contentColor = Color.White),
+                            shape = RoundedCornerShape(10.dp)
+                        ) {
+                            Text("Health Checklist", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+
+                    val childChecklists = state.healthChecklists.filter { it.childId == child.id }
+                    if (childChecklists.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        val latestCheck = childChecklists.first()
+                        Text(
+                            text = "Latest Health Screening: ${latestCheck.outcome.name.replace('_', ' ')} (${latestCheck.referralStatus})",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = Color(0xFFC0392B)
+                        )
                     }
 
                     Spacer(modifier = Modifier.height(14.dp))
@@ -249,7 +294,7 @@ fun ChildStoryScreen(
                                     text = when (state.currentLanguage) {
                                         Language.TELUGU -> "5-రోజుల పోషకాహార విశ్లేషణ"
                                         Language.HINDI -> "5-दिवसीय पोषण विश्लेषण व सुझाव"
-                                        Language.ENGLISH -> "Multi-Day Nutrition Intelligence"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Multi-Day Nutrition Intelligence"
                                     },
                                     style = MaterialTheme.typography.labelLarge,
                                     color = DeepBlack,
@@ -335,7 +380,7 @@ fun ChildStoryScreen(
                                     text = when (state.currentLanguage) {
                                         Language.TELUGU -> "💡 కార్యకర్తకు కార్యాచరణ సూచన:"
                                         Language.HINDI -> "💡 कार्यकर्ता के लिए पोषण सुझाव:"
-                                        Language.ENGLISH -> "💡 Actionable Nutrition Guidance:"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "💡 Actionable Nutrition Guidance:"
                                     },
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
@@ -379,7 +424,7 @@ fun ChildStoryScreen(
                                     text = when (state.currentLanguage) {
                                         Language.TELUGU -> "ప్రత్యేక ఆహార ప్రణాళిక & పోషణ"
                                         Language.HINDI -> "अनुकूली आहार योजना एवं विशेष पोषण"
-                                        Language.ENGLISH -> "Adaptive Food Pattern & Diet"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Adaptive Food Pattern & Diet"
                                     },
                                     style = MaterialTheme.typography.labelLarge,
                                     color = Color(0xFF1E8449),
@@ -396,7 +441,7 @@ fun ChildStoryScreen(
                                     text = when (state.currentLanguage) {
                                         Language.TELUGU -> "సమ్మిళిత ఆహారం"
                                         Language.HINDI -> "समावेशी पोषण"
-                                        Language.ENGLISH -> "Inclusive Diet"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Inclusive Diet"
                                     },
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
@@ -418,7 +463,7 @@ fun ChildStoryScreen(
                             text = when (state.currentLanguage) {
                                 Language.TELUGU -> "గమనిక: భోజనం అందించేటప్పుడు బిడ్డను నిటారుగా కూర్చోబెట్టండి. నమలడం, మింగడం సులభతరం చేసేందుకు ఆహారాన్ని మెత్తగా వండండి."
                                 Language.HINDI -> "मार्गदर्शन: भोजन कराते समय बच्चे को सीधा बैठाएं। चबाने और निगलने में आसानी के लिए भोजन को सुपाच्य रखें।"
-                                Language.ENGLISH -> "Guidance: Ensure upright seated posture during feeds. Maintain smooth mastication consistency to assist oral-motor swallow reflex."
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Guidance: Ensure upright seated posture during feeds. Maintain smooth mastication consistency to assist oral-motor swallow reflex."
                             },
                             fontSize = 10.5.sp,
                             fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
@@ -465,7 +510,7 @@ fun ChildStoryScreen(
                                     text = when (state.currentLanguage) {
                                         Language.TELUGU -> "స్పీచ్ థెరపీ & వికాస సూచనలు"
                                         Language.HINDI -> "स्पीच थेरेपी एवं रेफरल गाइड"
-                                        Language.ENGLISH -> "Speech Therapy Referral Screener"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Speech Therapy Referral Screener"
                                     },
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
@@ -475,7 +520,7 @@ fun ChildStoryScreen(
                                     text = when (state.currentLanguage) {
                                         Language.TELUGU -> "RBSK / DEIC ముందస్తు గుర్తింపు ప్రోటోకాల్"
                                         Language.HINDI -> "RBSK / DEIC प्रारंभिक पहचान प्रोटोकॉल"
-                                        Language.ENGLISH -> "Official RBSK / DEIC Early Identification"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Official RBSK / DEIC Early Identification"
                                     },
                                     fontSize = 10.sp,
                                     color = Color(0xFF2980B9)
@@ -493,13 +538,13 @@ fun ChildStoryScreen(
                                     when (state.currentLanguage) {
                                         Language.TELUGU -> "మూసివేయి"
                                         Language.HINDI -> "बंद करें"
-                                        Language.ENGLISH -> "Hide"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Hide"
                                     }
                                 } else {
                                     when (state.currentLanguage) {
                                         Language.TELUGU -> "చూడండి"
                                         Language.HINDI -> "देखें"
-                                        Language.ENGLISH -> "Review"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Review"
                                     }
                                 },
                                 fontSize = 11.sp,
@@ -523,7 +568,7 @@ fun ChildStoryScreen(
                                 text = when (state.currentLanguage) {
                                     Language.TELUGU -> "ఎప్పుడు స్పీచ్ థెరపీ అవసరం? (${child.ageYears} ఏళ్ళ వయస్సు):"
                                     Language.HINDI -> "कब स्पीच थेरेपी की आवश्यकता होती है? (${child.ageYears} वर्ष):"
-                                    Language.ENGLISH -> "When is Speech Therapy Required? (${child.ageYears} Years):"
+                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "When is Speech Therapy Required? (${child.ageYears} Years):"
                                 },
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
@@ -547,7 +592,7 @@ fun ChildStoryScreen(
                             text = when (state.currentLanguage) {
                                 Language.TELUGU -> "⚠️ ప్రధాన హెచ్చరిక సంకేతాలు (Red Flags):"
                                 Language.HINDI -> "⚠️ प्रमुख चेतावनी संकेत (Red Flags):"
-                                Language.ENGLISH -> "⚠️ Key Warning Red Flags (When to Escalate):"
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "⚠️ Key Warning Red Flags (When to Escalate):"
                             },
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -577,7 +622,7 @@ fun ChildStoryScreen(
                                     text = when (state.currentLanguage) {
                                         Language.TELUGU -> "🏥 అంగన్‌వాడీ కార్యకర్త చేయవలసిన చర్య:"
                                         Language.HINDI -> "🏥 आंगनवाड़ी कार्यकर्ता के लिए आवश्यक कदम:"
-                                        Language.ENGLISH -> "🏥 Anganwadi Worker Action (RBSK / DEIC):"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "🏥 Anganwadi Worker Action (RBSK / DEIC):"
                                     },
                                     fontSize = 10.5.sp,
                                     fontWeight = FontWeight.Bold,
@@ -606,7 +651,7 @@ fun ChildStoryScreen(
                                     text = when (state.currentLanguage) {
                                         Language.TELUGU -> "🏡 తల్లిదండ్రులకు ఇంటివద్ద సలహా:"
                                         Language.HINDI -> "🏡 माता-पिता के लिए घरेलू मार्गदर्शन:"
-                                        Language.ENGLISH -> "🏡 Home Responsive Interaction for Parents:"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "🏡 Home Responsive Interaction for Parents:"
                                     },
                                     fontSize = 10.5.sp,
                                     fontWeight = FontWeight.Bold,
@@ -635,13 +680,13 @@ fun ChildStoryScreen(
                                     when (state.currentLanguage) {
                                         Language.TELUGU -> "వయస్సుల మైలురాళ్ళ పట్టికను కుదించు"
                                         Language.HINDI -> "आयु-वार मील के पत्थर छिपाएं"
-                                        Language.ENGLISH -> "Hide Age-Wise Milestones Matrix"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Hide Age-Wise Milestones Matrix"
                                     }
                                 } else {
                                     when (state.currentLanguage) {
                                         Language.TELUGU -> "1-6 ఏళ్ళ సంపూర్ణ స్పీచ్ మైలురాళ్ళు & హెచ్చరికలు"
                                         Language.HINDI -> "1-6 वर्ष के संपूर्ण स्पीच मील के पत्थर व संकेत"
-                                        Language.ENGLISH -> "View Full 1-6y Speech Milestones & Red Flags"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "View Full 1-6y Speech Milestones & Red Flags"
                                     }
                                 },
                                 fontSize = 11.sp,

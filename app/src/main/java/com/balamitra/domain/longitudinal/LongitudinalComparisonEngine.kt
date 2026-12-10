@@ -34,19 +34,19 @@ object LongitudinalComparisonEngine {
             when (language) {
                 Language.TELUGU -> "${sign}${String.format("%.1f", delta)} కిలో (${previousGrowth.weightKg} కిలో → ${latestGrowth.weightKg} కిలో)"
                 Language.HINDI -> "${sign}${String.format("%.1f", delta)} किग्रा (${previousGrowth.weightKg} किग्रा → ${latestGrowth.weightKg} किग्रा)"
-                Language.ENGLISH -> "${sign}${String.format("%.1f", delta)} kg (${previousGrowth.weightKg} kg → ${latestGrowth.weightKg} kg)"
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "${sign}${String.format("%.1f", delta)} kg (${previousGrowth.weightKg} kg → ${latestGrowth.weightKg} kg)"
             }
         } else if (latestGrowth != null) {
             when (language) {
                 Language.TELUGU -> "${latestGrowth.weightKg} కిలో (ప్రస్తుత బేస్‌లైన్)"
                 Language.HINDI -> "${latestGrowth.weightKg} किग्रा (वर्तमान आधार रेखा)"
-                Language.ENGLISH -> "${latestGrowth.weightKg} kg (Current baseline)"
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "${latestGrowth.weightKg} kg (Current baseline)"
             }
         } else {
             when (language) {
                 Language.TELUGU -> "ఇంకా కొలతలు నమోదు కాలేదు"
                 Language.HINDI -> "अभी तक कोई माप दर्ज नहीं है"
-                Language.ENGLISH -> "No measurements recorded yet"
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "No measurements recorded yet"
             }
         }
 
@@ -67,7 +67,7 @@ object LongitudinalComparisonEngine {
                 participationNotes.add("हाल ही में कप और ढक्कन का खेल बिना किसी सहायता के स्वतंत्र रूप से पूरा किया।")
                 areasNeedingSupport.add("लगातार बहु-चरणीय निर्देशों को समझने में निरंतर सहयोग की आवश्यकता है।")
             }
-            Language.ENGLISH -> {
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> {
                 if (developmentHistory.isNotEmpty()) {
                     val latestDev = developmentHistory.first()
                     participationNotes.add("Recent: ${latestDev.observationText}")
@@ -107,7 +107,7 @@ object LongitudinalComparisonEngine {
         val suggestedNextStep = when (language) {
             Language.TELUGU -> "వరుస సూచనలపై ఆత్మవిశ్వాసం పెంచడానికి కప్పులు, మూతలతో 5 నిమిషాల ఆట ఆడించండి."
             Language.HINDI -> "क्रमिक निर्देशों में आत्मविश्वास बढ़ाने के लिए कप और ढक्कन के साथ 5 मिनट का खेल आज़माएं।"
-            Language.ENGLISH -> {
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> {
                 if (areasNeedingSupport.isNotEmpty()) {
                     "Try a 5-minute object-based game (using cups and bottle caps) to build sequential instruction confidence."
                 } else {

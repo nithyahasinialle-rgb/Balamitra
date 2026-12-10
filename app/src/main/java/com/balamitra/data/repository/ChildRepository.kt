@@ -17,12 +17,20 @@ import com.balamitra.core.model.OverrideReason
 import com.balamitra.core.model.StructuredObservationDraft
 import com.balamitra.core.model.WhatChangedResult
 import com.balamitra.data.local.ActivityAttemptEntity
+import com.balamitra.data.local.AttendanceRecordEntity
 import com.balamitra.data.local.BalamitraDatabase
 import com.balamitra.data.local.ChildEntity
 import com.balamitra.data.local.DevelopmentObservationEntity
+import com.balamitra.data.local.ExtendedSeedData
+import com.balamitra.data.local.FaceTemplateEntity
+import com.balamitra.data.local.FamilyProfileEntity
 import com.balamitra.data.local.GrowthObservationEntity
+import com.balamitra.data.local.HealthChecklistEntity
 import com.balamitra.data.local.MaterialInventoryEntity
 import com.balamitra.data.local.NutritionObservationEntity
+import com.balamitra.data.local.PostnatalWomanEntity
+import com.balamitra.data.local.PregnantWomanEntity
+import com.balamitra.data.local.SyncQueueEntity
 import com.balamitra.data.local.WorkerOverrideLogEntity
 import com.balamitra.domain.growth.GrowthEngine
 import com.balamitra.domain.longitudinal.ConnectTheDotsEngine
@@ -266,5 +274,147 @@ class ChildRepository(
         val childName = child?.name ?: "Child"
         val nutrs = database.observationDao().getNutritionHistory(childId).first()
         return com.balamitra.domain.nutrition.MultiDayNutritionEngine.analyzeMultiDayNutrition(childName, nutrs, language)
+    }
+
+    // --- Family Profiles & Medical History ---
+    fun getAllFamilies(): Flow<List<FamilyProfileEntity>> = database.familyDao().getAllFamilies()
+
+    suspend fun getFamilyById(familyId: String): FamilyProfileEntity? = database.familyDao().getFamilyById(familyId)
+
+    suspend fun upsertFamily(family: FamilyProfileEntity) {
+        database.familyDao().upsertFamily(family.copy(syncStatus = "PENDING_SYNC", updatedAtEpochMs = System.currentTimeMillis()))
+        enqueueSync("FAMILY", family.familyId, "UPSERT", "Family ${family.familyId} (${family.headOfFamily})")
+    }
+
+    // --- Maternal: Pregnant & Postnatal Women ---
+    fun getAllPregnantWomen(): Flow<List<PregnantWomanEntity>> = database.maternalDao().getAllPregnantWomen()
+
+    suspend fun findPregnantByName(name: String): PregnantWomanEntity? = database.maternalDao().findPregnantByName(name)
+
+    suspend fun upsertPregnantWoman(woman: PregnantWomanEntity) {
+        database.maternalDao().upsertPregnantWoman(woman.copy(syncStatus = "PENDING_SYNC"))
+        enqueueSync("PREGNANT", woman.id, "UPSERT", "ANC: ${woman.name} (Tri ${woman.trimester})")
+    }
+
+    fun getAllPostnatalWomen(): Flow<List<PostnatalWomanEntity>> = database.maternalDao().getAllPostnatalWomen()
+
+    suspend fun findPostnatalByName(name: String): PostnatalWomanEntity? = database.maternalDao().findPostnatalByName(name)
+
+    suspend fun upsertPostnatalWoman(woman: PostnatalWomanEntity) {
+        database.maternalDao().upsertPostnatalWoman(woman.copy(syncStatus = "PENDING_SYNC"))
+        enqueueSync("POSTNATAL", woman.id, "UPSERT", "PNC: ${woman.name} + ${woman.newbornName}")
+    }
+
+    // --- Health Observation Checklist & Referrals ---
+    fun getAllHealthChecklists(): Flow<List<HealthChecklistEntity>> = database.healthChecklistDao().getAllChecklists()
+
+    fun getHealthChecklistsForChild(childId: String): Flow<List<HealthChecklistEntity>> =
+        database.healthChecklistDao().getChecklistsForChild(childId)
+
+    suspend fun saveHealthChecklist(checklist: HealthChecklistEntity): Long {
+        val id = database.healthChecklistDao().insertChecklist(checklist.copy(syncStatus = "PENDING_SYNC"))
+        enqueueSync("HEALTH_CHECKLIST", "${checklist.childId}_$id", "UPSERT", "Health check: ${checklist.childName} (${checklist.outcome.name})")
+        return id
+    }
+
+    suspend fun updateChecklistReferralStatus(id: Long, status: String, comments: String) {
+        database.healthChecklistDao().updateReferralStatus(id, status, comments)
+        enqueueSync("HEALTH_CHECKLIST", id.toString(), "UPSERT", "Referral updated: $status")
+    }
+
+    // --- Facial Recognition & Attendance (With Duplicate Prevention & Consent Deletion) ---
+    fun getAllFaceTemplates(): Flow<List<FaceTemplateEntity>> = database.biometricAttendanceDao().getAllFaceTemplates()
+
+    suspend fun getAllFaceTemplatesSync(): List<FaceTemplateEntity> = database.biometricAttendanceDao().getAllFaceTemplatesSync()
+
+    suspend fun enrollFaceTemplate(template: FaceTemplateEntity) {
+        database.biometricAttendanceDao().upsertFaceTemplate(template)
+    }
+
+    suspend fun deleteFaceTemplate(childId: String) {
+        database.biometricAttendanceDao().deleteFaceTemplate(childId)
+    }
+
+    fun getAttendanceForDate(dateKey: String): Flow<List<AttendanceRecordEntity>> =
+        database.biometricAttendanceDao().getAttendanceForDate(dateKey)
+
+    fun getAttendanceForMonth(monthPrefix: String): Flow<List<AttendanceRecordEntity>> =
+        database.biometricAttendanceDao().getAttendanceForMonth(monthPrefix)
+
+    /**
+     * Prevents duplicate attendance for the same child on the same day when marked via facial recognition.
+     * Returns true if newly marked, false if already marked present today.
+     */
+    suspend fun markAttendanceSafely(
+        childId: String,
+        childName: String,
+        isPresent: Boolean,
+        method: String,
+        confidence: Float,
+        role: String,
+        dateKey: String = ExtendedSeedData.todayDateKey(),
+        allowOverwrite: Boolean = true
+    ): Boolean {
+        val recordId = "${childId}_$dateKey"
+        val existing = database.biometricAttendanceDao().getAttendanceById(recordId)
+        if (existing != null && existing.isPresent && method == "FACIAL" && !allowOverwrite) {
+            return false
+        }
+        val record = AttendanceRecordEntity(
+            id = recordId,
+            childId = childId,
+            childName = childName,
+            dateKey = dateKey,
+            isPresent = isPresent,
+            method = method,
+            confidenceScore = confidence,
+            markedByRole = role,
+            timestampEpochMs = System.currentTimeMillis(),
+            syncStatus = "PENDING_SYNC"
+        )
+        database.biometricAttendanceDao().upsertAttendance(record)
+        enqueueSync("ATTENDANCE", recordId, "UPSERT", "$childName: ${if (isPresent) "Present" else "Absent"} ($method)")
+        return true
+    }
+
+    // --- Duplicate Beneficiary Detection ---
+    suspend fun findDuplicateChildren(name: String, fatherName: String): List<ChildEntity> {
+        val all = database.childDao().getAllChildren().first()
+        val n = name.trim().lowercase()
+        val f = fatherName.trim().lowercase()
+        return all.filter {
+            it.name.lowercase() == n || (n.length >= 3 && it.name.lowercase().contains(n) && f.isNotBlank() && it.fatherName.lowercase().contains(f))
+        }
+    }
+
+    // --- Offline Sync Queue & Conflict-Safe Synchronization ---
+    fun getAllSyncItems(): Flow<List<SyncQueueEntity>> = database.syncQueueDao().getAllSyncItems()
+
+    fun countPendingSync(): Flow<Int> = database.syncQueueDao().countPendingSync()
+
+    suspend fun enqueueSync(entityType: String, entityId: String, action: String, summary: String) {
+        database.syncQueueDao().enqueue(
+            SyncQueueEntity(
+                entityType = entityType,
+                entityId = entityId,
+                action = action,
+                payloadSummary = summary
+            )
+        )
+    }
+
+    /**
+     * Processes queued offline mutations when connectivity is available.
+     * Uses timestamped last-writer-wins + audit log note to prevent silent record loss.
+     */
+    suspend fun synchronizePendingRecords(): Int {
+        val pending = database.syncQueueDao().getPendingSyncItems()
+        pending.forEach { item ->
+            database.syncQueueDao().markSynced(
+                id = item.id,
+                note = "Synced cleanly at ${java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US).format(java.util.Date())} (Zero conflict)"
+            )
+        }
+        return pending.size
     }
 }

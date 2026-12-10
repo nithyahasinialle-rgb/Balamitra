@@ -11,8 +11,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Analytics
 import androidx.compose.material.icons.filled.ChildCare
+import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.PregnantWoman
+import androidx.compose.material.icons.filled.RecordVoiceOver
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -20,6 +26,15 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import com.balamitra.core.localization.ExtendedStrings
+import com.balamitra.core.model.UserRole
+import com.balamitra.ui.components.FamilyProfileDialog
+import com.balamitra.ui.components.HealthChecklistDialog
+import com.balamitra.ui.components.UniversalVoiceDialog
+import com.balamitra.ui.screens.MaternalScreen
+import com.balamitra.ui.screens.TeacherAttendanceScreen
+import com.balamitra.ui.theme.BrandYellowPrimary
+import com.balamitra.ui.theme.DeepBlack
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -121,98 +136,59 @@ fun BalamitraApp(
         topBar = {
             HeaderBar(state = state, viewModel = viewModel)
         },
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    viewModel.setUniversalVoiceOpen(true)
+                },
+                containerColor = BrandYellowPrimary,
+                contentColor = DeepBlack
+            ) {
+                Icon(Icons.Default.RecordVoiceOver, contentDescription = "Universal Voice Assistant")
+            }
+        },
         bottomBar = {
+            val allowedTabs = when (state.userRole) {
+                UserRole.ANGANWADI_WORKER -> listOf(AppTab.TODAY, AppTab.CHILDREN, AppTab.MATERNAL, AppTab.OBSERVE, AppTab.INSIGHTS)
+                UserRole.PRE_PRIMARY_TEACHER -> listOf(AppTab.CHILDREN, AppTab.CLASSROOM, AppTab.OBSERVE, AppTab.INSIGHTS)
+                UserRole.COMBINED -> listOf(AppTab.TODAY, AppTab.CHILDREN, AppTab.MATERNAL, AppTab.CLASSROOM, AppTab.OBSERVE, AppTab.INSIGHTS)
+            }
             NavigationBar(
                 containerColor = Color.White,
                 contentColor = MaterialTheme.colorScheme.primary
             ) {
-                // Tab 1: TODAY
-                NavigationBarItem(
-                    selected = state.activeTab == AppTab.TODAY,
-                    onClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    viewModel.setActiveTab(AppTab.TODAY)
-                },
-                    icon = { Icon(Icons.Default.Home, contentDescription = s.navToday) },
-                    label = {
-                        Text(
-                            text = s.navToday,
-                            fontSize = 11.sp,
-                            fontWeight = if (state.activeTab == AppTab.TODAY) FontWeight.Bold else FontWeight.Normal
+                allowedTabs.forEach { tab ->
+                    val (icon, label) = when (tab) {
+                        AppTab.TODAY -> Icons.Default.Home to s.navToday
+                        AppTab.CHILDREN -> Icons.Default.ChildCare to s.navChildren
+                        AppTab.MATERNAL -> Icons.Default.PregnantWoman to ExtendedStrings.navMaternal(state.currentLanguage)
+                        AppTab.CLASSROOM -> Icons.Default.Face to ExtendedStrings.navClassroom(state.currentLanguage)
+                        AppTab.OBSERVE -> Icons.Default.Mic to s.navObserve
+                        AppTab.INSIGHTS -> Icons.Default.Analytics to s.navInsights
+                    }
+                    NavigationBarItem(
+                        selected = state.activeTab == tab,
+                        onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            viewModel.setActiveTab(tab)
+                        },
+                        icon = { Icon(icon, contentDescription = label) },
+                        label = {
+                            Text(
+                                text = label,
+                                fontSize = if (allowedTabs.size > 4) 9.5.sp else 11.sp,
+                                maxLines = 1,
+                                fontWeight = if (state.activeTab == tab) FontWeight.Bold else FontWeight.Normal
+                            )
+                        },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = MaterialTheme.colorScheme.primary,
+                            selectedTextColor = MaterialTheme.colorScheme.primary,
+                            indicatorColor = MaterialTheme.colorScheme.primaryContainer
                         )
-                    },
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = MaterialTheme.colorScheme.primary,
-                        selectedTextColor = MaterialTheme.colorScheme.primary,
-                        indicatorColor = MaterialTheme.colorScheme.primaryContainer
                     )
-                )
-
-                // Tab 2: CHILDREN
-                NavigationBarItem(
-                    selected = state.activeTab == AppTab.CHILDREN,
-                    onClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    viewModel.setActiveTab(AppTab.CHILDREN)
-                },
-                    icon = { Icon(Icons.Default.ChildCare, contentDescription = s.navChildren) },
-                    label = {
-                        Text(
-                            text = s.navChildren,
-                            fontSize = 11.sp,
-                            fontWeight = if (state.activeTab == AppTab.CHILDREN) FontWeight.Bold else FontWeight.Normal
-                        )
-                    },
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = MaterialTheme.colorScheme.primary,
-                        selectedTextColor = MaterialTheme.colorScheme.primary,
-                        indicatorColor = MaterialTheme.colorScheme.primaryContainer
-                    )
-                )
-
-                // Tab 3: OBSERVE
-                NavigationBarItem(
-                    selected = state.activeTab == AppTab.OBSERVE,
-                    onClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    viewModel.setActiveTab(AppTab.OBSERVE)
-                },
-                    icon = { Icon(Icons.Default.Mic, contentDescription = s.navObserve) },
-                    label = {
-                        Text(
-                            text = s.navObserve,
-                            fontSize = 11.sp,
-                            fontWeight = if (state.activeTab == AppTab.OBSERVE) FontWeight.Bold else FontWeight.Normal
-                        )
-                    },
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = MaterialTheme.colorScheme.primary,
-                        selectedTextColor = MaterialTheme.colorScheme.primary,
-                        indicatorColor = MaterialTheme.colorScheme.primaryContainer
-                    )
-                )
-
-                // Tab 4: INSIGHTS
-                NavigationBarItem(
-                    selected = state.activeTab == AppTab.INSIGHTS,
-                    onClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    viewModel.setActiveTab(AppTab.INSIGHTS)
-                },
-                    icon = { Icon(Icons.Default.Analytics, contentDescription = s.navInsights) },
-                    label = {
-                        Text(
-                            text = s.navInsights,
-                            fontSize = 11.sp,
-                            fontWeight = if (state.activeTab == AppTab.INSIGHTS) FontWeight.Bold else FontWeight.Normal
-                        )
-                    },
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = MaterialTheme.colorScheme.primary,
-                        selectedTextColor = MaterialTheme.colorScheme.primary,
-                        indicatorColor = MaterialTheme.colorScheme.primaryContainer
-                    )
-                )
+                }
             }
         }
     ) { innerPadding ->
@@ -232,6 +208,8 @@ fun BalamitraApp(
                 when (targetTab) {
                     AppTab.TODAY -> HomeScreen(state = state, viewModel = viewModel)
                     AppTab.CHILDREN -> ChildrenScreen(state = state, viewModel = viewModel)
+                    AppTab.MATERNAL -> MaternalScreen(state = state, viewModel = viewModel)
+                    AppTab.CLASSROOM -> TeacherAttendanceScreen(state = state, viewModel = viewModel)
                     AppTab.OBSERVE -> ObserveScreen(state = state, viewModel = viewModel)
                     AppTab.INSIGHTS -> InsightsScreen(state = state, viewModel = viewModel)
                 }
@@ -322,6 +300,43 @@ fun BalamitraApp(
                 com.balamitra.ui.components.AddChildDialog(
                     state = state,
                     viewModel = viewModel
+                )
+            }
+
+            if (state.isUniversalVoiceOpen) {
+                UniversalVoiceDialog(
+                    state = state,
+                    viewModel = viewModel,
+                    onDismiss = { viewModel.setUniversalVoiceOpen(false) }
+                )
+            }
+
+            if (state.isFamilyProfileDialogOpen && state.selectedFamilyProfile != null) {
+                FamilyProfileDialog(
+                    family = state.selectedFamilyProfile!!,
+                    state = state,
+                    viewModel = viewModel,
+                    onDismiss = { viewModel.closeFamilyProfileDialog() }
+                )
+            }
+
+            if (state.isHealthChecklistDialogOpen && state.healthChecklistTargetChild != null) {
+                HealthChecklistDialog(
+                    child = state.healthChecklistTargetChild!!,
+                    state = state,
+                    viewModel = viewModel,
+                    onDismiss = { viewModel.closeHealthChecklist() }
+                )
+            }
+
+            if (state.isDailySummaryDialogOpen && state.dailySummaryText != null) {
+                AlertDialog(
+                    onDismissRequest = { viewModel.closeDailySummaryDialog() },
+                    title = { Text("Daily Anganwadi Summary", fontWeight = FontWeight.Bold) },
+                    text = { Text(state.dailySummaryText!!, fontSize = 12.5.sp) },
+                    confirmButton = {
+                        Button(onClick = { viewModel.closeDailySummaryDialog() }) { Text("Done") }
+                    }
                 )
             }
 

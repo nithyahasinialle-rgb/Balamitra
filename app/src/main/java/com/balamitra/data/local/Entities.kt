@@ -27,8 +27,17 @@ data class ChildEntity(
     val specialNeedsType: String? = null, // e.g. "HEARING_SPEECH", "LOCOMOTOR", "VISUAL", "NEURODIVERGENT"
     val specialNeedsTitle: String? = null,
     val adaptiveDietPlan: String? = null,
+    val familyId: String = "FAM-BCH-001",
+    val dobEpochMs: Long = 0L, // When 0L, derived from ageYears
+    val immunizationSummary: String = "BCG, OPV, Pentavalent, MR-1 Up to date",
+    val syncStatus: String = "SYNCED",
     val createdAtEpochMs: Long = System.currentTimeMillis()
-)
+) {
+    fun effectiveDobEpochMs(nowMs: Long = System.currentTimeMillis()): Long {
+        if (dobEpochMs > 0L) return dobEpochMs
+        return nowMs - (ageYears.coerceAtLeast(0) * 365L * 86_400_000L) - (60L * 86_400_000L)
+    }
+}
 
 @Entity(
     tableName = "growth_observations",

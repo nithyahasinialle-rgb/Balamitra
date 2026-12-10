@@ -28,7 +28,7 @@ object ParentExplanationGenerator {
                 val homeTip = "घर पर सरल गतिविधि: बच्चे से कहें 'चम्मच उठाओ और थाली में रखो'। इससे बच्चे का ध्यान और सुनने की क्षमता बढ़ती है।"
                 Pair(message, homeTip)
             }
-            Language.ENGLISH -> {
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> {
                 val message = if (hasInstructionNeed) {
                     "Today $childName played an interactive game with cups and bottle caps. He practiced following two small instructions in sequence and is making good progress with support."
                 } else {

@@ -123,7 +123,7 @@ fun AttendanceDialog(
                                 text = "$presentCount " + when (state.currentLanguage) {
                                     Language.TELUGU -> "హాజరు"
                                     Language.HINDI -> "उपस्थित"
-                                    Language.ENGLISH -> "Present"
+                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Present"
                                 },
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
@@ -143,7 +143,7 @@ fun AttendanceDialog(
                                 text = "$absentCount " + when (state.currentLanguage) {
                                     Language.TELUGU -> "గైర్హాజరు"
                                     Language.HINDI -> "अनुपस्थित"
-                                    Language.ENGLISH -> "Absent"
+                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Absent"
                                 },
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,

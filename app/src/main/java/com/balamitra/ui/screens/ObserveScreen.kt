@@ -137,7 +137,7 @@ fun ObserveScreen(
             val langTag = when (speechLanguage) {
                 Language.TELUGU -> "te-IN"
                 Language.HINDI -> "hi-IN"
-                Language.ENGLISH -> "en-IN"
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "en-IN"
             }
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, langTag)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, langTag)
@@ -148,7 +148,7 @@ fun ObserveScreen(
                 when (speechLanguage) {
                     Language.TELUGU -> "మాట్లాడండి (${state.selectedChild?.name ?: "పిల్లవాడు"} పరిశీలన)..."
                     Language.HINDI -> "बोलिए (${state.selectedChild?.name ?: "बच्चा"} अवलोकन)..."
-                    Language.ENGLISH -> "Speak observation for ${state.selectedChild?.name ?: "Child"}..."
+                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Speak observation for ${state.selectedChild?.name ?: "Child"}..."
                 }
             )
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
@@ -252,7 +252,7 @@ fun ObserveScreen(
                             text = when (speechLanguage) {
                                 Language.TELUGU -> "అంగన్‌వాడీ డిజిటల్ సహాయకురాలు"
                                 Language.HINDI -> "आंगनवाड़ी डिजिटल सहायिका"
-                                Language.ENGLISH -> "Anganwadi Digital Sahayika (AI Assistant)"
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Anganwadi Digital Sahayika (AI Assistant)"
                             },
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.5.sp,
@@ -262,7 +262,7 @@ fun ObserveScreen(
                             text = when (speechLanguage) {
                                 Language.TELUGU -> "పిల్లల మాటలు, ఆహారం & బరువు నమోదు సహాయం"
                                 Language.HINDI -> "बच्चों की बातें, आहार और वजन दर्ज करने में सहायक"
-                                Language.ENGLISH -> "Smart Child Growth & Nutrition Recording Helper"
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Smart Child Growth & Nutrition Recording Helper"
                             },
                             fontSize = 10.sp,
                             color = Color(0xFF555555)
@@ -293,7 +293,7 @@ fun ObserveScreen(
                     text = when (state.currentLanguage) {
                         Language.TELUGU -> "పరిశీలించాల్సిన బిడ్డ:"
                         Language.HINDI -> "अवलोकन के लिए बच्चा चुनें:"
-                        Language.ENGLISH -> "Target Child for Observation:"
+                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Target Child for Observation:"
                     },
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp,
@@ -374,7 +374,7 @@ fun ObserveScreen(
                         text = when (state.currentLanguage) {
                             Language.TELUGU -> "తేదీ (Date):"
                             Language.HINDI -> "दिनांक (Date):"
-                            Language.ENGLISH -> "Observation Date:"
+                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Observation Date:"
                         },
                         fontSize = 11.5.sp,
                         fontWeight = FontWeight.Bold,
@@ -496,7 +496,7 @@ fun ObserveScreen(
             text = when (speechLanguage) {
                 Language.TELUGU -> "త్వరిత వాయిస్ పరీక్ష (Quick Voice Test - Zero Data):"
                 Language.HINDI -> "त्वरित आवाज परीक्षण (Quick Voice Test - Zero Data):"
-                Language.ENGLISH -> "Quick Voice Test (100% Offline / Zero Data):"
+                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Quick Voice Test (100% Offline / Zero Data):"
             },
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,
@@ -568,7 +568,7 @@ fun ObserveScreen(
                             text = when (state.currentLanguage) {
                                 Language.TELUGU -> "పరిశీలన నమోదు / టైప్ చేయండి"
                                 Language.HINDI -> "अवलोकन नोट टाइप / संपादित करें"
-                                Language.ENGLISH -> "Type / Edit Observation Note"
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Type / Edit Observation Note"
                             },
                             fontWeight = FontWeight.Bold,
                             fontSize = 11.5.sp,
@@ -602,7 +602,7 @@ fun ObserveScreen(
                 val placeholderHint = when (speechLanguage) {
                     Language.TELUGU -> "ఉదా: ${selectedChild?.name ?: "అనన్య"} ఈరోజు 11.2 కిలోలు. అన్నం తిన్నది. బొమ్మలతో చక్కగా ఆడుకుంది..."
                     Language.HINDI -> "उदा: ${selectedChild?.name ?: "अनन्या"} का वजन 11.2 किलो है। दाल चावल खाया और खिलौने जमाए..."
-                    Language.ENGLISH -> "e.g. ${selectedChild?.name ?: "Ananya"} weighs 11.2 kg. Ate rice and dal. Stacked blocks nicely..."
+                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "e.g. ${selectedChild?.name ?: "Ananya"} weighs 11.2 kg. Ate rice and dal. Stacked blocks nicely..."
                 }
 
                 OutlinedTextField(
@@ -644,7 +644,7 @@ fun ObserveScreen(
                         text = when (state.currentLanguage) {
                             Language.TELUGU -> "ఆన్-డివైస్ AI తో విశ్లేషించండి"
                             Language.HINDI -> "ऑन-डिवाइस AI से विश्लेषण करें"
-                            Language.ENGLISH -> "Analyze with On-Device AI"
+                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Analyze with On-Device AI"
                         },
                         color = DeepBlack,
                         fontWeight = FontWeight.Bold,
@@ -667,7 +667,7 @@ fun ObserveScreen(
                     text = when (state.currentLanguage) {
                         Language.TELUGU -> "వివిధ పిల్లల వాస్తవిక ఉదాహరణలను పరీక్షించండి (ట్యాప్ చేయండి):"
                         Language.HINDI -> "विभिन्न बच्चों के वास्तविक उदाहरण आज़माएँ (टैप करें):"
-                        Language.ENGLISH -> "Try Real-World Examples for Any Child (Tap to Test):"
+                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Try Real-World Examples for Any Child (Tap to Test):"
                     },
                     style = MaterialTheme.typography.labelLarge,
                     fontSize = 11.sp,
@@ -681,21 +681,21 @@ fun ObserveScreen(
                 val ananyaText = when (speechLanguage) {
                     Language.TELUGU -> "అనన్య ఈరోజు 11.5 కిలోలు. అన్నం, పప్పు తిన్నది. రంగు రంగుల బొమ్మలను చక్కగా పేర్చింది."
                     Language.HINDI -> "अनन्या 3 साल की है। आज उसका वजन 11.5 किलो है। उसने दाल चावल खाया और खिलौने क्रम से जमाए।"
-                    Language.ENGLISH -> "Ananya is 3 years old. Weight is 11.5 kg. Ate rice and dal. Stacked colourful blocks independently."
+                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Ananya is 3 years old. Weight is 11.5 kg. Ate rice and dal. Stacked colourful blocks independently."
                 }
 
                 // Scenario 2: Meena (2y)
                 val meenaText = when (speechLanguage) {
                     Language.TELUGU -> "మీనా ఈరోజు 9.8 కిలోలు. అరటిపండు తిన్నది. స్నేహితులతో కలిసి నవ్వుతూ ఆడుకుంది."
                     Language.HINDI -> "మీనా का वजन 9.8 किलो है। उसने केला खाया और दोस्तों के साथ मिलकर खुशी से खेली।"
-                    Language.ENGLISH -> "Meena is 2 years old. Weight is 9.8 kg. Ate a banana and shared toys happily with friends."
+                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Meena is 2 years old. Weight is 9.8 kg. Ate a banana and shared toys happily with friends."
                 }
 
                 // Scenario 3: Ravi (4y)
                 val raviText = when (speechLanguage) {
                     Language.TELUGU -> "రవికి నాలుగు సంవత్సరాలు. ఈరోజు అతని బరువు 12.8 కిలోలు. అన్నం, పప్పు తిన్నాడు. రంగులను బాగా గుర్తించాడు, రెండు సూచనలు వరుసగా పాటించడానికి కొంచెం సహాయం కావాలి."
                     Language.HINDI -> "रवि चार साल का है। आज उसका वजन 12.8 किलो है। उसने दाल चावल खाया। रंगों को पहचाना, दो निर्देशों में मदद चाहिए।"
-                    Language.ENGLISH -> "Ravi is 4 years old. Weight today is 12.8 kg. Ate rice and dal. Identified colours well, needs guidance following two instructions."
+                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Ravi is 4 years old. Weight today is 12.8 kg. Ate rice and dal. Identified colours well, needs guidance following two instructions."
                 }
 
                 ScenarioItem(
@@ -845,57 +845,57 @@ fun ObserveScreen(
         val title = when (lang) {
             Language.TELUGU -> "అంగన్‌వాడీ డిజిటల్ సహాయకురాలు"
             Language.HINDI -> "आंगनवाड़ी डिजिटल सहायिका"
-            Language.ENGLISH -> "Anganwadi Digital Sahayika"
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Anganwadi Digital Sahayika"
         }
         val subHeading = when (lang) {
             Language.TELUGU -> "డిజిటల్ సహాయకురాలు ఎలా పనిచేస్తుంది? (Digital Sahayika)"
             Language.HINDI -> "डिजिटल सहायिका कैसे काम करती है? (Digital Sahayika)"
-            Language.ENGLISH -> "How Digital Sahayika Works (Edge AI Assistant)"
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "How Digital Sahayika Works (Edge AI Assistant)"
         }
         val bullet1 = when (lang) {
             Language.TELUGU -> "• 100% ఆఫ్‌లైన్ రికార్డింగ్ — ఇంటర్నెట్ లేదా మొబైల్ డేటా అవసరం లేదు."
             Language.HINDI -> "• 100% ऑफलाइन रिकॉर्डिंग — इंटरनेट या मोबाइल डेटा की आवश्यकता नहीं है।"
-            Language.ENGLISH -> "• 100% Offline Processing — Zero internet or mobile data required."
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "• 100% Offline Processing — Zero internet or mobile data required."
         }
         val bullet2 = when (lang) {
             Language.TELUGU -> "• పిల్లల సమాచారం మీ ఫోన్‌లోనే సురక్షితంగా నిల్వ ఉంటుంది."
             Language.HINDI -> "• बच्चों की जानकारी आपके फोन में सुरक्षित रूप से संग्रहीत रहती है।"
-            Language.ENGLISH -> "• Complete Privacy — Child growth records stay securely on your phone."
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "• Complete Privacy — Child growth records stay securely on your phone."
         }
         val bullet3 = when (lang) {
             Language.TELUGU -> "• మీరు మాట్లాడిన మాటల నుండి పేరు, వయస్సు, బరువు, ఆహార వివరాలు స్వయంగా గుర్తించబడతాయి."
             Language.HINDI -> "• आपकी बोली से नाम, उम्र, वजन और पोषण विवरण अपने आप पहचाने जाते हैं।"
-            Language.ENGLISH -> "• Automatic voice parsing converts spoken notes into structured records."
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "• Automatic voice parsing converts spoken notes into structured records."
         }
         val flowTitle = when (lang) {
             Language.TELUGU -> "మాటల నుండి వివరాలు ఎలా గ్రహించబడతాయి:"
             Language.HINDI -> "आवाज से विवरण कैसे निकाला जाता है:"
-            Language.ENGLISH -> "On-Device Voice Entity Extraction:"
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "On-Device Voice Entity Extraction:"
         }
         val perfTitle = when (lang) {
             Language.TELUGU -> "కేంద్రం గోప్యత & పనితీరు వివరాలు:"
             Language.HINDI -> "गोपनीयता और ऑन-डिवाइस प्रदर्शन:"
-            Language.ENGLISH -> "Center Privacy & Edge Performance:"
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Center Privacy & Edge Performance:"
         }
         val speedText = when (lang) {
             Language.TELUGU -> "• ప్రాసెసింగ్ వేగం: తక్షణమే ఆఫ్‌లైన్‌లో లెక్కింపు ✓"
             Language.HINDI -> "• प्रोसेसिंग गति: तुरंत ऑफ़लाइन गणना ✓"
-            Language.ENGLISH -> "• Processing Speed: Instant on-device execution ✓"
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "• Processing Speed: Instant on-device execution ✓"
         }
         val dataCostText = when (lang) {
             Language.TELUGU -> "• నెట్‌వర్క్ డేటా ఖర్చు: 0.00 KB (పూర్తిగా ఉచితం)"
             Language.HINDI -> "• नेटवर्क डेटा खपत: 0.00 KB (पूरी तरह निःशुल्क)"
-            Language.ENGLISH -> "• Mobile Data Consumed: 0.00 KB (Zero cloud leakage)"
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "• Mobile Data Consumed: 0.00 KB (Zero cloud leakage)"
         }
         val privacyText = when (lang) {
             Language.TELUGU -> "• ప్రైవసీ: ఏ డేటా బయటకు పంపబడదు (100% పరికరంలోనే)"
             Language.HINDI -> "• गोपनीयता: कोई भी डेटा बाहर नहीं भेजा जाता (100% ऑन-डिवाइस)"
-            Language.ENGLISH -> "• Privacy Isolation: 100% Local On-Device Edge"
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "• Privacy Isolation: 100% Local On-Device Edge"
         }
         val closeBtnText = when (lang) {
             Language.TELUGU -> "సరే, అర్థమైంది (Close)"
             Language.HINDI -> "ठीक है, समझ आ गया (Close)"
-            Language.ENGLISH -> "Understood (Close)"
+            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Understood (Close)"
         }
 
         AlertDialog(
@@ -929,22 +929,22 @@ fun ObserveScreen(
                         val utterance = state.structuredDraft?.rawUtterance ?: when (lang) {
                             Language.TELUGU -> "రాజు ఈరోజు 14.5 కిలోలు, అన్నం పప్పు మరియు గుడ్డు తిన్నాడు..."
                             Language.HINDI -> "राजू आज 14.5 किलो का है, दाल चावल और अंडा खाया..."
-                            Language.ENGLISH -> "Raju weighs 14.5 kg today, ate rice, dal and boiled egg..."
+                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Raju weighs 14.5 kg today, ate rice, dal and boiled egg..."
                         }
                         val childName = state.structuredDraft?.childName ?: when (lang) {
                             Language.TELUGU -> "రాజు (Raju)"
                             Language.HINDI -> "राजू (Raju)"
-                            Language.ENGLISH -> "Raju"
+                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Raju"
                         }
                         val spokenLabel = when (lang) {
                             Language.TELUGU -> "[కార్యకర్త చెప్పిన మాటలు]:"
                             Language.HINDI -> "[कार्यकर्ता की बोली]:"
-                            Language.ENGLISH -> "[Worker's Spoken Note]:"
+                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "[Worker's Spoken Note]:"
                         }
                         val parsedLabel = when (lang) {
                             Language.TELUGU -> "[సహాయకురాలు గుర్తించిన వివరాలు]:"
                             Language.HINDI -> "[पहचाने गए विवरण]:"
-                            Language.ENGLISH -> "[Extracted Entities]:"
+                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "[Extracted Entities]:"
                         }
                         Text(
                             text = """$spokenLabel

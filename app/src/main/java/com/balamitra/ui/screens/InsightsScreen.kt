@@ -206,7 +206,7 @@ fun InsightsScreen(
                             text = when (state.currentLanguage) {
                                 com.balamitra.core.model.Language.TELUGU -> "వివరాలు"
                                 com.balamitra.core.model.Language.HINDI -> "जांचें"
-                                com.balamitra.core.model.Language.ENGLISH -> "Inspect"
+                                com.balamitra.core.model.Language.ENGLISH, com.balamitra.core.model.Language.KANNADA, com.balamitra.core.model.Language.MARATHI -> "Inspect"
                             },
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -292,7 +292,7 @@ fun InsightsScreen(
                                 text = when (state.currentLanguage) {
                                     com.balamitra.core.model.Language.TELUGU -> "వారపు హాజరు గణాంకాలు"
                                     com.balamitra.core.model.Language.HINDI -> "साप्ताहिक उपस्थिति रुझान"
-                                    com.balamitra.core.model.Language.ENGLISH -> "Weekly Attendance Trend"
+                                    com.balamitra.core.model.Language.ENGLISH, com.balamitra.core.model.Language.KANNADA, com.balamitra.core.model.Language.MARATHI -> "Weekly Attendance Trend"
                                 },
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
@@ -407,7 +407,7 @@ fun InsightsScreen(
                                 text = when (state.currentLanguage) {
                                     com.balamitra.core.model.Language.TELUGU -> "పిల్లల పోషణ స్థితి వర్గీకరణ"
                                     com.balamitra.core.model.Language.HINDI -> "पोषण स्थिति वर्गीकरण (WHO)"
-                                    com.balamitra.core.model.Language.ENGLISH -> "Nutritional Status (WHO Standards)"
+                                    com.balamitra.core.model.Language.ENGLISH, com.balamitra.core.model.Language.KANNADA, com.balamitra.core.model.Language.MARATHI -> "Nutritional Status (WHO Standards)"
                                 },
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
@@ -694,6 +694,92 @@ fun InsightsScreen(
                             viewModel.toggleMaterial(material.id, isChecked)
                         }
                     )
+                }
+            }
+        }
+
+        // Pending-Task & Reminders Dashboard (Poshan Tracker / NHTS / DRE-FRS Inspired)
+        item {
+            val highRiskPreg = state.pregnantWomen.count { it.isHighRisk }
+            val pendingHealthRefs = state.healthChecklists.count { it.referralStatus == "PENDING_PHC" }
+            Card(
+                colors = CardDefaults.cardColors(containerColor = Color(0xFFFEF9E7)),
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("Pending Tasks & Maternal/Child Reminders", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color(0xFF9A7D0A))
+                    Text("• High-Risk Maternal Checkups Due: $highRiskPreg", fontSize = 12.sp)
+                    Text("• Pending Health Screening Referrals (PHC/RBSK): $pendingHealthRefs", fontSize = 12.sp)
+                    Text("• Postnatal Follow-Up Visits Active: ${state.postnatalWomen.size}", fontSize = 12.sp)
+                    Text("• Growth Monitoring & Monthly Report Export Ready", fontSize = 12.sp)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            onClick = {
+                                val csv = viewModel.generateMonthlyReportCsv()
+                                viewModel.copyPoshanCsvToClipboard(context, csv)
+                            },
+                            colors = ButtonDefaults.buttonColors(containerColor = com.balamitra.ui.theme.BrandYellowPrimary, contentColor = com.balamitra.ui.theme.DeepBlack),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Monthly Report CSV", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+                        OutlinedButton(
+                            onClick = {
+                                val shareIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                                    type = "text/plain"
+                                    putExtra(android.content.Intent.EXTRA_TEXT, viewModel.generateDailyWorkSummaryText())
+                                }
+                                context.startActivity(android.content.Intent.createChooser(shareIntent, "Share Daily Summary"))
+                            },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Share Summary", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        }
+
+        // Offline-First Sync Queue & Conflict-Safe Synchronization
+        item {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = Color(0xFFEBF5FB)),
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = com.balamitra.core.localization.ExtendedStrings.syncStatusLabel(
+                            state.pendingSyncCount,
+                            state.isNetworkConnected,
+                            state.currentLanguage
+                        ),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.5.sp,
+                        color = Color(0xFF1B4F72)
+                    )
+                    Text(
+                        "Records are saved to Room SQLite offline first and queued for conflict-safe synchronization when internet returns.",
+                        fontSize = 11.sp,
+                        color = Color(0xFF2C3E50)
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            onClick = { viewModel.toggleNetworkConnectivityAndSync(!state.isNetworkConnected) },
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1B4F72), contentColor = Color.White),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(if (state.isNetworkConnected) "Go Offline" else "Reconnect & Auto-Sync", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+                        OutlinedButton(
+                            onClick = { viewModel.triggerOfflineSync() },
+                            modifier = Modifier.weight(0.8f)
+                        ) {
+                            Text("Sync Now", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
                 }
             }
         }
