@@ -50,10 +50,28 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.balamitra.core.localization.ExtendedStrings
 import com.balamitra.core.localization.LocalAppStrings
 import com.balamitra.ui.state.AppTab
 import com.balamitra.ui.state.BalamitraUiState
 import com.balamitra.ui.state.BalamitraViewModel
+import com.balamitra.ui.components.ActionKeyButton
+import com.balamitra.ui.components.PillButton
+import com.balamitra.ui.components.SectionHeader
+import com.balamitra.ui.components.SoftCard
+import com.balamitra.ui.components.StatItem
+import com.balamitra.ui.components.StatStrip
+import com.balamitra.ui.theme.ForestGreen
+import com.balamitra.ui.theme.GoldDeep
+import com.balamitra.ui.theme.Hairline
+import com.balamitra.ui.theme.SoftBlue
+import com.balamitra.ui.theme.TextPrimary
+import com.balamitra.ui.theme.TextSecondary
+import com.balamitra.ui.theme.TurmericWarm
+import com.balamitra.ui.theme.WarmSandBackground
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.AutoStories
+import androidx.compose.material.icons.filled.EditNote
 
 @Composable
 fun HomeScreen(
@@ -67,520 +85,202 @@ fun HomeScreen(
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+            .background(WarmSandBackground),
+        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 110.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        // 1-Tap Evaluator Tour Mode Hero Banner
+        // Date + large title (iOS style)
         item {
-            Card(
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B)),
-                shape = RoundedCornerShape(14.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { viewModel.setEvaluatorTourOpen(true) }
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(14.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(38.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(com.balamitra.ui.theme.BrandYellowPrimary),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.AutoAwesome,
-                                contentDescription = null,
-                                tint = com.balamitra.ui.theme.DeepBlack,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Column {
-                            Text(
-                                text = "Evaluator Tour Mode",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = Color.White,
-                                fontSize = 14.sp
-                            )
-                            Text(
-                                text = "1-Tap Guided Walkthrough of All Capabilities",
-                                fontSize = 11.sp,
-                                color = Color(0xFF94A3B8)
-                            )
-                        }
-                    }
-
-                    Button(
-                        onClick = { viewModel.setEvaluatorTourOpen(true) },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = com.balamitra.ui.theme.BrandYellowPrimary,
-                            contentColor = com.balamitra.ui.theme.DeepBlack
-                        ),
-                        shape = RoundedCornerShape(8.dp),
-                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
-                    ) {
-                        Text("Start Tour", fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                    }
-                }
-            }
-        }
-
-        // Live Real-Time Date & Time Banner
-        item {
-            var liveDateTime by remember {
-                mutableStateOf(
-                    java.text.SimpleDateFormat("EEEE, dd MMMM yyyy • hh:mm a", java.util.Locale.getDefault()).format(java.util.Date())
-                )
+            var liveDate by remember {
+                mutableStateOf(java.text.SimpleDateFormat("EEEE, dd MMMM • hh:mm a", java.util.Locale.getDefault()).format(java.util.Date()))
             }
             androidx.compose.runtime.LaunchedEffect(Unit) {
                 while (true) {
-                    liveDateTime = java.text.SimpleDateFormat("EEEE, dd MMMM yyyy • hh:mm a", java.util.Locale.getDefault()).format(java.util.Date())
-                    kotlinx.coroutines.delay(1000)
+                    liveDate = java.text.SimpleDateFormat("EEEE, dd MMMM • hh:mm a", java.util.Locale.getDefault()).format(java.util.Date())
+                    kotlinx.coroutines.delay(30_000)
                 }
             }
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFFFEF9E7))
-                    .border(1.dp, Color(0xFFF9E79F), RoundedCornerShape(10.dp))
-                    .padding(horizontal = 12.dp, vertical = 9.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                    Icon(
-                        imageVector = Icons.Default.CalendarToday,
-                        contentDescription = "Live Date & Time",
-                        tint = Color(0xFFB7950B),
-                        modifier = Modifier.size(15.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = liveDateTime,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFF7D6608)
-                    )
-                }
-                Text(
-                    text = "● లైవ్ సమయం",
-                    fontSize = 10.5.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color(0xFF27AE60)
-                )
-            }
-        }
-
-        // Daily Center Operations Status & Attendance Card
-        item {
-            val calendar = java.util.Calendar.getInstance()
-            val dayOfWeek = calendar.get(java.util.Calendar.DAY_OF_WEEK)
-            val currentDayLocalized = com.balamitra.core.localization.getDayOfWeekLocalized(dayOfWeek, state.currentLanguage)
-            val formattedDate = java.text.SimpleDateFormat("dd MMM yyyy", java.util.Locale.getDefault()).format(calendar.time)
-
-            val totalEnrolled = if (state.children.isNotEmpty()) state.children.size else 15
-            val presentCount = if (state.attendanceMap.isNotEmpty()) state.attendanceMap.values.count { it } else 13
-            val attendancePercent = if (totalEnrolled > 0) (presentCount * 100) / totalEnrolled else 87
-
-            Card(
-                colors = CardDefaults.cardColors(containerColor = Color(0xFFE8F8F5)),
-                shape = RoundedCornerShape(14.dp),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFA3E4D7)),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(14.dp)) {
-                    // Status & Meal Header
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier
-                                    .size(9.dp)
-                                    .clip(CircleShape)
-                                    .background(Color(0xFF27AE60))
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = s.centerStatusOpen,
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFF0E6251),
-                                fontSize = 13.sp
-                            )
-                        }
-
-                        Text(
-                            text = s.mealDistributed,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFF196F3D)
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    // Synchronized Day & Real Attendance Progress
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.Bottom
-                    ) {
-                        Column {
-                            Text(
-                                text = "$currentDayLocalized ($formattedDate)",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFF117A65)
-                            )
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Text(
-                                text = "${s.dailyAttendance}: $presentCount / $totalEnrolled ${s.presentLabel} ($attendancePercent%)",
-                                fontSize = 11.5.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = Color(0xFF145A32)
-                            )
-                        }
-
-                        Button(
-                            onClick = { viewModel.setAttendanceDialogOpen(true) },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = Color(0xFF16A085),
-                                contentColor = Color.White
-                            ),
-                            shape = RoundedCornerShape(8.dp),
-                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 5.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.HowToReg,
-                                contentDescription = null,
-                                modifier = Modifier.size(14.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = s.markAttendanceBtn,
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    LinearProgressIndicator(
-                        progress = { presentCount.toFloat() / totalEnrolled.toFloat() },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(6.dp)
-                            .clip(RoundedCornerShape(3.dp)),
-                        color = Color(0xFF27AE60),
-                        trackColor = Color(0xFFD4EFDF),
-                    )
-
-                    Spacer(modifier = Modifier.height(6.dp))
-
-                    Text(
-                        text = "${s.mealMenuLabel}: ${status.mealMenu}",
-                        fontSize = 10.5.sp,
-                        color = Color(0xFF117A65)
-                    )
-                }
-            }
-        }
-
-        // Visual Disease & Health Picture Gallery Quick Card
-        item {
-            Card(
-                colors = CardDefaults.cardColors(containerColor = Color(0xFFEBF5FB)),
-                shape = RoundedCornerShape(14.dp),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFAED6F1)),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { viewModel.openHealthGallery(null) }
-            ) {
+            Column(Modifier.padding(horizontal = 2.dp)) {
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(12.dp),
+                    modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                        Box(
-                            modifier = Modifier
-                                .size(38.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(Color(0xFF1B4F72)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Collections,
-                                contentDescription = null,
-                                tint = Color.White,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Column {
-                            Text(
-                                text = "Disease & Health Picture Gallery",
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFF154360),
-                                fontSize = 13.sp
-                            )
-                            Text(
-                                text = "9 Visual Normal vs Refer Guides • Instant Doctor Referral",
-                                fontSize = 10.5.sp,
-                                color = Color(0xFF2874A6)
-                            )
-                        }
-                    }
-                    Button(
-                        onClick = { viewModel.openHealthGallery(null) },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFF1B4F72),
-                            contentColor = Color.White
-                        ),
-                        shape = RoundedCornerShape(8.dp),
-                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+                    Text(liveDate, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, color = TextSecondary)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(Color(0xFFE8F5E9))
+                            .padding(horizontal = 8.dp, vertical = 3.dp)
                     ) {
-                        Text("Open", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Box(Modifier.size(7.dp).clip(CircleShape).background(ForestGreen))
+                        Spacer(Modifier.width(5.dp))
+                        Text(s.centerStatusOpen, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = ForestGreen, maxLines = 1)
                     }
                 }
+                Spacer(Modifier.height(6.dp))
+                // sentence case reads easier than the all-caps source string; no effect on Indic scripts
+                Text(
+                    s.todayTitle.lowercase(java.util.Locale.ENGLISH).replaceFirstChar { it.titlecase(java.util.Locale.ENGLISH) },
+                    fontSize = 28.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold, color = TextPrimary
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(s.todaySubtitle, fontSize = 14.sp, lineHeight = 21.sp, fontWeight = FontWeight.Medium, color = TextSecondary)
             }
         }
 
-        // Section Title
+        // Today's numbers: flat information, never boxed like buttons
         item {
-            Column {
-                Text(
-                    text = s.todayTitle,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
+            val totalEnrolled = if (state.children.isNotEmpty()) state.children.size else 15
+            val presentCount = if (state.attendanceMap.isNotEmpty()) state.attendanceMap.values.count { it } else 13
+            val attendancePercent = if (totalEnrolled > 0) (presentCount * 100) / totalEnrolled else 0
+            val pendingRefs = state.healthChecklists.count { it.referralStatus == "PENDING_PHC" }
+            StatStrip(
+                listOf(
+                    StatItem("$presentCount", "${s.presentLabel} / $totalEnrolled", ForestGreen),
+                    StatItem("$attendancePercent%", s.dailyAttendance, TurmericWarm),
+                    StatItem("$pendingRefs", ExtendedStrings.phcReferralsLabel(state.currentLanguage), Color(0xFFC0392B))
+                )
+            )
+        }
+
+        // Main jobs: picture + action word + arrow, on keys
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                ActionKeyButton(
+                    text = s.markAttendanceBtn,
+                    icon = Icons.Default.HowToReg,
+                    onClick = { viewModel.setAttendanceDialogOpen(true) },
+                    primary = true
+                )
+                ActionKeyButton(
+                    text = s.observeTitle,
+                    icon = Icons.Default.EditNote,
+                    onClick = { viewModel.setActiveTab(AppTab.OBSERVE) },
+                    primary = false
                 )
                 Text(
-                    text = s.todaySubtitle,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontSize = 12.sp
+                    "${s.mealDistributed} · ${s.mealMenuLabel}: ${status.mealMenu}",
+                    fontSize = 13.5.sp,
+                    lineHeight = 20.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = TextSecondary,
+                    modifier = Modifier.padding(horizontal = 4.dp)
                 )
             }
         }
 
-        // Hero Card: Ravi's Personalized Priority Activity
+        // Priority child
         item {
             val ravi = state.children.find { it.name == "Raju" } ?: state.children.firstOrNull()
-            Card(
-                colors = CardDefaults.cardColors(containerColor = Color.White),
-                shape = RoundedCornerShape(16.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable {
+            Column {
+                SectionHeader(s.priorityAction)
+                Spacer(Modifier.height(10.dp))
+                SoftCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
                         ravi?.let {
                             viewModel.selectChild(it)
                             viewModel.setActiveTab(AppTab.CHILDREN)
                         }
                     }
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.weight(1f)
-                        ) {
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(
                                 modifier = Modifier
-                                    .size(42.dp)
+                                    .size(46.dp)
                                     .clip(CircleShape)
                                     .background(MaterialTheme.colorScheme.primaryContainer),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(
-                                    text = "${(ravi?.name ?: "R").take(1)}",
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 20.sp,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer
-                                )
+                                Text((ravi?.name ?: "R").take(1), fontWeight = FontWeight.Bold, fontSize = 20.sp, lineHeight = 26.sp, color = GoldDeep)
                             }
                             Spacer(modifier = Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "${ravi?.name ?: "Raju"} (${ravi?.ageYears ?: 4} yrs)",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
+                                    "${ravi?.name ?: "Raju"} (${ravi?.ageYears ?: 4} yrs)",
+                                    fontSize = 17.sp, lineHeight = 24.sp, fontWeight = FontWeight.Bold, color = TextPrimary,
+                                    maxLines = 1, overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
-                                    text = "${s.fatherName}: ${ravi?.fatherName ?: "Sri K. Venkata Rao"}",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontSize = 11.sp,
-                                    color = Color(0xFF566573),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
+                                    "${s.fatherName}: ${ravi?.fatherName ?: "Sri K. Venkata Rao"}",
+                                    fontSize = 13.5.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium, color = TextSecondary,
+                                    maxLines = 1, overflow = TextOverflow.Ellipsis
                                 )
                             }
                         }
-
-                        Spacer(modifier = Modifier.width(8.dp))
-
-                        Button(
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(s.homeRaviPriorityAction, fontSize = 14.5.sp, color = TextPrimary, lineHeight = 21.sp)
+                        Spacer(modifier = Modifier.height(14.dp))
+                        PillButton(
+                            text = s.btnOpenStory,
+                            icon = Icons.Default.AutoStories,
                             onClick = {
                                 ravi?.let {
                                     viewModel.selectChild(it)
                                     viewModel.setActiveTab(AppTab.CHILDREN)
                                 }
                             },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary
-                            ),
-                            shape = RoundedCornerShape(8.dp),
-                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-                        ) {
-                            Text(
-                                text = s.btnOpenStory,
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1,
-                                softWrap = false
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f))
-                            .padding(12.dp)
-                    ) {
-                        Column {
-                            Text(
-                                text = s.priorityAction,
-                                style = MaterialTheme.typography.labelLarge,
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = s.homeRaviPriorityAction,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                lineHeight = 19.sp
-                            )
-                        }
+                            modifier = Modifier.fillMaxWidth()
+                        )
                     }
                 }
             }
         }
 
-        // Action Card 2: Ananya
+        // Needs attention: one grouped list, rows split by hairlines
         item {
             val ananya = state.children.find { it.name == "Lakshmi" } ?: state.children.getOrNull(1)
-            TodayActionCard(
-                childName = "${ananya?.name ?: "Lakshmi"} (${ananya?.ageYears ?: 3} yrs)",
-                guardianInfo = "${s.motherName}: ${ananya?.motherName ?: "Smt. Sunita Sharma"}",
-                category = s.homeAnanyaCategory,
-                actionPrompt = s.homeAnanyaAction,
-                badgeColor = Color(0xFFE67E22),
-                icon = Icons.Default.Restaurant,
-                onClick = {
-                    ananya?.let {
-                        viewModel.selectChild(it)
-                        viewModel.setActiveTab(AppTab.CHILDREN)
-                    }
-                }
-            )
-        }
-
-        // Action Card 3: Meena
-        item {
             val meena = state.children.find { it.name == "Chitti" } ?: state.children.getOrNull(2)
-            TodayActionCard(
-                childName = "${meena?.name ?: "Chitti"} (${meena?.ageYears ?: 2} yrs)",
-                guardianInfo = "${s.fatherName}: ${meena?.fatherName ?: "Sri M. Srinivasulu"}",
-                category = s.homeMeenaCategory,
-                actionPrompt = s.homeMeenaAction,
-                badgeColor = Color(0xFF2980B9),
-                icon = Icons.Default.SportsEsports,
-                onClick = {
-                    meena?.let {
-                        viewModel.selectChild(it)
-                        viewModel.setActiveTab(AppTab.CHILDREN)
+            Column {
+                SectionHeader(ExtendedStrings.needsAttentionTitle(state.currentLanguage))
+                Spacer(Modifier.height(10.dp))
+                SoftCard(modifier = Modifier.fillMaxWidth()) {
+                    Column {
+                        AttentionRow(
+                            title = "${ananya?.name ?: "Lakshmi"} (${ananya?.ageYears ?: 3} yrs)",
+                            subtitle = s.homeAnanyaAction,
+                            tint = TurmericWarm,
+                            icon = Icons.Default.Restaurant,
+                            onClick = { ananya?.let { viewModel.selectChild(it); viewModel.setActiveTab(AppTab.CHILDREN) } }
+                        )
+                        RowDivider()
+                        AttentionRow(
+                            title = "${meena?.name ?: "Chitti"} (${meena?.ageYears ?: 2} yrs)",
+                            subtitle = s.homeMeenaAction,
+                            tint = SoftBlue,
+                            icon = Icons.Default.SportsEsports,
+                            onClick = { meena?.let { viewModel.selectChild(it); viewModel.setActiveTab(AppTab.CHILDREN) } }
+                        )
+                        RowDivider()
+                        AttentionRow(
+                            title = ExtendedStrings.healthGalleryTitle(state.currentLanguage),
+                            subtitle = ExtendedStrings.healthGallerySubtitle(state.currentLanguage),
+                            tint = Color(0xFFC0392B),
+                            icon = Icons.Default.Collections,
+                            onClick = { viewModel.openHealthGallery(null) }
+                        )
                     }
                 }
-            )
+            }
         }
 
-        // Giant Quick Observe Action Banner
+        // Guided tour, kept for evaluators
         item {
-            Spacer(modifier = Modifier.height(6.dp))
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-                shape = RoundedCornerShape(16.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { viewModel.setActiveTab(AppTab.OBSERVE) }
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+            SoftCard(modifier = Modifier.fillMaxWidth(), onClick = { viewModel.setEvaluatorTourOpen(true) }) {
+                Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(
-                        modifier = Modifier
-                            .size(46.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.primary),
+                        Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primaryContainer),
                         contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Mic,
-                            contentDescription = "Record",
-                            tint = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier.size(24.dp)
-                        )
+                    ) { Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = GoldDeep, modifier = Modifier.size(22.dp)) }
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(ExtendedStrings.guidedTourTitle(state.currentLanguage), fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+                        Text(ExtendedStrings.guidedTourSubtitle(state.currentLanguage), fontSize = 13.sp, lineHeight = 19.sp, fontWeight = FontWeight.Medium, color = TextSecondary)
                     }
-                    Spacer(modifier = Modifier.width(14.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = s.observeTitle,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Text(
-                            text = s.observeSubtitle,
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontSize = 11.sp
-                        )
-                    }
+                    PillButton(text = ExtendedStrings.startBtn(state.currentLanguage), onClick = { viewModel.setEvaluatorTourOpen(true) }, compact = true)
                 }
             }
         }
@@ -588,64 +288,45 @@ fun HomeScreen(
 }
 
 @Composable
-private fun TodayActionCard(
-    childName: String,
-    guardianInfo: String,
-    category: String,
-    actionPrompt: String,
-    badgeColor: Color,
+private fun AttentionRow(
+    title: String,
+    subtitle: String,
+    tint: Color,
     icon: ImageVector,
     onClick: () -> Unit
 ) {
-    Card(
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        shape = RoundedCornerShape(14.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+    Row(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
+        Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .size(38.dp)
+                .clip(RoundedCornerShape(11.dp))
+                .background(tint.copy(alpha = 0.14f)),
+            contentAlignment = Alignment.Center
         ) {
-            Box(
-                modifier = Modifier
-                    .size(38.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(badgeColor.copy(alpha = 0.15f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = category,
-                    tint = badgeColor,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-            Spacer(modifier = Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = childName,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Text(
-                    text = guardianInfo,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontSize = 11.sp,
-                    color = Color(0xFF7F8C8D)
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = actionPrompt,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontSize = 12.sp,
-                    color = Color(0xFF2C3E50)
-                )
-            }
+            Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
         }
+        Spacer(modifier = Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(title, fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(subtitle, fontSize = 13.5.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium, color = TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = Color(0xFF8C877C), modifier = Modifier.size(24.dp))
     }
+}
+
+@Composable
+private fun RowDivider() {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .padding(start = 66.dp)
+            .height(1.dp)
+            .background(Hairline)
+    )
 }

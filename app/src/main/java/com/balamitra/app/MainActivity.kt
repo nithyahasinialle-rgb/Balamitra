@@ -9,6 +9,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Assignment
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.PregnantWoman
+import androidx.compose.material.icons.outlined.SentimentSatisfied
+import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material.icons.filled.Analytics
 import androidx.compose.material.icons.filled.ChildCare
 import androidx.compose.material.icons.filled.Face
@@ -138,59 +144,41 @@ fun BalamitraApp(
             HeaderBar(state = state, viewModel = viewModel)
         },
         floatingActionButton = {
-            FloatingActionButton(
+            // 3D voice button: deep gold when off, neon green while the voice assistant is open
+            com.balamitra.ui.components.VoiceMicButton(
+                listening = state.isUniversalVoiceOpen || state.isListeningToVoice,
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     viewModel.setUniversalVoiceOpen(true)
                 },
-                containerColor = BrandYellowPrimary,
-                contentColor = DeepBlack
-            ) {
-                Icon(Icons.Default.RecordVoiceOver, contentDescription = "Universal Voice Assistant")
-            }
+                contentDescription = "Universal Voice Assistant"
+            )
         },
+        containerColor = com.balamitra.ui.theme.WarmSandBackground,
         bottomBar = {
             val allowedTabs = when (state.userRole) {
                 UserRole.ANGANWADI_WORKER -> listOf(AppTab.TODAY, AppTab.CHILDREN, AppTab.MATERNAL, AppTab.OBSERVE, AppTab.INSIGHTS)
                 UserRole.PRE_PRIMARY_TEACHER -> listOf(AppTab.CHILDREN, AppTab.CLASSROOM, AppTab.OBSERVE, AppTab.INSIGHTS)
                 UserRole.COMBINED -> listOf(AppTab.TODAY, AppTab.CHILDREN, AppTab.MATERNAL, AppTab.CLASSROOM, AppTab.OBSERVE, AppTab.INSIGHTS)
             }
-            NavigationBar(
-                containerColor = Color.White,
-                contentColor = MaterialTheme.colorScheme.primary
-            ) {
-                allowedTabs.forEach { tab ->
-                    val (icon, label) = when (tab) {
-                        AppTab.TODAY -> Icons.Default.Home to s.navToday
-                        AppTab.CHILDREN -> Icons.Default.ChildCare to s.navChildren
-                        AppTab.MATERNAL -> Icons.Default.PregnantWoman to ExtendedStrings.navMaternal(state.currentLanguage)
-                        AppTab.CLASSROOM -> Icons.Default.Face to ExtendedStrings.navClassroom(state.currentLanguage)
-                        AppTab.OBSERVE -> Icons.Default.Mic to s.navObserve
-                        AppTab.INSIGHTS -> Icons.Default.Analytics to s.navInsights
-                    }
-                    NavigationBarItem(
-                        selected = state.activeTab == tab,
-                        onClick = {
-                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            viewModel.setActiveTab(tab)
-                        },
-                        icon = { Icon(icon, contentDescription = label) },
-                        label = {
-                            Text(
-                                text = label,
-                                fontSize = if (allowedTabs.size > 4) 9.5.sp else 11.sp,
-                                maxLines = 1,
-                                fontWeight = if (state.activeTab == tab) FontWeight.Bold else FontWeight.Normal
-                            )
-                        },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = MaterialTheme.colorScheme.primary,
-                            selectedTextColor = MaterialTheme.colorScheme.primary,
-                            indicatorColor = MaterialTheme.colorScheme.primaryContainer
-                        )
-                    )
+            val tabs = allowedTabs.map { tab ->
+                when (tab) {
+                    AppTab.TODAY -> com.balamitra.ui.components.BarTab(tab, s.navToday, Icons.Outlined.WbSunny)
+                    AppTab.CHILDREN -> com.balamitra.ui.components.BarTab(tab, s.navChildren, Icons.Outlined.SentimentSatisfied)
+                    AppTab.MATERNAL -> com.balamitra.ui.components.BarTab(tab, ExtendedStrings.navMaternal(state.currentLanguage), Icons.Outlined.PregnantWoman)
+                    AppTab.CLASSROOM -> com.balamitra.ui.components.BarTab(tab, ExtendedStrings.navClassroom(state.currentLanguage), Icons.Outlined.MenuBook)
+                    AppTab.OBSERVE -> com.balamitra.ui.components.BarTab(tab, s.navObserve, Icons.Outlined.EditNote)
+                    AppTab.INSIGHTS -> com.balamitra.ui.components.BarTab(tab, s.navInsights, Icons.Outlined.Assignment)
                 }
             }
+            com.balamitra.ui.components.SoftTabBar(
+                tabs = tabs,
+                selected = state.activeTab,
+                onSelect = { key ->
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    viewModel.setActiveTab(key as AppTab)
+                }
+            )
         }
     ) { innerPadding ->
         Box(

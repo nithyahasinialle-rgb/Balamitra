@@ -115,7 +115,8 @@ class OnDeviceIndicNluEngine : LLMEngine {
                 "$1.$2"
             )
             // Convert "12 , 8" or "12 . 8" to "12.8"
-            out = out.replace(Regex("""(\d+)\s*[.,]\s*(\d+)"""), "$1.$2")
+            out = out.replace(Regex("""(\d+)\s*\.\s*(\d+)"""), "$1.$2")
+            out = out.replace(Regex("""(\d+),(\d+)"""), "$1.$2")
             // Convert "12 kilos 800 grams" / "12 కిలోల 800 గ్రాములు" to "12.8 kg"
             out = out.replace(
                 Regex("""(\d+)\s*(?:కిలోల|కిలోలు|కేజీల|కేజీలు|kg|kgs|kilos?|किलो)\s*(\d{2,3})\s*(?:గ్రాములు|గ్రామ్|grams?|gm|g|ग्राम)""", RegexOption.IGNORE_CASE)

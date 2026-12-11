@@ -45,7 +45,10 @@ object GrowthEngine {
      */
     fun isReviewRecommended(ageYears: Int, weightKg: Double): Boolean {
         // Broad reference limits (3SD proxy) for 2-5 year olds
+        // Age in whole years cannot place an infant on the growth chart; under-1s need months-based review.
+        if (ageYears < 1) return false
         val lowerGuideline = when (ageYears) {
+            1 -> 7.0 // about WHO -2 SD at 12 months (girls)
             2 -> 9.0
             3 -> 10.5
             4 -> 11.5

@@ -35,7 +35,7 @@ enum class AgeCategory(val minMonths: Int, val maxMonths: Int) {
                 months < 6 -> INFANT_0_6M
                 months < 12 -> INFANT_6_12M
                 months < 36 -> TODDLER_1_3Y
-                months <= 72 -> PRESCHOOL_3_6Y
+                months < 72 -> PRESCHOOL_3_6Y
                 else -> ABOVE_6Y
             }
         }

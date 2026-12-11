@@ -885,6 +885,20 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
             pregnantWomen = s.pregnantWomen,
             postnatalWomen = s.postnatalWomen
         )
+        // The pre-primary teacher has no access to maternal records; voice must not open them either.
+        val maternalTarget = result is VoiceCommandResult.OpenPregnant || result is VoiceCommandResult.OpenPostnatal ||
+            (result is VoiceCommandResult.Navigate && result.destination == "MATERNAL")
+        if (s.userRole == UserRole.PRE_PRIMARY_TEACHER && maternalTarget) {
+            val msg = when (s.currentLanguage) {
+                Language.TELUGU -> "గర్భిణీ, బాలింతల రికార్డులు అంగన్‌వాడీ కార్యకర్తకు మాత్రమే."
+                Language.HINDI -> "गर्भवती और धात्री महिलाओं के रिकॉर्ड केवल आंगनवाड़ी कार्यकर्ता के लिए हैं।"
+                Language.KANNADA -> "ಗರ್ಭಿಣಿ ಮತ್ತು ಬಾಣಂತಿಯರ ದಾಖಲೆಗಳು ಅಂಗನವಾಡಿ ಕಾರ್ಯಕರ್ತೆಗೆ ಮಾತ್ರ."
+                Language.MARATHI -> "गरोदर व स्तनदा मातांच्या नोंदी फक्त अंगणवाडी सेविकेसाठी आहेत."
+                else -> "Pregnancy and mother records are only for the Anganwadi worker."
+            }
+            _uiState.update { it.copy(universalVoiceReply = msg, toastMessage = msg) }
+            return
+        }
         when (result) {
             is VoiceCommandResult.OpenChild -> {
                 selectChild(result.child)

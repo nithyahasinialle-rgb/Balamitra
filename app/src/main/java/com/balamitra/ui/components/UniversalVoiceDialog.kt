@@ -81,9 +81,11 @@ fun UniversalVoiceDialog(
         }
     }
 
+    var micListening by remember { mutableStateOf(false) }
     val speechLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) { result ->
+        micListening = false
         if (result.resultCode == Activity.RESULT_OK) {
             val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
             if (!spoken.isNullOrBlank()) {
@@ -114,21 +116,32 @@ fun UniversalVoiceDialog(
                     color = Color(0xFF485460)
                 )
 
-                Button(
-                    onClick = {
-                        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-                            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                            putExtra(RecognizerIntent.EXTRA_LANGUAGE, state.currentLanguage.localeTag)
-                            putExtra(RecognizerIntent.EXTRA_PROMPT, ExtendedStrings.voiceAssistantTitle(state.currentLanguage))
-                        }
-                        speechLauncher.launch(intent)
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = BrandYellowPrimary, contentColor = DeepBlack),
-                    modifier = Modifier.fillMaxWidth()
+                // 3D voice button: deep gold when off, neon green while listening
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Icon(Icons.Default.Mic, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text("Speak Command (${state.currentLanguage.nativeName})", fontWeight = FontWeight.Bold)
+                    VoiceMicButton(
+                        listening = micListening,
+                        size = 76.dp,
+                        contentDescription = "Speak Command",
+                        onClick = {
+                            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                                putExtra(RecognizerIntent.EXTRA_LANGUAGE, state.currentLanguage.localeTag)
+                                putExtra(RecognizerIntent.EXTRA_PROMPT, ExtendedStrings.voiceAssistantTitle(state.currentLanguage))
+                            }
+                            micListening = true
+                            try { speechLauncher.launch(intent) } catch (e: Exception) { micListening = false }
+                        }
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(
+                        "Tap to speak (${state.currentLanguage.nativeName})",
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 14.sp,
+                        color = Color(0xFF2F3A44)
+                    )
                 }
 
                 // 1-Tap Voice Command Examples

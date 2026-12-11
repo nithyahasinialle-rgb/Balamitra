@@ -16,7 +16,16 @@ object SafetyGuardrail {
         Regex("(?i)\\b(malnourished|malnutrition|stunted|wasted)\\b") to "growth patterns that warrant dietary observation and review",
         Regex("(?i)\\b(adhd|hyperactive disorder)\\b") to "high energy and attention patterns that benefit from structured short games",
         Regex("(?i)\\b(mental retardation|retarded|intellectual disability)\\b") to "individual learning pace worth supporting with concrete materials",
-        Regex("(?i)\\b(has a disease|is sick with|diagnosed with)\\b") to "observed physical indicators to discuss with primary health centre staff"
+        Regex("(?i)\\b(has a disease|is sick with|diagnosed with)\\b") to "observed physical indicators to discuss with primary health centre staff",
+        // Hindi / Marathi
+        Regex("ऑटिज़्म|ऑटिज्म|स्वलीनता") to "सामाजिक संवाद में आगे अवलोकन की ज़रूरत",
+        Regex("कुपोषित|कुपोषण") to "वृद्धि पर ध्यान और समीक्षा की ज़रूरत",
+        // Telugu
+        Regex("ఆటిజం") to "సామాజిక సంభాషణలో మరింత పరిశీలన అవసరం",
+        Regex("పోషకాహార లోపం|పోషకాహార లోపము") to "ఎదుగుదలపై పరిశీలన, సమీక్ష అవసరం",
+        // Kannada
+        Regex("ಆಟಿಸಂ") to "ಸಾಮಾಜಿಕ ಸಂವಹನದಲ್ಲಿ ಹೆಚ್ಚಿನ ಗಮನ ಅಗತ್ಯ",
+        Regex("ಅಪೌಷ್ಟಿಕ") to "ಬೆಳವಣಿಗೆಯ ಪರಿಶೀಲನೆ ಅಗತ್ಯ"
     )
 
     /**

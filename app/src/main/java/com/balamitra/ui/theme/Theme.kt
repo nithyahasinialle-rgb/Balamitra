@@ -17,8 +17,8 @@ val BrandYellowDark = Color(0xFFD49A0E)
 val BrandYellowLight = Color(0xFFFFF8E7)
 val BrandYellowContainer = Color(0xFFFDF0CC)
 val DeepBlack = Color(0xFF121212)
-val CharcoalText = Color(0xFF1E272E)
-val CharcoalLight = Color(0xFF485460)
+val CharcoalText = Color(0xFF151C22)
+val CharcoalLight = Color(0xFF2F3A44)
 
 // Backward compatibility aliases
 val TerracottaPrimary = BrandYellowPrimary
@@ -37,6 +37,24 @@ val TurmericWarm = Color(0xFFD97706)
 val TurmericLight = Color(0xFFFEF3C7)
 val SoftBlue = Color(0xFF1E6091)
 val SoftBlueLight = Color(0xFFE0F2FE)
+
+// Soft UI fusion (design/soft-fusion.html): cream surface, light top-left, warm shade bottom-right
+val SoftHighlight = Color(0xFFFFFFFF)
+val SoftShade = Color(0xFFE4DED1)
+val TextSubtle = Color(0xFF525D68)
+val GoldDeep = Color(0xFFA87400)
+val GoldEdge = Color(0xFFC08C0A)
+val Hairline = Color(0x1A3C3C43)
+// Voice button: deep gold when off, neon green when listening
+val MicGoldLight = Color(0xFFFFE58C)
+val MicGold = Color(0xFFF6C02C)
+val MicGoldMid = Color(0xFFE3A10E)
+val MicGoldDeep = Color(0xFFB98300)
+val NeonGreenLight = Color(0xFFE6FFEF)
+val NeonGreen = Color(0xFF39FF88)
+val NeonGreenMid = Color(0xFF16DB6C)
+val NeonGreenDeep = Color(0xFF0A9B4B)
+val NeonInk = Color(0xFF04361A)
 
 private val LightColorScheme = lightColorScheme(
     primary = BrandYellowPrimary,
@@ -57,13 +75,15 @@ private val LightColorScheme = lightColorScheme(
     onSurface = TextPrimary,
     surfaceVariant = TagBackground,
     onSurfaceVariant = TextSecondary,
-    outline = BorderSubtle
+    outline = BorderSubtle,
+    surfaceContainer = WarmSandBackground,
+    surfaceContainerLow = WarmSandBackground
 )
 
 // Rich Typography: Serif for human warm editorial headlines; SansSerif for crisp body & data
 val BalamitraTypography = Typography(
     displayMedium = TextStyle(
-        fontFamily = FontFamily.Serif,
+        fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Bold,
         fontSize = 26.sp,
         lineHeight = 32.sp,
@@ -71,7 +91,7 @@ val BalamitraTypography = Typography(
         color = TextPrimary
     ),
     headlineLarge = TextStyle(
-        fontFamily = FontFamily.Serif,
+        fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Bold,
         fontSize = 22.sp,
         lineHeight = 28.sp,
@@ -79,7 +99,7 @@ val BalamitraTypography = Typography(
         color = TextPrimary
     ),
     headlineMedium = TextStyle(
-        fontFamily = FontFamily.Serif,
+        fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Bold,
         fontSize = 20.sp,
         lineHeight = 26.sp,
@@ -87,7 +107,7 @@ val BalamitraTypography = Typography(
         color = TextPrimary
     ),
     titleLarge = TextStyle(
-        fontFamily = FontFamily.Serif,
+        fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.SemiBold,
         fontSize = 18.sp,
         lineHeight = 24.sp,
@@ -121,16 +141,16 @@ val BalamitraTypography = Typography(
     bodyMedium = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Normal,
-        fontSize = 13.sp,
-        lineHeight = 19.sp,
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
         letterSpacing = 0.1.sp,
         color = TextSecondary
     ),
     bodySmall = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Normal,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
+        fontSize = 12.5.sp,
+        lineHeight = 17.sp,
         letterSpacing = 0.1.sp,
         color = TextSecondary
     ),
@@ -145,16 +165,16 @@ val BalamitraTypography = Typography(
     labelMedium = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 15.sp,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
         letterSpacing = 0.2.sp,
         color = TextSecondary
     ),
     labelSmall = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Medium,
-        fontSize = 10.sp,
-        lineHeight = 14.sp,
+        fontSize = 11.5.sp,
+        lineHeight = 15.sp,
         letterSpacing = 0.2.sp,
         color = TextSecondary
     )

@@ -66,10 +66,10 @@ fun HeaderBar(
     var languageMenuOpen by remember { mutableStateOf(false) }
 
     Surface(
-        color = BrandYellowPrimary,
+        color = com.balamitra.ui.theme.WarmSandBackground,
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp),
-        shadowElevation = 3.dp
+        shadowElevation = 2.dp
     ) {
         Column(
             modifier = Modifier
@@ -87,19 +87,14 @@ fun HeaderBar(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.weight(1f)
                 ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.balamitra_logo),
-                        contentDescription = "Balamitra Logo",
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    // Logo art as a black vector, no box (design/balamitra-mark.svg)
+                    BalamitraMark(height = 36.dp)
+                    Spacer(modifier = Modifier.width(10.dp))
                     Column(modifier = Modifier.fillMaxWidth()) {
                         Text(
                             text = s.appName,
-                            fontFamily = FontFamily.Serif,
-                            fontWeight = FontWeight.Bold,
+                            fontFamily = FontFamily.SansSerif,
+                            fontWeight = FontWeight.ExtraBold,
                             fontSize = if (s.appName.length > 9) 16.sp else 19.sp,
                             color = DeepBlack,
                             letterSpacing = 0.2.sp,
@@ -113,8 +108,8 @@ fun HeaderBar(
                             fontFamily = FontFamily.SansSerif,
                             fontWeight = FontWeight.Medium,
                             color = Color(0xFF2C3E50),
-                            fontSize = 10.5.sp,
-                            lineHeight = 13.5.sp,
+                            fontSize = 11.5.sp,
+                            lineHeight = 15.sp,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -253,7 +248,9 @@ fun HeaderBar(
                             Text(
                                 text = "${worker.name} • ${worker.centerCode}",
                                 color = DeepBlack,
-                                fontSize = 11.5.sp,
+                                fontSize = 12.5.sp,
+
+                                lineHeight = 18.sp,
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -261,7 +258,9 @@ fun HeaderBar(
                             Text(
                                 text = "${worker.mandal}, ${worker.district}",
                                 color = Color(0xFF2C3E50),
-                                fontSize = 10.sp,
+                                fontSize = 11.5.sp,
+
+                                lineHeight = 17.sp,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -286,7 +285,9 @@ fun HeaderBar(
                                 Spacer(modifier = Modifier.width(3.dp))
                                 Text(
                                     text = "Tour",
-                                    fontSize = 10.sp,
+                                    fontSize = 11.5.sp,
+
+                                    lineHeight = 17.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = DeepBlack
                                 )
@@ -312,7 +313,9 @@ fun HeaderBar(
                                 Spacer(modifier = Modifier.width(3.dp))
                                 Text(
                                     text = s.logoutBtn,
-                                    fontSize = 10.sp,
+                                    fontSize = 11.5.sp,
+
+                                    lineHeight = 17.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = DeepBlack
                                 )
@@ -353,7 +356,9 @@ fun HeaderBar(
                         Text(
                             text = liveDateTime,
                             color = DeepBlack,
-                            fontSize = 10.5.sp,
+                            fontSize = 11.5.sp,
+
+                            lineHeight = 17.sp,
                             fontWeight = FontWeight.Bold,
                             fontFamily = FontFamily.SansSerif
                         )
@@ -385,7 +390,9 @@ fun HeaderBar(
                             Text(
                                 text = if (state.isOfflineProofActive) s.statusOffline else s.statusOnline,
                                 color = Color.White,
-                                fontSize = 9.5.sp,
+                                fontSize = 11.5.sp,
+
+                                lineHeight = 17.sp,
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -410,13 +417,21 @@ fun HeaderBar(
                             Text(
                                 text = "Data: 0.00 KB",
                                 color = DeepBlack,
-                                fontSize = 9.5.sp,
+                                fontSize = 11.5.sp,
+
+                                lineHeight = 17.sp,
                                 fontWeight = FontWeight.Bold
                             )
                         }
                     }
                 }
             }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(com.balamitra.ui.theme.Hairline)
+            )
         }
     }
 }

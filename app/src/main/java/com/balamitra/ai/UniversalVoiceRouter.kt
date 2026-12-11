@@ -99,7 +99,7 @@ object UniversalVoiceRouter {
         }
 
         // 5. Data Entry Check (if weight / kg / ate / height / food mentioned, route to Voice Data Entry with confirmation)
-        if (containsAny(lower, "kg", "weight", "cm", "height", "ate", "బరువు", "కిలో", "తిన్నాడు", "तिला", "वजन", "किलो", "ತೂಕ", "ಕೆಜಿ")) {
+        if (Regex("(?<![a-z])ate(?![a-z])").containsMatchIn(lower) || containsAny(lower, "kg", "weight", "cm", "height", "బరువు", "కిలో", "తిన్నాడు", "तिला", "वजन", "किलो", "ತೂಕ", "ಕೆಜಿ")) {
             return VoiceCommandResult.VoiceDataEntryDraft(
                 clean,
                 reply(lang, "Extracted data from your voice. Please confirm before saving.", "మీ మాటల నుండి వివరాలు సేకరించాము. దయచేసి నిర్ధారించండి.", "आपकी आवाज़ से विवरण निकाल लिया गया है। कृपया पुष्टि करें।", "ನಿಮ್ಮ ಧ್ವನಿಯಿಂದ ವಿವರಗಳನ್ನು ಪಡೆಯಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಖಚಿತಪಡಿಸಿ.", "तुमच्या आवाजातून तपशील काढला आहे. कृपया खात्री करा.")
@@ -173,15 +173,23 @@ object UniversalVoiceRouter {
         return children.firstOrNull { child ->
             val key = child.name.lowercase()
             val aliases = multilingualAliases[key] ?: listOf(key)
-            aliases.any { lower.contains(it) }
+            aliases.any { nameIn(lower, it) }
         }
     }
+
+    /**
+     * Latin-script names must stand alone ("Shiva" must not match "Shivani").
+     * Indic-script names may be followed by a case ending ("రాజుకు"), so they match as a prefix of a word.
+     */
+    private fun nameIn(lower: String, alias: String): Boolean =
+        if (alias.all { it.code < 128 }) Regex("(?<![a-z])" + Regex.escape(alias) + "(?![a-z])").containsMatchIn(lower)
+        else lower.contains(alias)
 
     private fun matchPregnant(lower: String, list: List<PregnantWomanEntity>): PregnantWomanEntity? {
         return list.firstOrNull { woman ->
             val key = woman.name.lowercase()
             val aliases = multilingualAliases[key] ?: listOf(key)
-            aliases.any { lower.contains(it) }
+            aliases.any { nameIn(lower, it) }
         }
     }
 
@@ -189,7 +197,7 @@ object UniversalVoiceRouter {
         return list.firstOrNull { woman ->
             val key = woman.name.lowercase()
             val aliases = multilingualAliases[key] ?: listOf(key)
-            aliases.any { lower.contains(it) }
+            aliases.any { nameIn(lower, it) }
         }
     }
 

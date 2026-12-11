@@ -61,15 +61,17 @@ object ChildEnrollmentVoiceParser {
             extractedAge = numStr.toIntOrNull()
         }
         if (extractedAge == null) {
+            val tokens = lower.split(Regex("""[\s,.:;!?\-]+""")).toSet()
             for ((word, num) in numWordMap) {
-                if (clean.contains(word)) {
+                if (word in tokens) {
                     extractedAge = num
                     break
                 }
             }
         }
         if (extractedAge == null) {
-            val singleDigit = Regex("""\b([1-6])\b""").find(clean)?.groupValues?.get(1)
+            // a lone 1-6 is an age only if it is not a weight, height or decimal ("5 kg", "6.5")
+            val singleDigit = Regex("""(?<![\d.])([1-6])(?![\d.])(?!\s*(?:kg|kgs|kilo|cm|grams?|g\b|\u0C15\u0C3F\u0C32\u0C4B|\u0C15\u0C47\u0C1C\u0C40|\u0915\u093F\u0932\u094B|\u0CA4\u0CC2\u0C95|\u0C95\u0CC6\u0C9C\u0CBF))""", RegexOption.IGNORE_CASE).find(clean)?.groupValues?.get(1)
             extractedAge = singleDigit?.toIntOrNull()
         }
 

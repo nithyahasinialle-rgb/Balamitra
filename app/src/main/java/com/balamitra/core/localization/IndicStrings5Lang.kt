@@ -394,4 +394,60 @@ object ExtendedStrings {
         Language.MARATHI -> if (isOnline) "ऑनलाइन • $pendingCount सिंक प्रलंबित" else "ऑफलाइन • $pendingCount नोंदी रांगेत"
         Language.ENGLISH -> if (isOnline) "Online • $pendingCount Pending Sync" else "Offline • $pendingCount Queued Locally"
     }
+
+    fun phcReferralsLabel(lang: Language): String = when (lang) {
+        Language.TELUGU -> "PHC రిఫరల్స్"
+        Language.HINDI -> "PHC रेफरल"
+        Language.KANNADA -> "PHC ರೆಫರಲ್"
+        Language.MARATHI -> "PHC संदर्भ"
+        Language.ENGLISH -> "PHC referrals"
+    }
+
+    fun needsAttentionTitle(lang: Language): String = when (lang) {
+        Language.TELUGU -> "శ్రద్ధ అవసరం"
+        Language.HINDI -> "ध्यान देने योग्य"
+        Language.KANNADA -> "ಗಮನ ಅಗತ್ಯ"
+        Language.MARATHI -> "लक्ष देणे आवश्यक"
+        Language.ENGLISH -> "Needs attention"
+    }
+
+    fun healthGalleryTitle(lang: Language): String = when (lang) {
+        Language.TELUGU -> "ఆరోగ్య చిత్ర గ్యాలరీ (9)"
+        Language.HINDI -> "रोग एवं स्वास्थ्य चित्र गैलरी"
+        Language.KANNADA -> "ಆರೋಗ್ಯ ಚಿತ್ರ ಗ್ಯಾಲರಿ"
+        Language.MARATHI -> "आरोग्य चित्र गॅलरी"
+        Language.ENGLISH -> "Health picture guide"
+    }
+
+    fun healthGallerySubtitle(lang: Language): String = when (lang) {
+        Language.TELUGU -> "సాధారణ vs రిఫర్ చిత్రాలు • డాక్టర్ సూచన"
+        Language.HINDI -> "सामान्य बनाम रेफर चित्र • डॉक्टर सलाह"
+        Language.KANNADA -> "ಸಾಮಾನ್ಯ vs ರೆಫರ್ ಚಿತ್ರಗಳು • ವೈದ್ಯರ ಸಲಹೆ"
+        Language.MARATHI -> "सामान्य विरुद्ध संदर्भ चित्रे • डॉक्टर सल्ला"
+        Language.ENGLISH -> "Normal vs refer pictures · suggest a PHC visit"
+    }
+
+    fun guidedTourTitle(lang: Language): String = when (lang) {
+        Language.TELUGU -> "గైడెడ్ టూర్"
+        Language.HINDI -> "गाइडेड टूर"
+        Language.KANNADA -> "ಮಾರ್ಗದರ್ಶಿ ಪ್ರವಾಸ"
+        Language.MARATHI -> "मार्गदर्शित टूर"
+        Language.ENGLISH -> "Guided tour"
+    }
+
+    fun guidedTourSubtitle(lang: Language): String = when (lang) {
+        Language.TELUGU -> "ప్రతి ఫీచర్‌ను చూడండి"
+        Language.HINDI -> "हर सुविधा का त्वरित परिचय"
+        Language.KANNADA -> "ಪ್ರತಿ ವೈಶಿಷ್ಟ್ಯದ ಪರಿಚಯ"
+        Language.MARATHI -> "प्रत्येक वैशिष्ट्याची ओळख"
+        Language.ENGLISH -> "A walk through every feature"
+    }
+
+    fun startBtn(lang: Language): String = when (lang) {
+        Language.TELUGU -> "ప్రారంభించు"
+        Language.HINDI -> "शुरू करें"
+        Language.KANNADA -> "ಪ್ರಾರಂಭಿಸಿ"
+        Language.MARATHI -> "सुरू करा"
+        Language.ENGLISH -> "Start"
+    }
 }
