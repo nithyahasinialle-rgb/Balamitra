@@ -228,7 +228,7 @@ fun ChildStoryScreen(
                     ) {
                         Icon(Icons.Default.Collections, contentDescription = null, modifier = Modifier.size(15.dp), tint = Color(0xFF1B4F72))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Disease & Health Picture Gallery (9 Guides)", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1B4F72))
+                        Text(com.balamitra.core.localization.HealthGalleryStrings.galleryTitle(state.currentLanguage), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1B4F72))
                     }
 
                     val childChecklists = state.healthChecklists.filter { it.childId == child.id }
@@ -263,7 +263,7 @@ fun ChildStoryScreen(
                                     Icon(Icons.Default.LocalHospital, contentDescription = null, tint = Color(0xFFC0392B), modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
-                                        text = "Doctor Visit Suggested (PHC / RBSK)",
+                                        text = com.balamitra.core.localization.HealthGalleryStrings.doctorVisitSuggestedTitle(state.currentLanguage),
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = Color(0xFF922B21)
@@ -289,12 +289,12 @@ fun ChildStoryScreen(
                                 ) {
                                     Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(14.dp), tint = Color(0xFF922B21))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("Share Doctor Advice with Parent", fontSize = 11.sp, color = Color(0xFF922B21), fontWeight = FontWeight.Bold)
+                                    Text(com.balamitra.core.localization.HealthGalleryStrings.shareWithParent(state.currentLanguage), fontSize = 11.sp, color = Color(0xFF922B21), fontWeight = FontWeight.Bold)
                                 }
                             }
                         } else {
                             Text(
-                                text = "Latest Health Screening: No Concerning Signs Observed",
+                                text = com.balamitra.core.localization.HealthGalleryStrings.outcomeNoConcern(state.currentLanguage),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = Color(0xFF27AE60)

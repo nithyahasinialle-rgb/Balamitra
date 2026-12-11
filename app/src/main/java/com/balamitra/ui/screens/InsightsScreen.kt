@@ -742,7 +742,7 @@ fun InsightsScreen(
                         onClick = { viewModel.openHealthGallery(null) },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Open Disease & Health Picture Gallery (9 Guides)", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1B4F72))
+                        Text(com.balamitra.core.localization.HealthGalleryStrings.galleryTitle(state.currentLanguage), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1B4F72))
                     }
                 }
             }

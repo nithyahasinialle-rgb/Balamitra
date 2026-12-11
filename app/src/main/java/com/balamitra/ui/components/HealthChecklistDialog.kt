@@ -64,7 +64,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.balamitra.app.R
 import com.balamitra.core.localization.ExtendedStrings
+import com.balamitra.core.localization.HealthGalleryStrings
 import com.balamitra.core.model.HealthScreeningOutcome
+import com.balamitra.core.model.Language
 import com.balamitra.data.local.ChildEntity
 import com.balamitra.data.local.HealthChecklistEntity
 import com.balamitra.ui.state.BalamitraUiState
@@ -167,6 +169,7 @@ fun HealthChecklistDialog(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
+    val lang = state.currentLanguage
     val selectedSigns = remember { mutableStateMapOf<String, MutableSet<String>>() }
     var customNotes by remember { mutableStateOf("") }
     var guardianConsent by remember { mutableStateOf(false) }
@@ -212,6 +215,7 @@ fun HealthChecklistDialog(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 HEALTH_CATEGORIES.forEach { cat ->
+                    val locCat = HealthGalleryStrings.category(cat.id, lang)
                     val checkedSet = selectedSigns.getOrPut(cat.id) { mutableSetOf() }
                     Column(
                         modifier = Modifier
@@ -221,7 +225,7 @@ fun HealthChecklistDialog(
                             .border(1.dp, Color(0xFFE8E5DF), RoundedCornerShape(10.dp))
                             .padding(10.dp)
                     ) {
-                        Text(cat.title, fontWeight = FontWeight.Bold, fontSize = 12.5.sp, color = DeepBlack)
+                        Text(locCat.title, fontWeight = FontWeight.Bold, fontSize = 12.5.sp, color = DeepBlack)
                         Spacer(modifier = Modifier.height(6.dp))
 
                         // Reference Educational Picture comparing Normal vs Concerning Sign (tap to enlarge)
@@ -238,7 +242,7 @@ fun HealthChecklistDialog(
                             Box(modifier = Modifier.fillMaxWidth()) {
                                 Image(
                                     painter = painterResource(id = cat.drawableRes),
-                                    contentDescription = cat.title,
+                                    contentDescription = locCat.title,
                                     contentScale = ContentScale.Fit,
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -256,15 +260,15 @@ fun HealthChecklistDialog(
                                 ) {
                                     Icon(Icons.Default.ZoomIn, contentDescription = null, tint = Color.White, modifier = Modifier.size(12.dp))
                                     Spacer(modifier = Modifier.width(3.dp))
-                                    Text("Tap to enlarge", fontSize = 9.sp, color = Color.White, fontWeight = FontWeight.SemiBold)
+                                    Text(HealthGalleryStrings.tapToEnlarge(lang), fontSize = 9.sp, color = Color.White, fontWeight = FontWeight.SemiBold)
                                 }
                             }
-                            Text(cat.normalGuide, fontSize = 10.sp, color = Color(0xFF2E7D32), fontWeight = FontWeight.Medium)
-                            Text(cat.observePrompt, fontSize = 10.sp, color = Color(0xFF485460))
+                            Text(locCat.normalGuide, fontSize = 10.sp, color = Color(0xFF2E7D32), fontWeight = FontWeight.Medium)
+                            Text(locCat.observePrompt, fontSize = 10.sp, color = Color(0xFF485460))
                         }
 
                         Spacer(modifier = Modifier.height(4.dp))
-                        cat.signs.forEach { sign ->
+                        locCat.signs.forEach { sign ->
                             var isChecked by remember(cat.id, sign) { mutableStateOf(checkedSet.contains(sign)) }
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Checkbox(
@@ -292,7 +296,7 @@ fun HealthChecklistDialog(
                             ) {
                                 Icon(Icons.Default.LocalHospital, contentDescription = null, tint = Color(0xFFC0392B), modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(cat.doctorAdvice, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF922B21))
+                                Text(locCat.doctorAdvice, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF922B21))
                             }
                         }
                     }
@@ -311,9 +315,9 @@ fun HealthChecklistDialog(
                         Icon(Icons.Default.LocalHospital, contentDescription = null, tint = Color(0xFFC0392B), modifier = Modifier.size(20.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Column {
-                            Text("Doctor Visit Suggested", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = Color(0xFF922B21))
+                            Text(HealthGalleryStrings.doctorVisitSuggestedTitle(lang), fontWeight = FontWeight.Bold, fontSize = 12.sp, color = Color(0xFF922B21))
                             Text(
-                                "Concerning sign(s) observed in ${child.name}. Please advise parents to consult a Doctor at PHC / RBSK / Pediatric clinic.",
+                                HealthGalleryStrings.doctorVisitAlertBody(child.name, lang),
                                 fontSize = 10.5.sp,
                                 color = Color(0xFF78281F)
                             )
@@ -324,7 +328,7 @@ fun HealthChecklistDialog(
                 OutlinedTextField(
                     value = customNotes,
                     onValueChange = { customNotes = it },
-                    label = { Text("Additional Written / Voice Notes") },
+                    label = { Text(HealthGalleryStrings.screeningNotesLabel(lang)) },
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -338,7 +342,7 @@ fun HealthChecklistDialog(
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(checked = guardianConsent, onCheckedChange = { guardianConsent = it })
-                        Text("Guardian consent obtained for reference photo", fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                        Text(HealthGalleryStrings.guardianConsentPhoto(lang), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                     }
                     if (guardianConsent) {
                         OutlinedButton(onClick = {
@@ -350,7 +354,7 @@ fun HealthChecklistDialog(
                         }) {
                             Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(if (capturedBitmap == null) "Capture Clinical Photo" else "Retake Photo ✓", fontSize = 11.5.sp)
+                            Text(HealthGalleryStrings.capturePhoto(capturedBitmap != null, lang), fontSize = 11.5.sp)
                         }
                         capturedBitmap?.let { bmp ->
                             Spacer(modifier = Modifier.height(6.dp))
@@ -359,27 +363,27 @@ fun HealthChecklistDialog(
                     }
                 }
 
-                Text("Screening Outcome", fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
+                Text(HealthGalleryStrings.screeningOutcomeTitle(lang), fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
                 FilterChip(
                     selected = outcome == HealthScreeningOutcome.NO_CONCERN,
                     onClick = { outcome = HealthScreeningOutcome.NO_CONCERN },
-                    label = { Text("1. No concerning signs observed", fontSize = 11.sp) }
+                    label = { Text(HealthGalleryStrings.outcomeNoConcern(lang), fontSize = 11.sp) }
                 )
                 FilterChip(
                     selected = outcome == HealthScreeningOutcome.FOLLOW_UP_RECOMMENDED,
                     onClick = { outcome = HealthScreeningOutcome.FOLLOW_UP_RECOMMENDED },
-                    label = { Text("2. Observation recorded; follow-up recommended", fontSize = 11.sp) }
+                    label = { Text(HealthGalleryStrings.outcomeFollowUp(lang), fontSize = 11.sp) }
                 )
                 FilterChip(
                     selected = outcome == HealthScreeningOutcome.MEDICAL_EVALUATION_RECOMMENDED,
                     onClick = { outcome = HealthScreeningOutcome.MEDICAL_EVALUATION_RECOMMENDED },
-                    label = { Text("3. Medical evaluation recommended (PHC/RBSK)", fontSize = 11.sp) }
+                    label = { Text(HealthGalleryStrings.outcomeMedicalEval(lang), fontSize = 11.sp) }
                 )
 
                 OutlinedTextField(
                     value = followUpComments,
                     onValueChange = { followUpComments = it },
-                    label = { Text("Referral / Follow-up Comments") },
+                    label = { Text(HealthGalleryStrings.referralCommentsLabel(lang)) },
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -414,19 +418,24 @@ fun HealthChecklistDialog(
             ) {
                 Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("Save & Generate Referral", fontWeight = FontWeight.Bold)
+                Text(HealthGalleryStrings.saveAndReferBtn(lang), fontWeight = FontWeight.Bold)
             }
         },
-        dismissButton = { OutlinedButton(onClick = onDismiss) { Text("Cancel") } }
+        dismissButton = { OutlinedButton(onClick = onDismiss) { Text(HealthGalleryStrings.cancelBtn(lang)) } }
     )
 
     zoomedCategory?.let { cat ->
-        ZoomableReferenceDialog(category = cat, onDismiss = { zoomedCategory = null })
+        ZoomableReferenceDialog(category = cat, lang = lang, onDismiss = { zoomedCategory = null })
     }
 }
 
 @Composable
-fun ZoomableReferenceDialog(category: HealthCategorySpec, onDismiss: () -> Unit) {
+fun ZoomableReferenceDialog(
+    category: HealthCategorySpec,
+    lang: Language = Language.ENGLISH,
+    onDismiss: () -> Unit
+) {
+    val locCat = HealthGalleryStrings.category(category.id, lang)
     Dialog(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier
@@ -441,14 +450,14 @@ fun ZoomableReferenceDialog(category: HealthCategorySpec, onDismiss: () -> Unit)
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(category.title, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                Text(locCat.title, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f))
                 IconButton(onClick = onDismiss) {
                     Icon(Icons.Default.Close, contentDescription = "Close")
                 }
             }
             Image(
                 painter = painterResource(id = category.drawableRes),
-                contentDescription = category.title,
+                contentDescription = locCat.title,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -456,8 +465,8 @@ fun ZoomableReferenceDialog(category: HealthCategorySpec, onDismiss: () -> Unit)
                     .clip(RoundedCornerShape(10.dp))
                     .background(Color(0xFFF8FAFC))
             )
-            Text(category.normalGuide, fontSize = 11.5.sp, color = Color(0xFF2E7D32), fontWeight = FontWeight.SemiBold)
-            Text(category.observePrompt, fontSize = 11.5.sp, color = Color(0xFF334155))
+            Text(locCat.normalGuide, fontSize = 11.5.sp, color = Color(0xFF2E7D32), fontWeight = FontWeight.SemiBold)
+            Text(locCat.observePrompt, fontSize = 11.5.sp, color = Color(0xFF334155))
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -468,7 +477,7 @@ fun ZoomableReferenceDialog(category: HealthCategorySpec, onDismiss: () -> Unit)
             ) {
                 Icon(Icons.Default.LocalHospital, contentDescription = null, tint = Color(0xFFC0392B), modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(category.doctorAdvice, fontSize = 11.sp, color = Color(0xFF922B21), fontWeight = FontWeight.Medium)
+                Text(locCat.doctorAdvice, fontSize = 11.sp, color = Color(0xFF922B21), fontWeight = FontWeight.Medium)
             }
         }
     }

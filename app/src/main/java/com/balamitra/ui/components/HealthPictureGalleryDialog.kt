@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.balamitra.core.localization.HealthGalleryStrings
 import com.balamitra.core.model.HealthScreeningOutcome
 import com.balamitra.data.local.ChildEntity
 import com.balamitra.data.local.HealthChecklistEntity
@@ -73,6 +74,7 @@ fun HealthPictureGalleryDialog(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
+    val lang = state.currentLanguage
     var selectedChild by remember(initialChild, state.children) {
         mutableStateOf(initialChild ?: state.selectedChild ?: state.children.firstOrNull())
     }
@@ -112,13 +114,13 @@ fun HealthPictureGalleryDialog(
                         Spacer(modifier = Modifier.width(8.dp))
                         Column {
                             Text(
-                                "Disease & Health Picture Gallery",
+                                HealthGalleryStrings.galleryTitle(lang),
                                 color = Color.White,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 15.sp
                             )
                             Text(
-                                "Visual Normal vs Refer Guide • Early Screening Only",
+                                HealthGalleryStrings.gallerySubtitle(lang),
                                 color = Color(0xFFD6EAF8),
                                 fontSize = 10.5.sp
                             )
@@ -138,14 +140,14 @@ fun HealthPictureGalleryDialog(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Checking Child:", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF334155))
+                    Text(HealthGalleryStrings.checkingChildLabel(lang), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF334155))
                     Box {
                         OutlinedButton(
                             onClick = { childMenuExpanded = true },
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                         ) {
                             Text(
-                                selectedChild?.let { "${it.name} (${it.ageYears}y)" } ?: "Select Child",
+                                selectedChild?.let { "${it.name} (${it.ageYears}y)" } ?: HealthGalleryStrings.selectChildLabel(lang),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -178,10 +180,11 @@ fun HealthPictureGalleryDialog(
                     FilterChip(
                         selected = selectedCategoryId == null,
                         onClick = { selectedCategoryId = null },
-                        label = { Text("All (9)", fontSize = 11.sp) }
+                        label = { Text(HealthGalleryStrings.allCategoriesChip(lang), fontSize = 11.sp) }
                     )
                     HEALTH_CATEGORIES.forEach { cat ->
-                        val shortLabel = cat.title.substringAfter(". ").substringBefore(" (").take(16)
+                        val locCat = HealthGalleryStrings.category(cat.id, lang)
+                        val shortLabel = locCat.title.substringAfter(". ").substringBefore(" (").take(18)
                         FilterChip(
                             selected = selectedCategoryId == cat.id,
                             onClick = { selectedCategoryId = if (selectedCategoryId == cat.id) null else cat.id },
@@ -192,6 +195,7 @@ fun HealthPictureGalleryDialog(
 
                 // Doctor Visit Suggested Confirmation Banner
                 referredAlert?.let { (child, cat) ->
+                    val locAlertCat = HealthGalleryStrings.category(cat.id, lang)
                     Card(
                         colors = CardDefaults.cardColors(containerColor = Color(0xFFFDEDEC)),
                         shape = RoundedCornerShape(12.dp),
@@ -205,28 +209,28 @@ fun HealthPictureGalleryDialog(
                                 Icon(Icons.Default.LocalHospital, contentDescription = null, tint = Color(0xFFC0392B), modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    "Doctor Visit Suggested for ${child.name}",
+                                    HealthGalleryStrings.doctorSuggestedFor(child.name, lang),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 12.5.sp,
                                     color = Color(0xFF922B21)
                                 )
                             }
-                            Text(cat.doctorAdvice, fontSize = 11.sp, color = Color(0xFF78281F))
+                            Text(locAlertCat.doctorAdvice, fontSize = 11.sp, color = Color(0xFF78281F))
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 OutlinedButton(
                                     onClick = {
-                                        val msg = "Balamitra Health Screening Notice for ${child.name}: Observed ${cat.title}. ${cat.doctorAdvice}"
+                                        val msg = "Balamitra: ${child.name} — ${locAlertCat.title}. ${locAlertCat.doctorAdvice}"
                                         val intent = Intent(Intent.ACTION_SEND).apply {
                                             type = "text/plain"
                                             putExtra(Intent.EXTRA_TEXT, msg)
                                         }
-                                        context.startActivity(Intent.createChooser(intent, "Share Doctor Advice"))
+                                        context.startActivity(Intent.createChooser(intent, HealthGalleryStrings.shareWithParent(lang)))
                                     },
                                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                                 ) {
                                     Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("Share with Parent", fontSize = 11.sp)
+                                    Text(HealthGalleryStrings.shareWithParent(lang), fontSize = 11.sp)
                                 }
                                 Button(
                                     onClick = {
@@ -236,7 +240,7 @@ fun HealthPictureGalleryDialog(
                                     colors = ButtonDefaults.buttonColors(containerColor = BrandYellowPrimary, contentColor = DeepBlack),
                                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                                 ) {
-                                    Text("Open Full Checklist", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                    Text(HealthGalleryStrings.openFullChecklist(lang), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
@@ -250,6 +254,7 @@ fun HealthPictureGalleryDialog(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     items(visibleCategories, key = { it.id }) { cat ->
+                        val locCat = HealthGalleryStrings.category(cat.id, lang)
                         Card(
                             colors = CardDefaults.cardColors(containerColor = Color.White),
                             shape = RoundedCornerShape(14.dp),
@@ -258,7 +263,7 @@ fun HealthPictureGalleryDialog(
                                 .border(1.dp, Color(0xFFE2E8F0), RoundedCornerShape(14.dp))
                         ) {
                             Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text(cat.title, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = DeepBlack)
+                                Text(locCat.title, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = DeepBlack)
 
                                 Box(
                                     modifier = Modifier
@@ -271,7 +276,7 @@ fun HealthPictureGalleryDialog(
                                 ) {
                                     Image(
                                         painter = painterResource(id = cat.drawableRes),
-                                        contentDescription = cat.title,
+                                        contentDescription = locCat.title,
                                         contentScale = ContentScale.Fit,
                                         modifier = Modifier
                                             .fillMaxWidth()
@@ -288,12 +293,12 @@ fun HealthPictureGalleryDialog(
                                     ) {
                                         Icon(Icons.Default.ZoomIn, contentDescription = null, tint = Color.White, modifier = Modifier.size(13.dp))
                                         Spacer(modifier = Modifier.width(4.dp))
-                                        Text("Zoom", fontSize = 10.sp, color = Color.White, fontWeight = FontWeight.SemiBold)
+                                        Text(HealthGalleryStrings.zoomLabel(lang), fontSize = 10.sp, color = Color.White, fontWeight = FontWeight.SemiBold)
                                     }
                                 }
 
-                                Text(cat.normalGuide, fontSize = 11.5.sp, color = Color(0xFF2E7D32), fontWeight = FontWeight.SemiBold)
-                                Text(cat.observePrompt, fontSize = 11.5.sp, color = Color(0xFF334155))
+                                Text(locCat.normalGuide, fontSize = 11.5.sp, color = Color(0xFF2E7D32), fontWeight = FontWeight.SemiBold)
+                                Text(locCat.observePrompt, fontSize = 11.5.sp, color = Color(0xFF334155))
 
                                 Column(
                                     modifier = Modifier
@@ -303,8 +308,8 @@ fun HealthPictureGalleryDialog(
                                         .padding(8.dp),
                                     verticalArrangement = Arrangement.spacedBy(3.dp)
                                 ) {
-                                    Text("Signs to Watch For:", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF7D6608))
-                                    cat.signs.forEach { sign ->
+                                    Text(HealthGalleryStrings.signsToWatchLabel(lang), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF7D6608))
+                                    locCat.signs.forEach { sign ->
                                         Text("• $sign", fontSize = 11.sp, color = Color(0xFF475569))
                                     }
                                 }
@@ -312,7 +317,7 @@ fun HealthPictureGalleryDialog(
                                 Button(
                                     onClick = {
                                         val target = selectedChild ?: return@Button
-                                        val firstSign = cat.signs.firstOrNull() ?: cat.title
+                                        val firstSign = locCat.signs.firstOrNull() ?: locCat.title
                                         val checklist = HealthChecklistEntity(
                                             childId = target.id,
                                             childName = target.name,
@@ -325,11 +330,11 @@ fun HealthPictureGalleryDialog(
                                             nailSigns = if (cat.id == "nails") firstSign else "",
                                             boneLegSigns = if (cat.id == "bone_legs") firstSign else "",
                                             spinalPostureSigns = if (cat.id == "spinal_posture") firstSign else "",
-                                            customNotes = "Flagged from Visual Disease Gallery: ${cat.title}",
+                                            customNotes = "Flagged from Visual Disease Gallery: ${locCat.title}",
                                             guardianConsent = false,
                                             outcome = HealthScreeningOutcome.MEDICAL_EVALUATION_RECOMMENDED,
                                             referralStatus = "PENDING_PHC",
-                                            followUpComments = cat.doctorAdvice
+                                            followUpComments = locCat.doctorAdvice
                                         )
                                         viewModel.saveHealthChecklist(checklist)
                                         referredAlert = target to cat
@@ -345,7 +350,7 @@ fun HealthPictureGalleryDialog(
                                     Icon(Icons.Default.LocalHospital, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
-                                        "Found in ${selectedChild?.name ?: "Child"}? → Suggest Doctor Visit",
+                                        HealthGalleryStrings.foundSuggestDoctorBtn(selectedChild?.name, lang),
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold
                                     )
@@ -359,6 +364,6 @@ fun HealthPictureGalleryDialog(
     }
 
     zoomedCategory?.let { cat ->
-        ZoomableReferenceDialog(category = cat, onDismiss = { zoomedCategory = null })
+        ZoomableReferenceDialog(category = cat, lang = lang, onDismiss = { zoomedCategory = null })
     }
 }
