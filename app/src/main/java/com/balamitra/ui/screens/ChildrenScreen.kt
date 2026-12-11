@@ -107,7 +107,9 @@ fun ChildrenScreen(
                         text = when (lang) {
                             Language.TELUGU -> "అంగన్‌వాడీ విద్యార్థి ప్రొఫైల్"
                             Language.HINDI -> "आंगनवाड़ी विद्यार्थी प्रोफ़ाइल"
-                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Anganwadi Student Profile"
+                            Language.KANNADA -> "ಅಂಗನವಾಡಿ ವಿದ್ಯಾರ್ಥಿ ಪ್ರೊಫೈಲ್"
+                            Language.MARATHI -> "अंगणवाडी विद्यार्थी प्रोफाइल"
+                            Language.ENGLISH -> "Anganwadi Student Profile"
                         },
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
@@ -116,7 +118,9 @@ fun ChildrenScreen(
                         text = when (lang) {
                             Language.TELUGU -> "నమోదు రిజిస్టర్ 1 & పోషణ్ ట్రాకర్ రికార్డు"
                             Language.HINDI -> "प्रवेश रजिस्टर 1 एवं पोषण ट्रैकर रिकॉर्ड"
-                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "ICDS Register 1 & Poshan Tracker Record"
+                            Language.KANNADA -> "ದಾಖಲಾತಿ ರಿಜಿಸ್ಟರ್ 1 ಮತ್ತು ಪೋಷಣ್ ಟ್ರ್ಯಾಕರ್ ದಾಖಲೆ"
+                            Language.MARATHI -> "नोंदणी रजिस्टर 1 व पोषण ट्रॅकर नोंद"
+                            Language.ENGLISH -> "ICDS Register 1 & Poshan Tracker Record"
                         },
                         fontSize = 11.sp,
                         color = Color(0xFF7F8C8D)

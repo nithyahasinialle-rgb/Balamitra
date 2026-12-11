@@ -451,3 +451,495 @@ object ExtendedStrings {
         Language.ENGLISH -> "Start"
     }
 }
+
+/**
+ * 5-language strings for Maternal Care (Pregnant ANC & Postnatal PNC).
+ */
+object MaternalStrings {
+    fun pregnantTab(count: Int, lang: Language) = when (lang) {
+        Language.TELUGU -> "గర్భిణీలు (ANC • $count)"
+        Language.HINDI -> "गर्भवती (ANC • $count)"
+        Language.KANNADA -> "ಗರ್ಭಿಣಿ (ANC • $count)"
+        Language.MARATHI -> "गरोदर (ANC • $count)"
+        Language.ENGLISH -> "Pregnant (ANC • $count)"
+    }
+
+    fun postnatalTab(count: Int, lang: Language) = when (lang) {
+        Language.TELUGU -> "బాలింతలు (PNC • $count)"
+        Language.HINDI -> "प्रसूता (PNC • $count)"
+        Language.KANNADA -> "ಬಾಣಂತಿ (PNC • $count)"
+        Language.MARATHI -> "स्तनदा (PNC • $count)"
+        Language.ENGLISH -> "Postnatal (PNC • $count)"
+    }
+
+    fun registerAnc(lang: Language) = when (lang) {
+        Language.TELUGU -> "ANC నమోదు"
+        Language.HINDI -> "ANC पंजीकरण"
+        Language.KANNADA -> "ANC ನೋಂದಣಿ"
+        Language.MARATHI -> "ANC नोंदणी"
+        Language.ENGLISH -> "Register ANC"
+    }
+
+    fun registerPnc(lang: Language) = when (lang) {
+        Language.TELUGU -> "PNC నమోదు"
+        Language.HINDI -> "PNC पंजीकरण"
+        Language.KANNADA -> "PNC ನೋಂದಣಿ"
+        Language.MARATHI -> "PNC नोंदणी"
+        Language.ENGLISH -> "Register PNC"
+    }
+
+    fun trimester(tri: Int, lang: Language) = when (lang) {
+        Language.TELUGU -> "త్రైమాసికం $tri"
+        Language.HINDI -> "तिमाही $tri"
+        Language.KANNADA -> "ತ್ರೈಮಾಸಿಕ $tri"
+        Language.MARATHI -> "तिमाही $tri"
+        Language.ENGLISH -> "Trimester $tri"
+    }
+
+    fun highRiskBadge(lang: Language) = when (lang) {
+        Language.TELUGU -> "అధిక ప్రమాదం"
+        Language.HINDI -> "उच्च जोखिम"
+        Language.KANNADA -> "ಹೆಚ್ಚು ಅಪಾಯ"
+        Language.MARATHI -> "अतिजोखीम"
+        Language.ENGLISH -> "HIGH RISK"
+    }
+
+    fun husbandLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "భర్త"
+        Language.HINDI -> "पति"
+        Language.KANNADA -> "ಪತಿ"
+        Language.MARATHI -> "पती"
+        Language.ENGLISH -> "Husband"
+    }
+
+    fun familyLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "కుటుంబం"
+        Language.HINDI -> "परिवार"
+        Language.KANNADA -> "ಕುಟುಂಬ"
+        Language.MARATHI -> "कुटुंब"
+        Language.ENGLISH -> "Family"
+    }
+
+    fun eddShort(lang: Language) = when (lang) {
+        Language.TELUGU -> "ప్రసవ తేదీ"
+        Language.HINDI -> "अपेक्षित प्रसव"
+        Language.KANNADA -> "ಪ್ರಸವ ದಿನಾಂಕ"
+        Language.MARATHI -> "अपेक्षित प्रसूती"
+        Language.ENGLISH -> "EDD"
+    }
+
+    fun deliveredLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "ప్రసవం"
+        Language.HINDI -> "प्रसव"
+        Language.KANNADA -> "ಪ್ರಸವ"
+        Language.MARATHI -> "प्रसूती"
+        Language.ENGLISH -> "Delivered"
+    }
+
+    fun newbornLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "నవజాత శిశువు"
+        Language.HINDI -> "नवजात"
+        Language.KANNADA -> "ನವಜಾತ ಶಿಶು"
+        Language.MARATHI -> "नवजात"
+        Language.ENGLISH -> "Newborn"
+    }
+
+    fun newbornWtLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "శిశువు బరువు"
+        Language.HINDI -> "शिशु वजन"
+        Language.KANNADA -> "ಶಿಶುವಿನ ತೂಕ"
+        Language.MARATHI -> "बाळाचे वजन"
+        Language.ENGLISH -> "Newborn Wt"
+    }
+
+    fun yrsLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "సం."
+        Language.HINDI -> "वर्ष"
+        Language.KANNADA -> "ವರ್ಷ"
+        Language.MARATHI -> "वर्षे"
+        Language.ENGLISH -> "yrs"
+    }
+
+    fun highRiskFollowUpTitle(lang: Language) = when (lang) {
+        Language.TELUGU -> "అధిక ప్రమాద గర్భిణీ ఫాలో-అప్"
+        Language.HINDI -> "उच्च जोखिम गर्भावस्था फॉलो-अप"
+        Language.KANNADA -> "ಹೆಚ್ಚು ಅಪಾಯದ ಗರ್ಭಿಣಿ ಫಾಲೋ-ಅಪ್"
+        Language.MARATHI -> "अतिजोखीम गरोदर पाठपुरावा"
+        Language.ENGLISH -> "High-Risk Pregnancy Follow-Up"
+    }
+
+    fun regHistoryTitle(lang: Language) = when (lang) {
+        Language.TELUGU -> "నమోదు & ప్రసూతి చరిత్ర"
+        Language.HINDI -> "पंजीकरण एवं प्रसूति इतिहास"
+        Language.KANNADA -> "ನೋಂದಣಿ ಮತ್ತು ಪ್ರಸೂತಿ ಇತಿಹಾಸ"
+        Language.MARATHI -> "नोंदणी व प्रसूती इतिहास"
+        Language.ENGLISH -> "Registration & Obstetric History"
+    }
+
+    fun phoneLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "ఫోన్"
+        Language.HINDI -> "फ़ोन"
+        Language.KANNADA -> "ಫೋನ್"
+        Language.MARATHI -> "फोन"
+        Language.ENGLISH -> "Phone"
+    }
+
+    fun expectedDeliveryFull(lang: Language) = when (lang) {
+        Language.TELUGU -> "అంచనా ప్రసవ తేదీ (EDD)"
+        Language.HINDI -> "अपेक्षित प्रसव तिथि (EDD)"
+        Language.KANNADA -> "ನಿರೀಕ್ಷಿತ ಪ್ರಸವ ದಿನಾಂಕ (EDD)"
+        Language.MARATHI -> "अपेक्षित प्रसूती तारीख (EDD)"
+        Language.ENGLISH -> "Expected Delivery Date (EDD)"
+    }
+
+    fun prevPregnancies(lang: Language) = when (lang) {
+        Language.TELUGU -> "మునుపటి గర్భాలు"
+        Language.HINDI -> "पिछले गर्भधारण"
+        Language.KANNADA -> "ಹಿಂದಿನ ಗರ್ಭಧಾರಣೆಗಳು"
+        Language.MARATHI -> "मागील गर्भधारणा"
+        Language.ENGLISH -> "Previous Pregnancies"
+    }
+
+    fun ancVisitsLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "పూర్తయిన ANC సందర్శనలు"
+        Language.HINDI -> "पूर्ण ANC जांच"
+        Language.KANNADA -> "ಪೂರ್ಣಗೊಂಡ ANC ಭೇಟಿಗಳು"
+        Language.MARATHI -> "पूर्ण ANC तपासण्या"
+        Language.ENGLISH -> "ANC Visits Completed"
+    }
+
+    fun ifaTabletsLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "IFA మాత్రలు"
+        Language.HINDI -> "IFA गोलियां"
+        Language.KANNADA -> "IFA ಮಾತ್ರೆಗಳು"
+        Language.MARATHI -> "IFA गोळ्या"
+        Language.ENGLISH -> "IFA Tablets"
+    }
+
+    fun immunizationLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "టీకా స్థితి"
+        Language.HINDI -> "टीकाकरण"
+        Language.KANNADA -> "ಲಸಿಕೆ ಸ್ಥಿತಿ"
+        Language.MARATHI -> "लसीकरण"
+        Language.ENGLISH -> "Immunization"
+    }
+
+    fun nextCheckupLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "తదుపరి తనిఖీ రిమైండర్"
+        Language.HINDI -> "अगली जांच रिमाइंडर"
+        Language.KANNADA -> "ಮುಂದಿನ ತಪಾಸಣೆ ಜ್ಞಾಪನೆ"
+        Language.MARATHI -> "पुढील तपासणी स्मरणपत्र"
+        Language.ENGLISH -> "Next Checkup Reminder"
+    }
+
+    fun viewLinkedFamilyFull(familyId: String, lang: Language) = when (lang) {
+        Language.TELUGU -> "కుటుంబం & ఆరోగ్య చరిత్ర చూడండి ($familyId)"
+        Language.HINDI -> "परिवार एवं स्वास्थ्य इतिहास देखें ($familyId)"
+        Language.KANNADA -> "ಕುಟುಂಬ ಮತ್ತು ಆರೋಗ್ಯ ಇತಿಹಾಸ ನೋಡಿ ($familyId)"
+        Language.MARATHI -> "कुटुंब व आरोग्य इतिहास पहा ($familyId)"
+        Language.ENGLISH -> "View Linked Family & Medical History ($familyId)"
+    }
+
+    fun recordAncTitle(lang: Language) = when (lang) {
+        Language.TELUGU -> "ANC తనిఖీ నమోదు చేయండి"
+        Language.HINDI -> "प्रसवपूर्व जांच (ANC) दर्ज करें"
+        Language.KANNADA -> "ANC ತಪಾಸಣೆ ದಾಖಲಿಸಿ"
+        Language.MARATHI -> "ANC तपासणी नोंदवा"
+        Language.ENGLISH -> "Record Antenatal Checkup (ANC)"
+    }
+
+    fun weightKgLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "బరువు (kg)"
+        Language.HINDI -> "वजन (kg)"
+        Language.KANNADA -> "ತೂಕ (kg)"
+        Language.MARATHI -> "वजन (kg)"
+        Language.ENGLISH -> "Weight (kg)"
+    }
+
+    fun nutritionNotesLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "పోషకాహారం & ఆరోగ్య గమనికలు"
+        Language.HINDI -> "पोषण एवं स्वास्थ्य नोट्स"
+        Language.KANNADA -> "ಪೋಷಣೆ ಮತ್ತು ಆರೋಗ್ಯ ಟಿಪ್ಪಣಿಗಳು"
+        Language.MARATHI -> "पोषण व आरोग्य नोंदी"
+        Language.ENGLISH -> "Nutrition & Health Notes"
+    }
+
+    fun referPhcCheck(lang: Language) = when (lang) {
+        Language.TELUGU -> "అధిక ప్రమాద సమీక్ష కోసం PHC వైద్యులకు రిఫర్ చేయండి"
+        Language.HINDI -> "उच्च जोखिम समीक्षा के लिए PHC डॉक्टर को रेफर करें"
+        Language.KANNADA -> "ಹೆಚ್ಚು ಅಪಾಯದ ಪರಿಶೀಲನೆಗೆ PHC ವೈದ್ಯರಿಗೆ ರೆಫರ್ ಮಾಡಿ"
+        Language.MARATHI -> "अतिजोखीम तपासणीसाठी PHC डॉक्टरांकडे पाठवा"
+        Language.ENGLISH -> "Refer to PHC Medical Officer for High-Risk Review"
+    }
+
+    fun saveAncBtn(lang: Language) = when (lang) {
+        Language.TELUGU -> "ANC తనిఖీ సేవ్ చేసి తదుపరి తేదీ నిర్ణయించండి"
+        Language.HINDI -> "ANC जांच सहेजें और अगली तारीख तय करें"
+        Language.KANNADA -> "ANC ತಪಾಸಣೆ ಉಳಿಸಿ ಮತ್ತು ಮುಂದಿನ ಭೇಟಿ ನಿಗದಿಪಡಿಸಿ"
+        Language.MARATHI -> "ANC तपासणी जतन करा व पुढील भेट ठरवा"
+        Language.ENGLISH -> "Save ANC Checkup & Schedule Next Visit"
+    }
+
+    fun postnatalCareTitle(lang: Language) = when (lang) {
+        Language.TELUGU -> "ప్రసవానంతర సంరక్షణ"
+        Language.HINDI -> "प्रसवोत्तर देखभाल"
+        Language.KANNADA -> "ಪ್ರಸವೋತ್ತರ ಆರೈಕೆ"
+        Language.MARATHI -> "प्रसूतीपश्चात काळजी"
+        Language.ENGLISH -> "Postnatal Care"
+    }
+
+    fun deliverySummaryTitle(lang: Language) = when (lang) {
+        Language.TELUGU -> "ప్రసవం & నవజాత శిశువు వివరాలు"
+        Language.HINDI -> "प्रसव एवं नवजात विवरण"
+        Language.KANNADA -> "ಪ್ರಸವ ಮತ್ತು ನವಜಾತ ಶಿಶು ವಿವರ"
+        Language.MARATHI -> "प्रसूती व नवजात सारांश"
+        Language.ENGLISH -> "Delivery & Newborn Summary"
+    }
+
+    fun deliveryDateLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "ప్రసవ తేదీ"
+        Language.HINDI -> "प्रसव तिथि"
+        Language.KANNADA -> "ಪ್ರಸವ ದಿನಾಂಕ"
+        Language.MARATHI -> "प्रसूती तारीख"
+        Language.ENGLISH -> "Delivery Date"
+    }
+
+    fun pncVisitsLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "PNC సందర్శనలు"
+        Language.HINDI -> "PNC जांच"
+        Language.KANNADA -> "PNC ಭೇಟಿಗಳು"
+        Language.MARATHI -> "PNC भेटी"
+        Language.ENGLISH -> "PNC Visits"
+    }
+
+    fun supplementsLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "మాత్రలు/పోషకాలు"
+        Language.HINDI -> "सप्लीमेंट्स"
+        Language.KANNADA -> "ಪೂರಕಗಳು"
+        Language.MARATHI -> "पूरक आहार/गोळ्या"
+        Language.ENGLISH -> "Supplements"
+    }
+
+    fun nextFollowUpLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "తదుపరి ఫాలో-అప్"
+        Language.HINDI -> "अगला फॉलो-अप"
+        Language.KANNADA -> "ಮುಂದಿನ ಫಾಲೋ-ಅಪ್"
+        Language.MARATHI -> "पुढील पाठपुरावा"
+        Language.ENGLISH -> "Next Follow-up"
+    }
+
+    fun referralHistoryLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "రిఫరల్ చరిత్ర"
+        Language.HINDI -> "रेफरल इतिहास"
+        Language.KANNADA -> "ರೆಫರಲ್ ಇತಿಹಾಸ"
+        Language.MARATHI -> "संदर्भ इतिहास"
+        Language.ENGLISH -> "Referral History"
+    }
+
+    fun viewLinkedFamilyShort(familyId: String, lang: Language) = when (lang) {
+        Language.TELUGU -> "కుటుంబ వివరాలు చూడండి ($familyId)"
+        Language.HINDI -> "परिवार देखें ($familyId)"
+        Language.KANNADA -> "ಕುಟುಂಬ ನೋಡಿ ($familyId)"
+        Language.MARATHI -> "कुटुंब पहा ($familyId)"
+        Language.ENGLISH -> "View Linked Family ($familyId)"
+    }
+
+    fun updatePncTitle(lang: Language) = when (lang) {
+        Language.TELUGU -> "ప్రసవానంతర తనిఖీ అప్‌డేట్"
+        Language.HINDI -> "प्रसवोत्तर जांच अपडेट करें"
+        Language.KANNADA -> "ಪ್ರಸವೋತ್ತರ ತಪಾಸಣೆ ನವೀಕರಿಸಿ"
+        Language.MARATHI -> "प्रसूतीपश्चात तपासणी अद्यतनित करा"
+        Language.ENGLISH -> "Update Postnatal Checkup"
+    }
+
+    fun maternalObsLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "తల్లి ఆరోగ్య పరిశీలన"
+        Language.HINDI -> "मातृ स्वास्थ्य अवलोकन"
+        Language.KANNADA -> "ತಾಯಿಯ ಆರೋಗ್ಯ ವೀಕ್ಷಣೆ"
+        Language.MARATHI -> "मातेची आरोग्य नोंद"
+        Language.ENGLISH -> "Maternal Health Observation"
+    }
+
+    fun breastfeedingObsLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "తల్లిపాలు పట్టే పరిశీలన"
+        Language.HINDI -> "स्तनपान अवलोकन"
+        Language.KANNADA -> "ಸ್ತನ್ಯಪಾನ ವೀಕ್ಷಣೆ"
+        Language.MARATHI -> "स्तनपान नोंद"
+        Language.ENGLISH -> "Breastfeeding Observation"
+    }
+
+    fun maternalNutritionLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "తల్లి పోషకాహారం & మాత్రలు"
+        Language.HINDI -> "मातृ पोषण एवं सप्लीमेंट्स"
+        Language.KANNADA -> "ತಾಯಿಯ ಪೋಷಣೆ ಮತ್ತು ಪೂರಕಗಳು"
+        Language.MARATHI -> "मातेचे पोषण व गोळ्या"
+        Language.ENGLISH -> "Maternal Nutrition & Supplements"
+    }
+
+    fun savePncBtn(lang: Language) = when (lang) {
+        Language.TELUGU -> "PNC సందర్శన & ఫాలో-అప్ సేవ్ చేయండి"
+        Language.HINDI -> "PNC जांच एवं फॉलो-अप सहेजें"
+        Language.KANNADA -> "PNC ಭೇಟಿ ಮತ್ತು ಫಾಲೋ-ಅಪ್ ಉಳಿಸಿ"
+        Language.MARATHI -> "PNC भेट व पाठपुरावा जतन करा"
+        Language.ENGLISH -> "Save PNC Visit & Follow-Up"
+    }
+
+    fun regPregDialogTitle(lang: Language) = when (lang) {
+        Language.TELUGU -> "గర్భిణీ నమోదు (ANC)"
+        Language.HINDI -> "गर्भवती महिला पंजीकरण (ANC)"
+        Language.KANNADA -> "ಗರ್ಭಿಣಿ ಮಹಿಳೆ ನೋಂದಣಿ (ANC)"
+        Language.MARATHI -> "गरोदर महिला नोंदणी (ANC)"
+        Language.ENGLISH -> "Register Pregnant Woman (ANC)"
+    }
+
+    fun regPostDialogTitle(lang: Language) = when (lang) {
+        Language.TELUGU -> "బాలింత నమోదు (PNC)"
+        Language.HINDI -> "प्रसूता माता पंजीकरण (PNC)"
+        Language.KANNADA -> "ಬಾಣಂತಿ ತಾಯಿ ನೋಂದಣಿ (PNC)"
+        Language.MARATHI -> "स्तनदा माता नोंदणी (PNC)"
+        Language.ENGLISH -> "Register Postnatal Mother (PNC)"
+    }
+
+    fun womanNameLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "మహిళ పేరు *"
+        Language.HINDI -> "महिला का नाम *"
+        Language.KANNADA -> "ಮಹಿಳೆಯ ಹೆಸರು *"
+        Language.MARATHI -> "महिलेचे नाव *"
+        Language.ENGLISH -> "Woman Name *"
+    }
+
+    fun motherNameLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "తల్లి పేరు *"
+        Language.HINDI -> "माता का नाम *"
+        Language.KANNADA -> "ತಾಯಿಯ ಹೆಸರು *"
+        Language.MARATHI -> "आईचे नाव *"
+        Language.ENGLISH -> "Mother Name *"
+    }
+
+    fun newbornNameInputLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "శిశువు పేరు *"
+        Language.HINDI -> "नवजात का नाम *"
+        Language.KANNADA -> "ಶಿಶುವಿನ ಹೆಸರು *"
+        Language.MARATHI -> "बाळाचे नाव *"
+        Language.ENGLISH -> "Newborn Name *"
+    }
+
+    fun newbornBirthWtLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "పుట్టినప్పటి బరువు (kg)"
+        Language.HINDI -> "जन्म के समय वजन (kg)"
+        Language.KANNADA -> "ಜನನದ ತೂಕ (kg)"
+        Language.MARATHI -> "जन्मताचे वजन (kg)"
+        Language.ENGLISH -> "Newborn Birth Weight (kg)"
+    }
+
+    fun ageLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "వయసు"
+        Language.HINDI -> "उम्र"
+        Language.KANNADA -> "ವಯಸ್ಸು"
+        Language.MARATHI -> "वय"
+        Language.ENGLISH -> "Age"
+    }
+
+    fun trimesterInputLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "త్రైమాసికం (1-3)"
+        Language.HINDI -> "तिमाही (1-3)"
+        Language.KANNADA -> "ತ್ರೈಮಾಸಿಕ (1-3)"
+        Language.MARATHI -> "तिमाही (1-3)"
+        Language.ENGLISH -> "Trimester (1-3)"
+    }
+
+    fun husbandInputLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "భర్త పేరు"
+        Language.HINDI -> "पति का नाम"
+        Language.KANNADA -> "ಪತಿಯ ಹೆಸರು"
+        Language.MARATHI -> "पतीचे नाव"
+        Language.ENGLISH -> "Husband Name"
+    }
+
+    fun wardLabel(lang: Language) = when (lang) {
+        Language.TELUGU -> "వార్డు"
+        Language.HINDI -> "वार्ड"
+        Language.KANNADA -> "ವಾರ್ಡ್"
+        Language.MARATHI -> "वॉर्ड"
+        Language.ENGLISH -> "Ward"
+    }
+
+    fun registerBtn(lang: Language) = when (lang) {
+        Language.TELUGU -> "నమోదు చేయి"
+        Language.HINDI -> "पंजीकृत करें"
+        Language.KANNADA -> "ನೋಂದಾಯಿಸಿ"
+        Language.MARATHI -> "नोंदणी करा"
+        Language.ENGLISH -> "Register"
+    }
+
+    fun cancelBtn(lang: Language) = when (lang) {
+        Language.TELUGU -> "రద్దు"
+        Language.HINDI -> "रद्द करें"
+        Language.KANNADA -> "ರದ್ದು"
+        Language.MARATHI -> "रद्द करा"
+        Language.ENGLISH -> "Cancel"
+    }
+
+    /** Translates common seeded clinical phrases in maternal records into the selected language. */
+    fun localizeClinicalValue(raw: String, lang: Language): String {
+        if (lang == Language.ENGLISH || raw.isBlank()) return raw
+        var out = raw
+        val replacements = when (lang) {
+            Language.TELUGU -> listOf(
+                "Exclusive Breastfeeding initiated" to "తల్లిపాలు మాత్రమే ప్రారంభించబడింది",
+                "Exclusive Breastfeeding" to "తల్లిపాలు మాత్రమే",
+                "Normal Institutional" to "సాధారణ ఆసుపత్రి ప్రసవం",
+                "Stable postnatal recovery" to "ప్రసవానంతర ఆరోగ్యం స్థిరంగా ఉంది",
+                "Severe Anemia" to "తీవ్రమైన రక్తహీనత",
+                "High BP" to "అధిక రక్తపోటు",
+                "Gestational" to "గర్భధారణ",
+                "None" to "ఏమీ లేదు",
+                "TT-1 & TT-2 Completed" to "TT-1 & TT-2 పూర్తయ్యాయి",
+                "TT-1 Given" to "TT-1 ఇవ్వబడింది",
+                "IFA & Calcium active" to "IFA & కాల్షియం కొనసాగుతోంది"
+            )
+            Language.HINDI -> listOf(
+                "Exclusive Breastfeeding initiated" to "केवल स्तनपान शुरू किया गया",
+                "Exclusive Breastfeeding" to "केवल स्तनपान",
+                "Normal Institutional" to "सामान्य संस्थागत प्रसव",
+                "Stable postnatal recovery" to "प्रसवोत्तर स्वास्थ्य स्थिर है",
+                "Severe Anemia" to "गंभीर एनीमिया",
+                "High BP" to "उच्च रक्तचाप",
+                "Gestational" to "गर्भकालीन",
+                "None" to "कोई नहीं",
+                "TT-1 & TT-2 Completed" to "TT-1 और TT-2 पूर्ण",
+                "TT-1 Given" to "TT-1 दिया गया",
+                "IFA & Calcium active" to "IFA और कैल्शियम सक्रिय"
+            )
+            Language.KANNADA -> listOf(
+                "Exclusive Breastfeeding initiated" to "ಕೇವಲ ತಾಯಿ ಹಾಲು ಪ್ರಾರಂಭಿಸಲಾಗಿದೆ",
+                "Exclusive Breastfeeding" to "ಕೇವಲ ತಾಯಿ ಹಾಲು",
+                "Normal Institutional" to "ಸಾಮಾನ್ಯ ಆಸ್ಪತ್ರೆ ಪ್ರಸವ",
+                "Stable postnatal recovery" to "ಪ್ರಸವೋತ್ತರ ಆರೋಗ್ಯ ಸ್ಥಿರವಾಗಿದೆ",
+                "Severe Anemia" to "ತೀವ್ರ ರಕ್ತಹೀನತೆ",
+                "High BP" to "ಅಧಿಕ ರಕ್ತದೊತ್ತಡ",
+                "None" to "ಯಾವುದೂ ಇಲ್ಲ",
+                "TT-1 & TT-2 Completed" to "TT-1 ಮತ್ತು TT-2 ಪೂರ್ಣ",
+                "TT-1 Given" to "TT-1 ನೀಡಲಾಗಿದೆ",
+                "IFA & Calcium active" to "IFA ಮತ್ತು ಕ್ಯಾಲ್ಸಿಯಂ ಸಕ್ರಿಯ"
+            )
+            Language.MARATHI -> listOf(
+                "Exclusive Breastfeeding initiated" to "केवळ स्तनपान सुरू केले",
+                "Exclusive Breastfeeding" to "केवळ स्तनपान",
+                "Normal Institutional" to "सामान्य रुग्णालय प्रसूती",
+                "Stable postnatal recovery" to "प्रसूतीपश्चात प्रकृती स्थिर आहे",
+                "Severe Anemia" to "तीव्र रक्तक्षय",
+                "High BP" to "उच्च रक्तदाब",
+                "None" to "काहीही नाही",
+                "TT-1 & TT-2 Completed" to "TT-1 व TT-2 पूर्ण",
+                "TT-1 Given" to "TT-1 दिले",
+                "IFA & Calcium active" to "IFA व कॅल्शियम सुरू"
+            )
+            Language.ENGLISH -> emptyList()
+        }
+        for ((en, loc) in replacements) {
+            out = out.replace(en, loc, ignoreCase = true)
+        }
+        return out
+    }
+}

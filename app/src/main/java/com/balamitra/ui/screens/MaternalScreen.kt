@@ -56,6 +56,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.balamitra.core.localization.ExtendedStrings
+import com.balamitra.core.localization.MaternalStrings
+import com.balamitra.core.model.Language
 import com.balamitra.data.local.PostnatalWomanEntity
 import com.balamitra.data.local.PregnantWomanEntity
 import com.balamitra.ui.state.BalamitraUiState
@@ -81,6 +83,7 @@ fun MaternalScreen(
     if (state.selectedPregnantWoman != null) {
         PregnantDetailView(
             woman = state.selectedPregnantWoman,
+            lang = lang,
             dateFormat = dateFormat,
             viewModel = viewModel,
             onBack = { viewModel.selectPregnantWoman(null) },
@@ -92,6 +95,7 @@ fun MaternalScreen(
     if (state.selectedPostnatalWoman != null) {
         PostnatalDetailView(
             woman = state.selectedPostnatalWoman,
+            lang = lang,
             dateFormat = dateFormat,
             viewModel = viewModel,
             onBack = { viewModel.selectPostnatalWoman(null) },
@@ -105,12 +109,12 @@ fun MaternalScreen(
             Tab(
                 selected = subTab == 0,
                 onClick = { subTab = 0 },
-                text = { Text("Pregnant (ANC • ${state.pregnantWomen.size})", fontWeight = FontWeight.Bold, fontSize = 12.sp) }
+                text = { Text(MaternalStrings.pregnantTab(state.pregnantWomen.size, lang), fontWeight = FontWeight.Bold, fontSize = 12.sp) }
             )
             Tab(
                 selected = subTab == 1,
                 onClick = { subTab = 1 },
-                text = { Text("Postnatal (PNC • ${state.postnatalWomen.size})", fontWeight = FontWeight.Bold, fontSize = 12.sp) }
+                text = { Text(MaternalStrings.postnatalTab(state.postnatalWomen.size, lang), fontWeight = FontWeight.Bold, fontSize = 12.sp) }
             )
         }
 
@@ -118,6 +122,7 @@ fun MaternalScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(14.dp),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 96.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             item {
@@ -140,7 +145,7 @@ fun MaternalScreen(
                     ) {
                         Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text(if (subTab == 0) "Register ANC" else "Register PNC", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        Text(if (subTab == 0) MaternalStrings.registerAnc(lang) else MaternalStrings.registerPnc(lang), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -182,7 +187,7 @@ fun MaternalScreen(
                                     Text(woman.name, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
-                                        "Trimester ${woman.trimester}",
+                                        MaternalStrings.trimester(woman.trimester, lang),
                                         fontSize = 10.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = Color(0xFF1B4F72),
@@ -194,7 +199,7 @@ fun MaternalScreen(
                                     if (woman.isHighRisk) {
                                         Spacer(modifier = Modifier.width(4.dp))
                                         Text(
-                                            "HIGH RISK",
+                                            MaternalStrings.highRiskBadge(lang),
                                             fontSize = 9.5.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = Color.White,
@@ -206,12 +211,12 @@ fun MaternalScreen(
                                     }
                                 }
                                 Text(
-                                    "Husband: ${woman.husbandName} • Family: ${woman.familyId}",
+                                    "${MaternalStrings.husbandLabel(lang)}: ${woman.husbandName} • ${MaternalStrings.familyLabel(lang)}: ${woman.familyId}",
                                     fontSize = 11.sp,
                                     color = Color(0xFF566573)
                                 )
                                 Text(
-                                    "EDD: ${dateFormat.format(Date(woman.expectedDeliveryDateMs))} • Hb: ${woman.hemoglobinGdL} g/dL • BP: ${woman.bpSystolic}/${woman.bpDiastolic}",
+                                    "${MaternalStrings.eddShort(lang)}: ${dateFormat.format(Date(woman.expectedDeliveryDateMs))} • Hb: ${woman.hemoglobinGdL} g/dL • BP: ${woman.bpSystolic}/${woman.bpDiastolic}",
                                     fontSize = 10.5.sp,
                                     color = Color(0xFF2E7D32),
                                     fontWeight = FontWeight.Medium
@@ -236,7 +241,7 @@ fun MaternalScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text("${woman.name} + Newborn (${woman.newbornName})", fontWeight = FontWeight.Bold, fontSize = 14.5.sp)
+                                Text("${woman.name} + ${MaternalStrings.newbornLabel(lang)} (${woman.newbornName})", fontWeight = FontWeight.Bold, fontSize = 14.5.sp)
                                 Text(
                                     "PNC ${woman.pncVisitsCompleted}",
                                     fontSize = 10.sp,
@@ -250,12 +255,12 @@ fun MaternalScreen(
                             }
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                "Delivered: ${dateFormat.format(Date(woman.deliveryDateMs))} (${woman.deliveryType}) • Family: ${woman.familyId}",
+                                "${MaternalStrings.deliveredLabel(lang)}: ${dateFormat.format(Date(woman.deliveryDateMs))} (${MaternalStrings.localizeClinicalValue(woman.deliveryType, lang)}) • ${MaternalStrings.familyLabel(lang)}: ${woman.familyId}",
                                 fontSize = 11.sp,
                                 color = Color(0xFF566573)
                             )
                             Text(
-                                "Newborn Wt: ${woman.newbornWeightKg} kg • ${woman.breastfeedingStatus}",
+                                "${MaternalStrings.newbornWtLabel(lang)}: ${woman.newbornWeightKg} kg • ${MaternalStrings.localizeClinicalValue(woman.breastfeedingStatus, lang)}",
                                 fontSize = 11.sp,
                                 color = Color(0xFF1B4F72),
                                 fontWeight = FontWeight.Medium
@@ -269,6 +274,7 @@ fun MaternalScreen(
 
     if (showAddPregnantDialog) {
         AddPregnantWomanDialog(
+            lang = lang,
             onDismiss = { showAddPregnantDialog = false },
             onSave = { woman ->
                 viewModel.savePregnantWoman(woman)
@@ -279,6 +285,7 @@ fun MaternalScreen(
 
     if (showAddPostnatalDialog) {
         AddPostnatalWomanDialog(
+            lang = lang,
             onDismiss = { showAddPostnatalDialog = false },
             onSave = { woman ->
                 viewModel.savePostnatalWoman(woman)
@@ -291,6 +298,7 @@ fun MaternalScreen(
 @Composable
 private fun PregnantDetailView(
     woman: PregnantWomanEntity,
+    lang: Language,
     dateFormat: SimpleDateFormat,
     viewModel: BalamitraViewModel,
     onBack: () -> Unit,
@@ -315,8 +323,8 @@ private fun PregnantDetailView(
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
             }
             Column {
-                Text("${woman.name} (${woman.ageYears} yrs)", fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                Text("Trimester ${woman.trimester} • Family ID: ${woman.familyId}", fontSize = 12.sp, color = Color(0xFF566573))
+                Text("${woman.name} (${woman.ageYears} ${MaternalStrings.yrsLabel(lang)})", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                Text("${MaternalStrings.trimester(woman.trimester, lang)} • ${MaternalStrings.familyLabel(lang)}: ${woman.familyId}", fontSize = 12.sp, color = Color(0xFF566573))
             }
         }
 
@@ -330,8 +338,8 @@ private fun PregnantDetailView(
                     Icon(Icons.Default.Warning, contentDescription = null, tint = Color(0xFFC0392B))
                     Spacer(modifier = Modifier.width(8.dp))
                     Column {
-                        Text("High-Risk Pregnancy Follow-Up", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Color(0xFFC0392B))
-                        Text(woman.highRiskReason, fontSize = 11.5.sp, color = Color(0xFF78281F))
+                        Text(MaternalStrings.highRiskFollowUpTitle(lang), fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Color(0xFFC0392B))
+                        Text(MaternalStrings.localizeClinicalValue(woman.highRiskReason, lang), fontSize = 11.5.sp, color = Color(0xFF78281F))
                     }
                 }
             }
@@ -339,44 +347,44 @@ private fun PregnantDetailView(
 
         Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(14.dp)) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Registration & Obstetric History", fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                Text("Husband: ${woman.husbandName} • Phone: ${woman.phone}", fontSize = 12.sp)
-                Text("Expected Delivery Date (EDD): ${dateFormat.format(Date(woman.expectedDeliveryDateMs))}", fontSize = 12.sp, color = Color(0xFF1E8449), fontWeight = FontWeight.SemiBold)
-                Text("Previous Pregnancies: ${woman.previousPregnancies} (${woman.previousComplications})", fontSize = 12.sp)
-                Text("ANC Visits Completed: ${woman.ancVisitsCompleted} • IFA Tablets: ${woman.ifaTabletsCount}", fontSize = 12.sp)
-                Text("Immunization: ${woman.ttImmunizationStatus}", fontSize = 12.sp)
+                Text(MaternalStrings.regHistoryTitle(lang), fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                Text("${MaternalStrings.husbandLabel(lang)}: ${woman.husbandName} • ${MaternalStrings.phoneLabel(lang)}: ${woman.phone}", fontSize = 12.sp)
+                Text("${MaternalStrings.expectedDeliveryFull(lang)}: ${dateFormat.format(Date(woman.expectedDeliveryDateMs))}", fontSize = 12.sp, color = Color(0xFF1E8449), fontWeight = FontWeight.SemiBold)
+                Text("${MaternalStrings.prevPregnancies(lang)}: ${woman.previousPregnancies} (${MaternalStrings.localizeClinicalValue(woman.previousComplications, lang)})", fontSize = 12.sp)
+                Text("${MaternalStrings.ancVisitsLabel(lang)}: ${woman.ancVisitsCompleted} • ${MaternalStrings.ifaTabletsLabel(lang)}: ${woman.ifaTabletsCount}", fontSize = 12.sp)
+                Text("${MaternalStrings.immunizationLabel(lang)}: ${MaternalStrings.localizeClinicalValue(woman.ttImmunizationStatus, lang)}", fontSize = 12.sp)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.CalendarToday, contentDescription = null, modifier = Modifier.size(14.dp), tint = Color(0xFF1B4F72))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Next Checkup Reminder: ${dateFormat.format(Date(woman.nextAppointmentMs))}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1B4F72))
+                    Text("${MaternalStrings.nextCheckupLabel(lang)}: ${dateFormat.format(Date(woman.nextAppointmentMs))}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1B4F72))
                 }
                 OutlinedButton(onClick = { viewModel.openFamilyProfile(woman.familyId) }) {
                     Icon(Icons.Default.FamilyRestroom, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("View Linked Family & Medical History (${woman.familyId})", fontSize = 11.5.sp)
+                    Text(MaternalStrings.viewLinkedFamilyFull(woman.familyId, lang), fontSize = 11.5.sp)
                 }
             }
         }
 
         Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(14.dp)) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Record Antenatal Checkup (ANC)", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                Text(MaternalStrings.recordAncTitle(lang), fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(value = weightText, onValueChange = { weightText = it }, label = { Text("Weight (kg)") }, modifier = Modifier.weight(1f))
+                    OutlinedTextField(value = weightText, onValueChange = { weightText = it }, label = { Text(MaternalStrings.weightKgLabel(lang)) }, modifier = Modifier.weight(1f))
                     OutlinedTextField(value = hbText, onValueChange = { hbText = it }, label = { Text("Hb (g/dL)") }, modifier = Modifier.weight(1f))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(value = bpSysText, onValueChange = { bpSysText = it }, label = { Text("BP Sys") }, modifier = Modifier.weight(1f))
                     OutlinedTextField(value = bpDiaText, onValueChange = { bpDiaText = it }, label = { Text("BP Dia") }, modifier = Modifier.weight(1f))
                 }
-                OutlinedTextField(value = nutritionNote, onValueChange = { nutritionNote = it }, label = { Text("Nutrition & Health Notes") }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = nutritionNote, onValueChange = { nutritionNote = it }, label = { Text(MaternalStrings.nutritionNotesLabel(lang)) }, modifier = Modifier.fillMaxWidth())
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(
                         checked = referralStatus == "REFERRED_PHC",
                         onCheckedChange = { checked -> referralStatus = if (checked) "REFERRED_PHC" else "NONE" }
                     )
-                    Text("Refer to PHC Medical Officer for High-Risk Review", fontSize = 12.sp)
+                    Text(MaternalStrings.referPhcCheck(lang), fontSize = 12.sp)
                 }
 
                 Button(
@@ -405,7 +413,7 @@ private fun PregnantDetailView(
                 ) {
                     Icon(Icons.Default.LocalHospital, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Save ANC Checkup & Schedule Next Visit", fontWeight = FontWeight.Bold)
+                    Text(MaternalStrings.saveAncBtn(lang), fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -415,6 +423,7 @@ private fun PregnantDetailView(
 @Composable
 private fun PostnatalDetailView(
     woman: PostnatalWomanEntity,
+    lang: Language,
     dateFormat: SimpleDateFormat,
     viewModel: BalamitraViewModel,
     onBack: () -> Unit,
@@ -436,32 +445,32 @@ private fun PostnatalDetailView(
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
             }
             Column {
-                Text("${woman.name} • Postnatal Care", fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                Text("Newborn: ${woman.newbornName} (${woman.newbornGender}, ${woman.newbornWeightKg} kg)", fontSize = 12.sp, color = Color(0xFF1E8449))
+                Text("${woman.name} • ${MaternalStrings.postnatalCareTitle(lang)}", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                Text("${MaternalStrings.newbornLabel(lang)}: ${woman.newbornName} (${woman.newbornGender}, ${woman.newbornWeightKg} kg)", fontSize = 12.sp, color = Color(0xFF1E8449))
             }
         }
 
         Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(14.dp)) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Delivery & Newborn Summary", fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                Text("Delivery Date: ${dateFormat.format(Date(woman.deliveryDateMs))} • ${woman.deliveryType}", fontSize = 12.sp)
-                Text("PNC Visits: ${woman.pncVisitsCompleted} • Supplements: ${woman.supplementationStatus}", fontSize = 12.sp)
-                Text("Next Follow-up: ${dateFormat.format(Date(woman.nextFollowUpMs))}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1B4F72))
-                Text("Referral History: ${woman.referralHistory}", fontSize = 12.sp)
+                Text(MaternalStrings.deliverySummaryTitle(lang), fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                Text("${MaternalStrings.deliveryDateLabel(lang)}: ${dateFormat.format(Date(woman.deliveryDateMs))} • ${MaternalStrings.localizeClinicalValue(woman.deliveryType, lang)}", fontSize = 12.sp)
+                Text("${MaternalStrings.pncVisitsLabel(lang)}: ${woman.pncVisitsCompleted} • ${MaternalStrings.supplementsLabel(lang)}: ${MaternalStrings.localizeClinicalValue(woman.supplementationStatus, lang)}", fontSize = 12.sp)
+                Text("${MaternalStrings.nextFollowUpLabel(lang)}: ${dateFormat.format(Date(woman.nextFollowUpMs))}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1B4F72))
+                Text("${MaternalStrings.referralHistoryLabel(lang)}: ${MaternalStrings.localizeClinicalValue(woman.referralHistory, lang)}", fontSize = 12.sp)
                 OutlinedButton(onClick = { viewModel.openFamilyProfile(woman.familyId) }) {
                     Icon(Icons.Default.FamilyRestroom, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("View Linked Family (${woman.familyId})", fontSize = 11.5.sp)
+                    Text(MaternalStrings.viewLinkedFamilyShort(woman.familyId, lang), fontSize = 11.5.sp)
                 }
             }
         }
 
         Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(14.dp)) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Update Postnatal Checkup", fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                OutlinedTextField(value = maternalNotes, onValueChange = { maternalNotes = it }, label = { Text("Maternal Health Observation") }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(value = breastfeeding, onValueChange = { breastfeeding = it }, label = { Text("Breastfeeding Observation") }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(value = nutritionNotes, onValueChange = { nutritionNotes = it }, label = { Text("Maternal Nutrition & Supplements") }, modifier = Modifier.fillMaxWidth())
+                Text(MaternalStrings.updatePncTitle(lang), fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                OutlinedTextField(value = maternalNotes, onValueChange = { maternalNotes = it }, label = { Text(MaternalStrings.maternalObsLabel(lang)) }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = breastfeeding, onValueChange = { breastfeeding = it }, label = { Text(MaternalStrings.breastfeedingObsLabel(lang)) }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = nutritionNotes, onValueChange = { nutritionNotes = it }, label = { Text(MaternalStrings.maternalNutritionLabel(lang)) }, modifier = Modifier.fillMaxWidth())
                 Button(
                     onClick = {
                         val updated = woman.copy(
@@ -477,7 +486,7 @@ private fun PostnatalDetailView(
                     colors = ButtonDefaults.buttonColors(containerColor = BrandYellowPrimary, contentColor = DeepBlack),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Save PNC Visit & Follow-Up", fontWeight = FontWeight.Bold)
+                    Text(MaternalStrings.savePncBtn(lang), fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -486,6 +495,7 @@ private fun PostnatalDetailView(
 
 @Composable
 private fun AddPregnantWomanDialog(
+    lang: Language,
     onDismiss: () -> Unit,
     onSave: (PregnantWomanEntity) -> Unit
 ) {
@@ -498,18 +508,18 @@ private fun AddPregnantWomanDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Register Pregnant Woman (ANC)", fontWeight = FontWeight.Bold, fontSize = 16.sp) },
+        title = { Text(MaternalStrings.regPregDialogTitle(lang), fontWeight = FontWeight.Bold, fontSize = 16.sp) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Woman Name *") })
+                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text(MaternalStrings.womanNameLabel(lang)) })
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(value = ageText, onValueChange = { ageText = it }, label = { Text("Age") }, modifier = Modifier.weight(1f))
-                    OutlinedTextField(value = trimesterText, onValueChange = { trimesterText = it }, label = { Text("Trimester (1-3)") }, modifier = Modifier.weight(1f))
+                    OutlinedTextField(value = ageText, onValueChange = { ageText = it }, label = { Text(MaternalStrings.ageLabel(lang)) }, modifier = Modifier.weight(1f))
+                    OutlinedTextField(value = trimesterText, onValueChange = { trimesterText = it }, label = { Text(MaternalStrings.trimesterInputLabel(lang)) }, modifier = Modifier.weight(1f))
                 }
-                OutlinedTextField(value = husband, onValueChange = { husband = it }, label = { Text("Husband Name") })
+                OutlinedTextField(value = husband, onValueChange = { husband = it }, label = { Text(MaternalStrings.husbandInputLabel(lang)) })
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(value = hbText, onValueChange = { hbText = it }, label = { Text("Hb (g/dL)") }, modifier = Modifier.weight(1f))
-                    OutlinedTextField(value = ward, onValueChange = { ward = it }, label = { Text("Ward") }, modifier = Modifier.weight(1f))
+                    OutlinedTextField(value = ward, onValueChange = { ward = it }, label = { Text(MaternalStrings.wardLabel(lang)) }, modifier = Modifier.weight(1f))
                 }
             }
         },
@@ -552,14 +562,15 @@ private fun AddPregnantWomanDialog(
                     }
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = BrandYellowPrimary, contentColor = DeepBlack)
-            ) { Text("Register", fontWeight = FontWeight.Bold) }
+            ) { Text(MaternalStrings.registerBtn(lang), fontWeight = FontWeight.Bold) }
         },
-        dismissButton = { OutlinedButton(onClick = onDismiss) { Text("Cancel") } }
+        dismissButton = { OutlinedButton(onClick = onDismiss) { Text(MaternalStrings.cancelBtn(lang)) } }
     )
 }
 
 @Composable
 private fun AddPostnatalWomanDialog(
+    lang: Language,
     onDismiss: () -> Unit,
     onSave: (PostnatalWomanEntity) -> Unit
 ) {
@@ -569,12 +580,12 @@ private fun AddPostnatalWomanDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Register Postnatal Mother (PNC)", fontWeight = FontWeight.Bold, fontSize = 16.sp) },
+        title = { Text(MaternalStrings.regPostDialogTitle(lang), fontWeight = FontWeight.Bold, fontSize = 16.sp) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Mother Name *") })
-                OutlinedTextField(value = newbornName, onValueChange = { newbornName = it }, label = { Text("Newborn Name *") })
-                OutlinedTextField(value = weightText, onValueChange = { weightText = it }, label = { Text("Newborn Birth Weight (kg)") })
+                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text(MaternalStrings.motherNameLabel(lang)) })
+                OutlinedTextField(value = newbornName, onValueChange = { newbornName = it }, label = { Text(MaternalStrings.newbornNameInputLabel(lang)) })
+                OutlinedTextField(value = weightText, onValueChange = { weightText = it }, label = { Text(MaternalStrings.newbornBirthWtLabel(lang)) })
             }
         },
         confirmButton = {
@@ -607,8 +618,8 @@ private fun AddPostnatalWomanDialog(
                     }
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = BrandYellowPrimary, contentColor = DeepBlack)
-            ) { Text("Register", fontWeight = FontWeight.Bold) }
+            ) { Text(MaternalStrings.registerBtn(lang), fontWeight = FontWeight.Bold) }
         },
-        dismissButton = { OutlinedButton(onClick = onDismiss) { Text("Cancel") } }
+        dismissButton = { OutlinedButton(onClick = onDismiss) { Text(MaternalStrings.cancelBtn(lang)) } }
     )
 }
