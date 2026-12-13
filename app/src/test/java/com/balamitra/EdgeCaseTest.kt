@@ -23,7 +23,7 @@ class EdgeCaseTest {
     private fun child(id: String, name: String, age: Int = 4) =
         ChildEntity(id = id, name = name, ageYears = age, gender = "M", preferredLanguage = "te", baselineNotes = "")
 
-    private val kids = listOf(child("c1", "Raju"), child("c2", "Shiva"), child("c3", "Anji"), child("c4", "Chitti"))
+    private val kids = listOf(child("c1", "Raju"), child("c2", "Shiva"), child("c3", "Anji"), child("c4", "Chitti"), child("c5", "Aarav"), child("c6", "Anita"))
 
     private fun route(text: String) =
         UniversalVoiceRouter.route(text, Language.ENGLISH, kids, emptyList(), emptyList())
@@ -179,5 +179,57 @@ class EdgeCaseTest {
 
         val r3 = UniversalVoiceRouter.route("connect the dots for chitti", Language.ENGLISH, kids, emptyList(), emptyList())
         assertTrue(r3 is VoiceCommandResult.OpenChild && r3.action == com.balamitra.core.model.ChildVoiceAction.CONNECT_DOTS)
+    }
+
+    // ---------- Natural Spoken Sentences Across All 9 Languages ----------
+
+    @Test
+    fun voice_hindiVazandAndAajKaKaryaWithOpenChild() {
+        val openAnita = kids.first { it.name == "Anita" }
+        val rWeight = UniversalVoiceRouter.route("aarav ka vazand 7 kgs hai", Language.HINDI, kids, emptyList(), emptyList(), currentChild = openAnita)
+        assertTrue(rWeight is VoiceCommandResult.VoiceDataEntryDraft)
+        assertEquals(7.0, OnDeviceIndicNluEngine.extractWeightKg("aarav ka vazand 7 kgs hai") ?: -1.0, 0.01)
+
+        val rDev = UniversalVoiceRouter.route("अनिता वेट 20 किलो आहे", Language.HINDI, kids, emptyList(), emptyList(), currentChild = openAnita)
+        assertTrue(rDev is VoiceCommandResult.VoiceDataEntryDraft)
+        assertEquals(20.0, OnDeviceIndicNluEngine.extractWeightKg("अनिता वेट 20 किलो आहे") ?: -1.0, 0.01)
+
+        val rToday = UniversalVoiceRouter.route("aaj ka karya kya hai", Language.HINDI, kids, emptyList(), emptyList(), currentChild = openAnita)
+        assertTrue(rToday is VoiceCommandResult.Navigate && rToday.destination == "TODAY")
+    }
+
+    @Test
+    fun voice_naturalAbsentAndWeightAcrossAll9Languages() {
+        val absentCases = listOf(
+            Language.ENGLISH to "raju didn't come today",
+            Language.TELUGU to "రాజు ఇవాళ రాలేదు",
+            Language.HINDI to "राजू आज नहीं आया",
+            Language.KANNADA to "ರಾಜು ಇಂದು ಬಂದಿಲ್ಲ",
+            Language.MARATHI to "राजू आज आला नाही",
+            Language.TAMIL to "ராஜு இன்று வரவில்லை",
+            Language.ODIA to "ରାଜୁ ଆଜି ଆସିନାହିଁ",
+            Language.GUJARATI to "રાજુ આજે આવ્યો નથી",
+            Language.PUNJABI to "ਰਾਜੂ ਅੱਜ ਨਹੀਂ ਆਇਆ"
+        )
+        for ((lang, text) in absentCases) {
+            val res = UniversalVoiceRouter.route(text, lang, kids, emptyList(), emptyList())
+            assertTrue("Expected ABSENT for [$lang]: $text", res is VoiceCommandResult.MarkAttendanceConfirm && !res.isPresent)
+        }
+
+        val weightCases = listOf(
+            Language.TELUGU to "రాజు బరువు 12.8 కిలోలు గుట్టు తిన్నాడు",
+            Language.HINDI to "राजू का वजन 11.5 किलो है दाल खाया",
+            Language.KANNADA to "ರಾಜು ತೂಕ 11.5 ಕೆಜಿ ಹಾಲು ಕುಡಿದನು",
+            Language.MARATHI to "राजूचे वजन 10.5 किलो आहे",
+            Language.TAMIL to "ராஜு எடை 11 கிலோ முட்டை சாப்பிட்டான்",
+            Language.ODIA to "ରାଜୁ ଓଜନ 10 କିଲୋ ଅଣ୍ଡା ଖାଇଲା",
+            Language.GUJARATI to "રાજુનું વજન 10.5 કિલો છે",
+            Language.PUNJABI to "ਰਾਜੂ ਦਾ ਵਜ਼ਨ 11 ਕਿਲੋ ਹੈ"
+        )
+        for ((lang, text) in weightCases) {
+            val res = UniversalVoiceRouter.route(text, lang, kids, emptyList(), emptyList())
+            assertTrue("Expected VoiceDataEntryDraft for [$lang]: $text", res is VoiceCommandResult.VoiceDataEntryDraft)
+            assertTrue("Expected valid weight for [$lang]: $text", (OnDeviceIndicNluEngine.extractWeightKg(text) ?: 0.0) >= 7.0)
+        }
     }
 }

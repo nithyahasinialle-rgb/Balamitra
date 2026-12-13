@@ -31,29 +31,29 @@ sealed class VoiceCommandResult {
 object UniversalVoiceRouter {
 
     private val multilingualAliases = mapOf(
-        "raju" to listOf("raju", "రాజు", "राजू", "ರಾಜು"),
-        "lakshmi" to listOf("lakshmi", "లక్ష్మి", "లక్ష్మీ", "लक्ष्मी", "ಲಕ್ಷ್ಮಿ"),
-        "chitti" to listOf("chitti", "చిట్టి", "चिट्टी", "ಚಿಟ್ಟಿ"),
-        "suresh" to listOf("suresh", "సురేష్", "सुरेश", "ಸುರೇಶ್"),
-        "anita" to listOf("anita", "అనిత", "అనితా", "अनिता", "ಅನಿತಾ"),
-        "ramesh" to listOf("ramesh", "రమేష్", "रमेश", "ರಮೇಶ್"),
-        "bhavani" to listOf("bhavani", "భవాని", "भवानी", "ಭವಾನಿ"),
-        "gopi" to listOf("gopi", "గోపి", "గోపీ", "गोपी", "ಗೋಪಿ"),
-        "durga" to listOf("durga", "దుర్గ", "దుర్గా", "दुर्गा", "ದುರ್ಗಾ"),
-        "shiva" to listOf("shiva", "శివ", "शिव", "शिवा", "ಶಿವ"),
-        "radha" to listOf("radha", "రాధ", "రాధా", "राधा", "ರಾಧಾ"),
-        "mahesh" to listOf("mahesh", "మహేష్", "महेश", "ಮಹೇಶ್"),
-        "anji" to listOf("anji", "అంజి", "अंजी", "ಅಂಜಿ"),
-        "venkatesh" to listOf("venkatesh", "వెంకటేష్", "वेंकटेश", "ವೆಂಕಟೇಶ್"),
-        "swapna" to listOf("swapna", "స్వప్న", "स्वप्ना", "ಸ್ವಪ್ನ"),
-        "aarav" to listOf("aarav", "ఆరవ్", "आरव", "ಆರವ್"),
-        "diya" to listOf("diya", "దియా", "दिया", "ದಿಯಾ"),
-        "karthik" to listOf("karthik", "కార్తీక్", "कार्तिक", "ಕಾರ್ತಿಕ್"),
-        "sunitha" to listOf("sunitha", "sunita", "సునీత", "సునీతా", "सुनीता", "ಸುನೀತಾ"),
-        "kavitha" to listOf("kavitha", "kavita", "కవిత", "कविता", "ಕವಿತಾ"),
-        "priya" to listOf("priya", "ప్రియ", "ప్రియా", "प्रिया", "ಪ್ರಿಯಾ"),
-        "anitha" to listOf("anitha", "అనిత", "अनिता", "ಅನಿತಾ"),
-        "deepa" to listOf("deepa", "దీప", "దీపా", "दीपा", "ದೀಪಾ")
+        "raju" to listOf("raju", "రాజు", "राजू", "ರಾಜು", "ராஜு", "ରାଜୁ", "રાજુ", "ਰਾਜੂ"),
+        "lakshmi" to listOf("lakshmi", "laxmi", "లక్ష్మి", "లక్ష్మీ", "लक्ष्मी", "ಲಕ್ಷ್ಮಿ", "லட்சுமி", "ଲକ୍ଷ୍ମୀ", "લક્ષ્મી", "ਲਕਸ਼ਮੀ"),
+        "chitti" to listOf("chitti", "చిట్టి", "चिट्टी", "ಚಿಟ್ಟಿ", "சிட்டி", "ଚିଟ୍ଟି", "ચિટ્ટી", "ਚਿੱਟੀ"),
+        "suresh" to listOf("suresh", "సురేష్", "सुरेश", "ಸುರೇಶ್", "சுரேஷ்", "ସୁରେଶ", "સુરેશ", "ਸੁਰੇਸ਼"),
+        "anita" to listOf("anita", "anitha", "అనిత", "అనితా", "अनिता", "ಅನಿತಾ", "அனிதா", "ଅନିତା", "અનિતા", "ਅਨੀਤਾ"),
+        "ramesh" to listOf("ramesh", "రమేష్", "रमेश", "ರಮೇಶ್", "ரமேஷ்", "ରମେଶ", "રમેશ", "ਰਮੇਸ਼"),
+        "bhavani" to listOf("bhavani", "భవాని", "भवानी", "ಭವಾನಿ", "பவானி", "ଭବାନୀ", "ભવાની", "ਭਵਾਨੀ"),
+        "gopi" to listOf("gopi", "గోపి", "గోపీ", "गोपी", "ಗೋಪಿ", "கோபி", "ଗୋପୀ", "ગોપી", "ਗੋਪੀ"),
+        "durga" to listOf("durga", "దుర్గ", "దుర్గా", "दुर्गा", "ದುರ್ಗಾ", "துர்கா", "ଦୁର୍ଗା", "દુર્ગા", "ਦੁਰਗਾ"),
+        "shiva" to listOf("shiva", "siva", "శివ", "शिव", "शिवा", "ಶಿವ", "சிவா", "ଶିବ", "શિવ", "ਸ਼ਿਵ"),
+        "radha" to listOf("radha", "రాధ", "రాధా", "राधा", "ರಾಧಾ", "ராதா", "ରାଧା", "રાધા", "ਰਾਧਾ"),
+        "mahesh" to listOf("mahesh", "మహేష్", "महेश", "ಮಹೇಶ್", "மகேஷ்", "ମହେଶ", "મહેશ", "ਮਹੇਸ਼"),
+        "anji" to listOf("anji", "అంజి", "अंजी", "ಅಂಜಿ", "அஞ்சி", "ଅଞ୍ଜି", "અંજી", "ਅੰਜੀ"),
+        "venkatesh" to listOf("venkatesh", "వెంకటేష్", "वेंकटेश", "ವೆಂಕಟೇಶ್", "வெங்கடேஷ்", "ଭେଙ୍କଟେଶ", "વેંકટેશ", "ਵੈਂਕਟੇਸ਼"),
+        "swapna" to listOf("swapna", "స్వప్న", "स्वप्ना", "ಸ್ವಪ್ನ", "ஸ்வப்னா", "ସ୍ୱପ୍ନା", "સ્વપ્ના", "ਸਵਪਨਾ"),
+        "aarav" to listOf("aarav", "ఆరవ్", "आरव", "ಆರವ್", "ஆரவ்", "ଆରଭ", "આરવ", "ਆਰਵ"),
+        "diya" to listOf("diya", "దియా", "दिया", "ದಿಯಾ", "தியா", "ଦିଆ", "દિયા", "ਦੀਆ"),
+        "karthik" to listOf("karthik", "కార్తీక్", "कार्तिक", "ಕಾರ್ತಿಕ್", "கார்த்திக்", "କାର୍ତ୍ତିକ", "કાર્તિક", "ਕਾਰਤਿਕ"),
+        "sunitha" to listOf("sunitha", "sunita", "సునీత", "సునీతా", "सुनीता", "ಸುನೀತಾ", "சுனிதா", "ସୁନୀତା", "સુનીતા", "ਸੁਨੀਤਾ"),
+        "kavitha" to listOf("kavitha", "kavita", "కవిత", "कविता", "ಕವಿತಾ", "கவிதா", "କବିତା", "કવિતા", "ਕਵਿਤਾ"),
+        "priya" to listOf("priya", "ప్రియ", "ప్రియా", "प्रिया", "ಪ್ರಿಯಾ", "பிரியா", "ପ୍ରିୟା", "પ્રિયા", "ਪ੍ਰਿਆ"),
+        "anitha" to listOf("anitha", "anita", "అనిత", "అనితా", "अनिता", "ಅನಿತಾ", "அனிதா", "ଅନିତା", "અનિતા", "ਅਨੀਤਾ"),
+        "deepa" to listOf("deepa", "దీప", "దీపా", "दीपा", "ದೀಪಾ", "தீபா", "ଦୀପା", "દીપા", "ਦੀਪਾ")
     )
 
     fun route(
@@ -143,7 +143,44 @@ object UniversalVoiceRouter {
             )
         }
 
-        // 4c. Child Record Section Queries (Activity, Diet/Nutrition, Connect the Dots, What Changed, Why This, Parent, Speech, Timeline)
+        // 4c. Data Entry Check MUST run BEFORE Child Section Queries!
+        // Covers native scripts + Romanized/Hinglish/Tenglish ASR ("aarav ka vazand 7 kgs hai", "अनिता वेट 20 किलो आहे")
+        if (Regex("(?<![a-z])ate(?![a-z])").containsMatchIn(lower) || containsAny(
+                lower,
+                "kg", "kgs", "kilo", "kilos", "kilolu", "weight", "baruvu", "vajan", "vazand", "vajand", "wajan", "bhar", "edai", "ojon",
+                "वेट", "किग्रा", "cm", "height", "ettu", "unchai",
+                "rice", "dal", "egg", "milk", "banana", "khichdi", "roti", "meal", "food",
+                "annam", "pappu", "guddu", "guttu", "gudlu", "paalu", "arati", "tinnadu", "tinnadi", "maatalu", "rangulu",
+                "chawal", "daal", "anda", "doodh", "kela", "khaya", "khayi", "khadha",
+                "saadam", "sadam", "paruppu", "muttai", "saapittan", "bhat", "dimba",
+                "colour", "color", "instruction", "spoke", "walked", "milestone", "observation",
+                "బరువు", "కిలో", "కేజీ", "ఎత్తు", "అన్నం", "పప్పు", "గుడ్డు", "గుట్టు", "పాలు", "తిన్నాడు", "తిన్నది", "మాటలు", "రంగులు",
+                "वजन", "वज़न", "किलो", "चावल", "दाल", "अंडा", "दूध", "खाया", "खाई", "तिला",
+                "ತೂಕ", "ಕೆಜಿ", "ಅನ್ನ", "ಬೇಳೆ", "ಮೊಟ್ಟೆ", "ಹಾಲು", "ತಿಂದ",
+                "वजन", "किलो", "भात", "डाळ", "अंडे", "दूध", "खाल्ले",
+                "எடை", "கிலோ", "சாதம்", "முட்டை", "பால்",
+                "ଓଜନ", "କିଲୋ", "ଭାତ", "ଡାଲି", "ଅଣ୍ଡା",
+                "વજન", "કિલો", "ભાત", "દાળ", "ઈંડું",
+                "ਵਜ਼ਨ", "ਕਿਲੋ", "ਚੌਲ", "ਦਾਲ", "ਆਂਡਾ"
+            )
+        ) {
+            return VoiceCommandResult.VoiceDataEntryDraft(
+                clean,
+                reply(lang, "Extracted data from your voice. Please confirm before saving.", "మీ మాటల నుండి వివరాలు సేకరించాము. దయచేసి నిర్ధారించండి.", "आपकी आवाज़ से विवरण निकाल लिया गया है। कृपया पुष्टि करें।", "ನಿಮ್ಮ ಧ್ವನಿಯಿಂದ ವಿವರಗಳನ್ನು ಪಡೆಯಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಖಚಿತಪಡಿಸಿ.", "तुमच्या आवाजातून तपशील काढला आहे. कृपया खात्री करा.")
+            )
+        }
+
+        // 5. Today / Home Work Query (check BEFORE section queries so "aaj ka karya kya hai" opens Today, not a child's dialog)
+        if (containsAny(lower, "aaj ka karya", "aaj ka kaam", "today work", "today task", "today", "home", "nedu", "నేడు", "आज का कार्य", "आज का काम", "आज", "ಇಂದು", "இன்று", "ଆଜି", "આજ", "ਅੱਜ") &&
+            matchChild(lower, children) == null
+        ) {
+            return VoiceCommandResult.Navigate(
+                "TODAY",
+                reply(lang, "Opening Today's Priorities.", "నేటి ప్రాధాన్యతలను తెరుస్తున్నాను.", "आज की प्राथमिकताएं खोल रही हूँ।", "ಇಂದಿನ ಆದ್ಯತೆ ತೆರೆಯಲಾಗುತ್ತಿದೆ.", "आजचे प्राधान्य उघडत आहे.")
+            )
+        }
+
+        // 5b. Child Record Section Queries (Activity, Diet/Nutrition, Connect the Dots, What Changed, Why This, Parent, Speech, Timeline)
         val queryChild = matchChild(lower, children) ?: currentChild
         if (queryChild != null) {
             if (containsAny(lower, "connect the dots", "connect dots", "dots", "pattern", "చుక్కలు", "కనెక్ట్", "कड़ी", "डॉट्स", "ಪ್ಯಾಟರ್ನ್", "जोडा")) {
@@ -162,7 +199,7 @@ object UniversalVoiceRouter {
                     action = ChildVoiceAction.WHAT_CHANGED
                 )
             }
-            if (containsAny(lower, "why this", "evidence", "reason", "ఎందుకు", "ఆధారం", "क्यों", "सबूत", "ಏಕೆ", "का")) {
+            if (containsAny(lower, "why this", "evidence", "reason", "ఎందుకు", "ఆధారం", "क्यों", "सबूत", "ಏಕೆ", "काबर", "ஏன்", "କାହିଁକି", "શા માટે", "ਕਿਉਂ")) {
                 return VoiceCommandResult.OpenChild(
                     queryChild,
                     reply(lang, "Showing evidence for ${queryChild.name}.", "${queryChild.name} ఆధారాలు చూపుతున్నాను.", "${queryChild.name} का प्रमाण दिखा रही हूँ।", "${queryChild.name} ಸಾಕ್ಷ್ಯ ತೋರಿಸಲಾಗುತ್ತಿದೆ.", "${queryChild.name} चा पुरावा दाखवत आहे."),
@@ -178,7 +215,7 @@ object UniversalVoiceRouter {
                     action = ChildVoiceAction.PARENT_EXPLAIN
                 )
             }
-            if (containsAny(lower, "activity", "perform", "play", "game", "task", "should do", "కార్యాచరణ", "ఆట", "చేయాలి", "गतिविधि", "खेल", "करें", "ಚಟುವಟಿಕೆ", "उपक्रम", "செயல்பாடு", "କାର୍ଯ୍ୟ", "પ્રવૃત્તિ", "ਗਤੀਵਿਧੀ")) {
+            if (containsAny(lower, "activity", "perform", "play", "game", "task", "should do", "కార్యాచరణ", "ఆట", "చేయాలి", "गतिविधि", "खेल", "करवाएं", "करें", "ಚಟುವಟಿಕೆ", "उपक्रम", "செயல்பாடு", "କାର୍ଯ୍ୟ", "પ્રવૃત્તિ", "ਗਤੀਵਿਧੀ")) {
                 return VoiceCommandResult.OpenChild(
                     queryChild,
                     reply(lang, "Scrolling to recommended activity for ${queryChild.name}.", "${queryChild.name} కోసం సూచించిన కార్యాచరణను చూపుతున్నాను.", "${queryChild.name} की गतिविधि दिखा रही हूँ।", "${queryChild.name} ಚಟುವಟಿಕೆ ತೋರಿಸಲಾಗುತ್ತಿದೆ.", "${queryChild.name} चा उपक्रम दाखवत आहे."),
@@ -206,32 +243,6 @@ object UniversalVoiceRouter {
                     section = ChildSection.TIMELINE
                 )
             }
-        }
-
-        // 5. Data Entry Check (weight, height, meals, milestones in native OR Romanized regional scripts -> direct Save/Don't Save popup)
-        if (Regex("(?<![a-z])ate(?![a-z])").containsMatchIn(lower) || containsAny(
-                lower,
-                "kg", "kilo", "kilolu", "weight", "baruvu", "vajan", "wajan", "bhar", "edai", "ojon",
-                "cm", "height", "ettu", "unchai",
-                "rice", "dal", "egg", "milk", "banana", "khichdi", "roti", "meal", "food",
-                "annam", "pappu", "guddu", "guttu", "gudlu", "paalu", "arati", "tinnadu", "tinnadi", "maatalu", "rangulu",
-                "chawal", "daal", "anda", "doodh", "kela", "khaya", "khayi", "khadha",
-                "saadam", "sadam", "paruppu", "muttai", "saapittan", "bhat", "dimba",
-                "colour", "color", "instruction", "spoke", "walked", "milestone", "observation",
-                "బరువు", "కిలో", "కేజీ", "ఎత్తు", "అన్నం", "పప్పు", "గుడ్డు", "గుట్టు", "పాలు", "తిన్నాడు", "తిన్నది", "మాటలు", "రంగులు",
-                "वजन", "किलो", "चावल", "दाल", "अंडा", "दूध", "खाया", "खाई", "तिला",
-                "ತೂಕ", "ಕೆಜಿ", "ಅನ್ನ", "ಬೇಳೆ", "ಮೊಟ್ಟೆ", "ಹಾಲು", "ತಿಂದ",
-                "वजन", "किलो", "भात", "डाळ", "अंडे", "दूध", "खाल्ले",
-                "எடை", "கிலோ", "சாதம்", "முட்டை", "பால்",
-                "ଓଜନ", "କିଲୋ", "ଭାତ", "ଡାଲି", "ଅଣ୍ଡା",
-                "વજન", "કિલો", "ભાત", "દાળ", "ઈંડું",
-                "ਵਜ਼ਨ", "ਕਿਲੋ", "ਚੌਲ", "ਦਾਲ", "ਆਂਡਾ"
-            )
-        ) {
-            return VoiceCommandResult.VoiceDataEntryDraft(
-                clean,
-                reply(lang, "Extracted data from your voice. Please confirm before saving.", "మీ మాటల నుండి వివరాలు సేకరించాము. దయచేసి నిర్ధారించండి.", "आपकी आवाज़ से विवरण निकाल लिया गया है। कृपया पुष्टि करें।", "ನಿಮ್ಮ ಧ್ವನಿಯಿಂದ ವಿವರಗಳನ್ನು ಪಡೆಯಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಖಚಿತಪಡಿಸಿ.", "तुमच्या आवाजातून तपशील काढला आहे. कृपया खात्री करा.")
-            )
         }
 
         // 6. Match Beneficiary by Name & Open Record (e.g., "Sunitha record open cheyyandi")

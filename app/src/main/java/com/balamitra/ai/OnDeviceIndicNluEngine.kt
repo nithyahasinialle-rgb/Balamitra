@@ -143,7 +143,7 @@ class OnDeviceIndicNluEngine : LLMEngine {
 
             // Pattern 2: Weight keyword before number ("బరువు 12.8", "బరువు సుమారు 12.8", "weight is 12.8", "తೂಕ 12.8")
             val keywordBeforeRegex = Regex(
-                """(?:weight|wt|baruvu|vajan|wajan|bhar|edai|ojon|బరువు|వజన్|वजन|ತೂಕ|எடை|ଓଜନ|વજન|ਵਜ਼ਨ)\s*(?:is|was|around|about|hai|undi|ahe|ide|సుమారు|దాదాపు|ఉంది|ఉన్నది|గా|అయింది|వచ్చింది|है|आहे|ಇದೆ|:|=|-)?\s*(\d{1,2}(?:\.\d{1,2})?)(?!\d)""",
+                """(?:weight|wt|baruvu|vajan|vazand|vajand|wajan|bhar|edai|ojon|वेट|బరువు|వజన్|वजन|वज़न|ತೂಕ|எடை|ଓଜନ|વજન|ਵਜ਼ਨ)\s*(?:is|was|around|about|hai|undi|ahe|ide|సుమారు|దాదాపు|ఉంది|ఉన్నది|గా|అయింది|వచ్చింది|है|आहे|ಇದೆ|:|=|-)?\s*(\d{1,2}(?:\.\d{1,2})?)(?!\d)""",
                 RegexOption.IGNORE_CASE
             )
             keywordBeforeRegex.find(normalized)?.let { m ->
