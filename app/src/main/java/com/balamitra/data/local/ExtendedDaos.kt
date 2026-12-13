@@ -19,6 +19,9 @@ interface FamilyDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertFamilies(families: List<FamilyProfileEntity>)
+
+    @Query("UPDATE family_profiles SET syncStatus = 'SYNCED' WHERE familyId = :familyId")
+    suspend fun markFamilySynced(familyId: String)
 }
 
 @Dao
@@ -46,6 +49,12 @@ interface MaternalDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertPostnatalWomen(women: List<PostnatalWomanEntity>)
+
+    @Query("UPDATE pregnant_women SET syncStatus = 'SYNCED' WHERE id = :id")
+    suspend fun markPregnantSynced(id: String)
+
+    @Query("UPDATE postnatal_women SET syncStatus = 'SYNCED' WHERE id = :id")
+    suspend fun markPostnatalSynced(id: String)
 }
 
 @Dao
@@ -61,6 +70,9 @@ interface HealthChecklistDao {
 
     @Query("UPDATE health_checklists SET referralStatus = :status, followUpComments = :comments WHERE id = :id")
     suspend fun updateReferralStatus(id: Long, status: String, comments: String)
+
+    @Query("UPDATE health_checklists SET syncStatus = 'SYNCED' WHERE id = :id")
+    suspend fun markChecklistSynced(id: Long)
 }
 
 @Dao
@@ -91,6 +103,9 @@ interface BiometricAttendanceDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAttendances(records: List<AttendanceRecordEntity>)
+
+    @Query("UPDATE attendance_records SET syncStatus = 'SYNCED' WHERE id = :id")
+    suspend fun markAttendanceSynced(id: String)
 }
 
 @Dao
@@ -101,12 +116,21 @@ interface SyncQueueDao {
     @Query("SELECT * FROM sync_queue WHERE status = 'PENDING' ORDER BY createdAtEpochMs ASC")
     suspend fun getPendingSyncItems(): List<SyncQueueEntity>
 
+    @Query("SELECT * FROM sync_queue WHERE id = :id LIMIT 1")
+    suspend fun getSyncItemById(id: Long): SyncQueueEntity?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun enqueue(item: SyncQueueEntity): Long
 
-    @Query("UPDATE sync_queue SET status = 'SYNCED', conflictNote = :note WHERE id = :id")
-    suspend fun markSynced(id: Long, note: String)
+    @Query("UPDATE sync_queue SET status = 'SYNCED', syncedAtEpochMs = :syncedAtMs, conflictNote = :note WHERE id = :id")
+    suspend fun markSynced(id: Long, note: String, syncedAtMs: Long = System.currentTimeMillis())
 
-    @Query("SELECT COUNT(*) FROM sync_queue WHERE status = 'PENDING'")
+    @Query("UPDATE sync_queue SET status = 'CONFLICT', retryCount = retryCount + 1, conflictNote = :note WHERE id = :id")
+    suspend fun markConflict(id: Long, note: String)
+
+    @Query("SELECT COUNT(*) FROM sync_queue WHERE status IN ('PENDING', 'CONFLICT')")
     fun countPendingSync(): Flow<Int>
+
+    @Query("SELECT COALESCE(SUM(payloadBytes), 0) FROM sync_queue WHERE status = 'PENDING'")
+    fun getPendingPayloadBytes(): Flow<Long>
 }

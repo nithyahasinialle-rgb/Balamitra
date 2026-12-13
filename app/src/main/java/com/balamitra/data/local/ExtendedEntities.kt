@@ -112,6 +112,8 @@ data class FaceTemplateEntity(
     val encryptedTemplate: String, // AES/Base64-encoded normalized facial feature vector
     val consentGranted: Boolean = true,
     val guardianName: String = "",
+    val guardianPhotoBase64: String? = null, // Verification thumbnail captured alongside parental consent
+    val guardianConsentVerifiedAtMs: Long = System.currentTimeMillis(),
     val enrolledAtEpochMs: Long = System.currentTimeMillis(),
     val syncStatus: String = "LOCAL_ONLY" // Biometrics stay encrypted on-device
 )
@@ -123,7 +125,7 @@ data class AttendanceRecordEntity(
     val childName: String,
     val dateKey: String, // yyyy-MM-dd
     val isPresent: Boolean,
-    val method: String, // "FACIAL" or "MANUAL"
+    val method: String, // "FACIAL", "VOICE", or "MANUAL"
     val confidenceScore: Float = 1.0f,
     val markedByRole: String = "ANGANWADI_WORKER",
     val timestampEpochMs: Long = System.currentTimeMillis(),
@@ -133,11 +135,18 @@ data class AttendanceRecordEntity(
 @Entity(tableName = "sync_queue")
 data class SyncQueueEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val entityType: String, // CHILD, PREGNANT, POSTNATAL, HEALTH_CHECKLIST, ATTENDANCE, FAMILY
+    val entityType: String, // CHILD, OBSERVATION, ACTIVITY_ATTEMPT, PREGNANT, POSTNATAL, HEALTH_CHECKLIST, ATTENDANCE, FAMILY
     val entityId: String,
     val action: String, // UPSERT, DELETE
     val payloadSummary: String,
+    val payloadJson: String = "",
+    val payloadBytes: Int = 0,
+    val sha256Checksum: String = "",
+    val idempotencyKey: String = "",
+    val localVersion: Int = 1,
+    val retryCount: Int = 0,
     val createdAtEpochMs: Long = System.currentTimeMillis(),
-    val status: String = "PENDING", // PENDING, SYNCED
+    val syncedAtEpochMs: Long? = null,
+    val status: String = "PENDING", // PENDING, SYNCED, CONFLICT
     val conflictNote: String = ""
 )

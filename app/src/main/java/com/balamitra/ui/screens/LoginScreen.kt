@@ -231,7 +231,30 @@ fun LoginScreen(
 
                     Spacer(modifier = Modifier.height(10.dp))
 
-                    Text("Select Language (5 Languages):", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                    val selectLangHeading = when (state.currentLanguage) {
+                        Language.TELUGU -> "భాషను ఎంచుకోండి (9 భాషలు):"
+                        Language.HINDI -> "भाषा चुनें (9 भाषाएँ):"
+                        Language.KANNADA -> "ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ (9 ಭಾಷೆಗಳು):"
+                        Language.MARATHI -> "भाषा निवडा (9 भाषा):"
+                        Language.TAMIL -> "மொழியைத் தேர்ந்தெடுக்கவும் (9 மொழிகள்):"
+                        Language.ODIA -> "ଭାଷା ବାଛନ୍ତୁ (୯ଟି ଭାଷା):"
+                        Language.GUJARATI -> "ભાષા પસંદ કરો (9 ભાષાઓ):"
+                        Language.PUNJABI -> "ਭਾਸ਼ਾ ਚੁਣੋ (9 ਭਾਸ਼ਾਵਾਂ):"
+                        Language.ENGLISH -> "Select Language (9 Languages):"
+                    }
+                    val selectRoleHeading = when (state.currentLanguage) {
+                        Language.TELUGU -> "డెమో పాత్రను ఎంచుకోండి:"
+                        Language.HINDI -> "डेमो भूमिका चुनें:"
+                        Language.KANNADA -> "ಡೆಮೊ ಪಾತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ:"
+                        Language.MARATHI -> "डेमो भूमिका निवडा:"
+                        Language.TAMIL -> "டெமோ பாத்திரத்தைத் தேர்ந்தெடுக்கவும்:"
+                        Language.ODIA -> "ଡେମୋ ଭୂମିକା ବାଛନ୍ତୁ:"
+                        Language.GUJARATI -> "ડેમો ભૂમિકા પસંદ કરો:"
+                        Language.PUNJABI -> "ਡੈਮੋ ਭੂਮਿਕਾ ਚੁਣੋ:"
+                        Language.ENGLISH -> "Select Demo Role:"
+                    }
+
+                    Text(selectLangHeading, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(4.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Language.entries.forEach { lang ->
@@ -245,7 +268,7 @@ fun LoginScreen(
 
                     Spacer(modifier = Modifier.height(10.dp))
 
-                    Text("Select Demo Role:", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                    Text(selectRoleHeading, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(4.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         UserRole.entries.forEach { role ->

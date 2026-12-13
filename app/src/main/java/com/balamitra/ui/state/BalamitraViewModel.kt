@@ -3,6 +3,7 @@ package com.balamitra.ui.state
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.balamitra.ai.LocalIndicSTTEngine
 import com.balamitra.ai.OnDeviceIndicNluEngine
 import com.balamitra.ai.UniversalVoiceRouter
 import com.balamitra.ai.VoiceCommandResult
@@ -90,7 +91,14 @@ data class BalamitraUiState(
     val lastFaceMatchOutcomes: List<FaceMatchOutcome> = emptyList(),
     val syncQueueItems: List<SyncQueueEntity> = emptyList(),
     val pendingSyncCount: Int = 0,
+    val pendingSyncPayloadBytes: Long = 0L,
+    val lastSyncBatchSha256: String = "",
+    val appUidNetworkBytes: Long = 0L,
+    val speechServiceEstBytes: Long = 0L,
+    val isOnDeviceAsrAvailable: Boolean = false,
     val isUniversalVoiceOpen: Boolean = false,
+    val isUniversalVoiceListening: Boolean = false,
+    val liveVoicePartialText: String = "",
     val universalVoiceTranscript: String = "",
     val universalVoiceReply: String = "",
     val pendingVoiceConfirmation: VoiceCommandResult? = null,
@@ -128,7 +136,7 @@ data class BalamitraUiState(
     val multiDayNutritionResult: MultiDayNutritionResult? = null,
     val dataUsedTodayBytes: Long = 0L,
     val dataSavedVsCloudBytes: Long = 44_920_000L,
-    val cloudSyncQueueCount: Int = 3,
+    val cloudSyncQueueCount: Int = 0,
     val isDataMonitorDialogOpen: Boolean = false,
     val isCloudSyncSimulating: Boolean = false,
     val isAddChildDialogOpen: Boolean = false,
@@ -137,16 +145,62 @@ data class BalamitraUiState(
     val isPoshanCsvDialogOpen: Boolean = false
 )
 
-class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() {
+class BalamitraViewModel(
+    private val repository: ChildRepository,
+    private val appContext: android.content.Context? = null
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(BalamitraUiState())
     val uiState: StateFlow<BalamitraUiState> = _uiState.asStateFlow()
+    private var manualOfflineOverride: Boolean? = null
+    private var voiceListenJob: kotlinx.coroutines.Job? = null
 
     init {
+        com.balamitra.data.sync.NetworkTrafficMonitor.ensureBaseline()
         loadChildren()
         loadMaterials()
         refreshCentreInsights()
         loadExtendedModules()
+        observeNetworkAndTelemetry()
+    }
+
+    private fun observeNetworkAndTelemetry() {
+        val ctx = appContext
+        if (ctx != null) {
+            _uiState.update {
+                it.copy(isOnDeviceAsrAvailable = com.balamitra.data.sync.NetworkTrafficMonitor.isOnDeviceAsrSupported(ctx))
+            }
+            viewModelScope.launch {
+                com.balamitra.data.sync.NetworkTrafficMonitor.observeConnectivity(ctx).collectLatest { osOnline ->
+                    val effectiveOnline = manualOfflineOverride?.let { !it } ?: osOnline
+                    _uiState.update { it.copy(isNetworkConnected = effectiveOnline, isOfflineProofActive = !effectiveOnline) }
+                }
+            }
+        }
+        val stt = repository.sttEngine
+        if (stt is LocalIndicSTTEngine) {
+            viewModelScope.launch {
+                stt.partialTranscript.collectLatest { partial ->
+                    if (_uiState.value.isUniversalVoiceListening) {
+                        _uiState.update { it.copy(liveVoicePartialText = partial) }
+                    }
+                }
+            }
+        }
+        refreshTelemetryCounters()
+    }
+
+    fun refreshTelemetryCounters() {
+        val uidBytes = com.balamitra.data.sync.NetworkTrafficMonitor.getAppUidNetworkBytesDelta()
+        val speechBytes = com.balamitra.data.sync.NetworkTrafficMonitor.estimatedSpeechServiceBytesToday
+        val total = com.balamitra.data.sync.NetworkTrafficMonitor.getTotalObservedBytesToday()
+        _uiState.update {
+            it.copy(
+                appUidNetworkBytes = uidBytes,
+                speechServiceEstBytes = speechBytes,
+                dataUsedTodayBytes = total
+            )
+        }
     }
 
     private fun loadExtendedModules() {
@@ -177,7 +231,11 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
         }
         viewModelScope.launch {
             repository.getAttendanceForDate(ExtendedSeedData.todayDateKey()).collectLatest { list ->
-                _uiState.update { it.copy(todayAttendanceRecords = list) }
+                _uiState.update { state ->
+                    val merged = state.attendanceMap.toMutableMap()
+                    list.forEach { rec -> merged[rec.childId] = rec.isPresent }
+                    state.copy(todayAttendanceRecords = list, attendanceMap = merged)
+                }
             }
         }
         viewModelScope.launch {
@@ -189,11 +247,17 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
         viewModelScope.launch {
             repository.getAllSyncItems().collectLatest { items ->
                 _uiState.update { it.copy(syncQueueItems = items) }
+                refreshTelemetryCounters()
             }
         }
         viewModelScope.launch {
             repository.countPendingSync().collectLatest { count ->
                 _uiState.update { it.copy(pendingSyncCount = count, cloudSyncQueueCount = count) }
+            }
+        }
+        viewModelScope.launch {
+            repository.getPendingPayloadBytes().collectLatest { bytes ->
+                _uiState.update { it.copy(pendingSyncPayloadBytes = bytes) }
             }
         }
     }
@@ -584,17 +648,23 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
     }
 
     fun simulateCloudSync() {
+        triggerOfflineSync()
+    }
+
+    fun simulateConflictDemo() {
         viewModelScope.launch {
-            _uiState.update { it.copy(isCloudSyncSimulating = true) }
-            kotlinx.coroutines.delay(1200)
+            repository.simulateConcurrentConflictForDemo()
             _uiState.update {
-                it.copy(
-                    isCloudSyncSimulating = false,
-                    cloudSyncQueueCount = 0,
-                    dataUsedTodayBytes = 620L,
-                    toastMessage = "Delta JSON (~0.6 KB) synced to State ICDS Server!"
-                )
+                it.copy(toastMessage = "Simulated offline version conflict queued in SQLite for verification")
             }
+        }
+    }
+
+    fun resolveSyncConflict(id: Long, choice: String) {
+        viewModelScope.launch {
+            repository.resolveConflictItem(id, choice)
+            refreshTelemetryCounters()
+            _uiState.update { it.copy(toastMessage = "✓ Conflict resolved cleanly ($choice)") }
         }
     }
 
@@ -653,7 +723,6 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
                 createdAtEpochMs = now
             )
             repository.registerNewChild(newChild, weightKg, heightCm)
-            repository.enqueueSync("CHILD", newChild.id, "UPSERT", "Enrolled child: $name ($ageYears y)")
             selectChild(newChild)
             _uiState.update {
                 it.copy(
@@ -679,6 +748,37 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
     fun markAllPresent() {
         val allMap = _uiState.value.children.associate { it.id to true }
         _uiState.update { it.copy(attendanceMap = allMap) }
+    }
+
+    fun saveBulkAttendanceFromDialog() {
+        viewModelScope.launch {
+            val s = _uiState.value
+            val updatedMap = s.attendanceMap.toMutableMap()
+            var presentCount = 0
+            var absentCount = 0
+            s.children.forEach { child ->
+                val isPresent = updatedMap[child.id] ?: true
+                updatedMap[child.id] = isPresent
+                if (isPresent) presentCount++ else absentCount++
+                repository.markAttendanceSafely(
+                    childId = child.id,
+                    childName = child.name,
+                    isPresent = isPresent,
+                    method = "MANUAL",
+                    confidence = 1.0f,
+                    role = s.userRole.id,
+                    allowOverwrite = true
+                )
+            }
+            refreshTelemetryCounters()
+            _uiState.update {
+                it.copy(
+                    attendanceMap = updatedMap,
+                    isAttendanceDialogOpen = false,
+                    toastMessage = "✓ Attendance saved (no photo needed): $presentCount Present, $absentCount Absent"
+                )
+            }
+        }
     }
 
     fun setEvaluatorTourOpen(open: Boolean) {
@@ -818,22 +918,42 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
         }
     }
 
-    // --- Facial Recognition Attendance & Biometric Consent ---
-    fun enrollChildFace(child: ChildEntity, bitmap: android.graphics.Bitmap, guardianName: String) {
+    // --- Facial Recognition Attendance & Biometric Consent (Strictly Optional) ---
+    fun enrollChildFace(
+        child: ChildEntity,
+        bitmap: android.graphics.Bitmap,
+        guardianName: String,
+        guardianBitmap: android.graphics.Bitmap? = null
+    ) {
         viewModelScope.launch {
             val vectors = FaceRecognitionEngine.extractFaceVectorsFromBitmap(bitmap, maxFaces = 1)
             val vec = vectors.firstOrNull() ?: return@launch
             val encrypted = FaceRecognitionEngine.encryptTemplate(vec)
+            val guardianB64 = guardianBitmap?.let { gb ->
+                val out = java.io.ByteArrayOutputStream()
+                val scaled = android.graphics.Bitmap.createScaledBitmap(gb, 160, 160, true)
+                scaled.compress(android.graphics.Bitmap.CompressFormat.JPEG, 70, out)
+                android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP)
+            }
             repository.enrollFaceTemplate(
                 FaceTemplateEntity(
                     childId = child.id,
                     childName = child.name,
                     encryptedTemplate = encrypted,
                     consentGranted = true,
-                    guardianName = guardianName.ifBlank { child.motherName }
+                    guardianName = guardianName.ifBlank { child.motherName },
+                    guardianPhotoBase64 = guardianB64,
+                    guardianConsentVerifiedAtMs = System.currentTimeMillis()
                 )
             )
-            _uiState.update { it.copy(toastMessage = "✓ Encrypted facial template enrolled for ${child.name} (consent logged)") }
+            _uiState.update {
+                it.copy(
+                    toastMessage = if (guardianB64 != null)
+                        "✓ Face template & guardian consent photo saved for ${child.name}"
+                    else
+                        "✓ Encrypted facial template enrolled for ${child.name} (consent logged)"
+                )
+            }
         }
     }
 
@@ -897,9 +1017,70 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
         }
     }
 
-    // --- Universal Voice Assistant ---
+    // --- Universal Voice Assistant (Single-Tap Voice + Long-Press Type Fallback) ---
     fun setUniversalVoiceOpen(open: Boolean) {
-        _uiState.update { it.copy(isUniversalVoiceOpen = open, pendingVoiceConfirmation = null) }
+        _uiState.update { it.copy(isUniversalVoiceOpen = open, pendingVoiceConfirmation = if (!open) null else it.pendingVoiceConfirmation) }
+    }
+
+    fun startSingleTapVoiceListening(onNeedSystemRecognizerFallback: () -> Unit = {}) {
+        voiceListenJob?.cancel()
+        val lang = _uiState.value.currentLanguage
+        _uiState.update {
+            it.copy(
+                isUniversalVoiceListening = true,
+                liveVoicePartialText = "",
+                isUniversalVoiceOpen = false,
+                pendingVoiceConfirmation = null
+            )
+        }
+        voiceListenJob = viewModelScope.launch {
+            var gotFinalResult = false
+            try {
+                repository.sttEngine.startListening(lang).collectLatest { spoken ->
+                    if (spoken.isNotBlank()) {
+                        gotFinalResult = true
+                        _uiState.update {
+                            it.copy(
+                                isUniversalVoiceListening = false,
+                                liveVoicePartialText = "",
+                                universalVoiceTranscript = spoken
+                            )
+                        }
+                        processUniversalVoiceCommand(spoken)
+                    }
+                }
+            } catch (_: Throwable) {
+            } finally {
+                if (!gotFinalResult) {
+                    val partial = _uiState.value.liveVoicePartialText.trim()
+                    _uiState.update { it.copy(isUniversalVoiceListening = false, liveVoicePartialText = "") }
+                    if (partial.isNotBlank()) {
+                        _uiState.update { it.copy(universalVoiceTranscript = partial) }
+                        processUniversalVoiceCommand(partial)
+                    } else {
+                        onNeedSystemRecognizerFallback()
+                    }
+                }
+                refreshTelemetryCounters()
+            }
+        }
+    }
+
+    fun stopSingleTapVoiceListening() {
+        voiceListenJob?.cancel()
+        viewModelScope.launch {
+            try { repository.sttEngine.stopListening() } catch (_: Throwable) {}
+        }
+        val partial = _uiState.value.liveVoicePartialText.trim()
+        _uiState.update { it.copy(isUniversalVoiceListening = false, liveVoicePartialText = "") }
+        if (partial.isNotBlank()) {
+            _uiState.update { it.copy(universalVoiceTranscript = partial) }
+            processUniversalVoiceCommand(partial)
+        }
+    }
+
+    fun dismissPendingVoiceConfirmation() {
+        _uiState.update { it.copy(pendingVoiceConfirmation = null) }
     }
 
     fun updateUniversalVoiceTranscript(text: String) {
@@ -1096,14 +1277,46 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
     fun confirmPendingVoiceAction() {
         val pending = _uiState.value.pendingVoiceConfirmation ?: return
         if (pending is VoiceCommandResult.MarkAttendanceConfirm) {
-            markPersistedAttendance(pending.child, pending.isPresent, "VOICE")
+            val lang = _uiState.value.currentLanguage
+            val child = pending.child
+            val isPresent = pending.isPresent
+            val statusWord = if (isPresent) {
+                when (lang) {
+                    Language.TELUGU -> "హాజరు"
+                    Language.HINDI -> "उपस्थित"
+                    Language.KANNADA -> "ಹಾಜರು"
+                    Language.MARATHI -> "हजर"
+                    Language.TAMIL -> "வந்தார்"
+                    Language.ODIA -> "ଉପସ୍ଥିତ"
+                    Language.GUJARATI -> "હાજર"
+                    Language.PUNJABI -> "ਹਾਜ਼ਰ"
+                    Language.ENGLISH -> "Present"
+                }
+            } else {
+                when (lang) {
+                    Language.TELUGU -> "గైర్హాజరు"
+                    Language.HINDI -> "अनुपस्थित"
+                    Language.KANNADA -> "ಗೈರು"
+                    Language.MARATHI -> "गैरहजर"
+                    Language.TAMIL -> "வரவில்லை"
+                    Language.ODIA -> "ଅନୁପସ୍ଥିତ"
+                    Language.GUJARATI -> "ગેરહાજર"
+                    Language.PUNJABI -> "ਗੈਰਹਾਜ਼ਰ"
+                    Language.ENGLISH -> "Absent"
+                }
+            }
+            val confirmedMsg = "✓ ${child.name}: $statusWord"
+            val updatedMap = _uiState.value.attendanceMap.toMutableMap().apply { put(child.id, isPresent) }
             _uiState.update {
                 it.copy(
+                    attendanceMap = updatedMap,
                     pendingVoiceConfirmation = null,
                     isUniversalVoiceOpen = false,
-                    toastMessage = "✓ Marked ${pending.child.name} as ${if (pending.isPresent) "Present" else "Absent"}"
+                    universalVoiceReply = confirmedMsg,
+                    toastMessage = confirmedMsg
                 )
             }
+            markPersistedAttendance(child, isPresent, "VOICE")
         }
     }
 
@@ -1113,6 +1326,7 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
 
     // --- Offline Sync & Network Toggle ---
     fun toggleNetworkConnectivityAndSync(online: Boolean) {
+        manualOfflineOverride = !online
         _uiState.update { it.copy(isNetworkConnected = online, isOfflineProofActive = !online) }
         if (online) {
             triggerOfflineSync()
@@ -1121,10 +1335,17 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
 
     fun triggerOfflineSync() {
         viewModelScope.launch {
-            val count = repository.synchronizePendingRecords()
+            _uiState.update { it.copy(isCloudSyncSimulating = true) }
+            val report = repository.synchronizePendingRecordsWithReport()
+            refreshTelemetryCounters()
             _uiState.update {
                 it.copy(
-                    toastMessage = if (count > 0) "✓ Synchronized $count offline records cleanly" else "✓ All records up to date"
+                    isCloudSyncSimulating = false,
+                    lastSyncBatchSha256 = report.batchSha256,
+                    toastMessage = if (report.syncedCount > 0)
+                        "✓ Synced ${report.syncedCount} records (${com.balamitra.data.sync.NetworkTrafficMonitor.formatBytes(report.totalBytesSent)} • sha:${report.batchSha256})"
+                    else
+                        "✓ All records up to date"
                 )
             }
         }
@@ -1175,11 +1396,14 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
     }
 }
 
-class BalamitraViewModelFactory(private val repository: ChildRepository) : ViewModelProvider.Factory {
+class BalamitraViewModelFactory(
+    private val repository: ChildRepository,
+    private val appContext: android.content.Context? = null
+) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(BalamitraViewModel::class.java)) {
             @Suppress("UNCHECKED_CAST")
-            return BalamitraViewModel(repository) as T
+            return BalamitraViewModel(repository, appContext) as T
         }
         throw IllegalArgumentException("Unknown ViewModel class")
     }

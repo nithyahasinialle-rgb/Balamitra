@@ -25,6 +25,9 @@ interface ChildDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertChildren(children: List<ChildEntity>)
+
+    @Query("UPDATE children SET syncStatus = 'SYNCED' WHERE id = :childId")
+    suspend fun markChildSynced(childId: String)
 }
 
 @Dao

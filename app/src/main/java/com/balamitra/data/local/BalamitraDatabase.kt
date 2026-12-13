@@ -27,7 +27,7 @@ import kotlinx.coroutines.launch
         AttendanceRecordEntity::class,
         SyncQueueEntity::class
     ],
-    version = 6,
+    version = 7,
     exportSchema = false
 )
 abstract class BalamitraDatabase : RoomDatabase() {

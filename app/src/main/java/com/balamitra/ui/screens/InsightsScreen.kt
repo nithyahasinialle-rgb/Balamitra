@@ -51,6 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.balamitra.core.localization.LocalAppStrings
+import com.balamitra.core.model.Language
 import com.balamitra.ui.state.BalamitraUiState
 import com.balamitra.ui.state.BalamitraViewModel
 import com.balamitra.ui.theme.BrandYellowPrimary
@@ -453,7 +454,18 @@ fun InsightsScreen(
 
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    // Legend Badges
+                    // Legend Badges (9-language localized)
+                    val normalTag = when (state.currentLanguage) {
+                        Language.TELUGU -> "సాధారణం: 11 (73%)"
+                        Language.HINDI -> "सामान्य: 11 (73%)"
+                        Language.KANNADA -> "ಸಾಮಾನ್ಯ: 11 (73%)"
+                        Language.MARATHI -> "सामान्य: 11 (73%)"
+                        Language.TAMIL -> "இயல்பு: 11 (73%)"
+                        Language.ODIA -> "ସାଧାରଣ: 11 (73%)"
+                        Language.GUJARATI -> "સામાન્ય: 11 (73%)"
+                        Language.PUNJABI -> "ਸਧਾਰਨ: 11 (73%)"
+                        Language.ENGLISH -> "Normal: 11 (73%)"
+                    }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
@@ -461,7 +473,7 @@ fun InsightsScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(modifier = Modifier.size(8.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Color(0xFF27AE60)))
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Normal: 11 (73%)", fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                            Text(normalTag, fontSize = 11.sp, fontWeight = FontWeight.Medium)
                         }
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(modifier = Modifier.size(8.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Color(0xFFF39C12)))
@@ -502,13 +514,23 @@ fun InsightsScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Column {
                                 Text(
-                                    text = "Official Poshan Tracker Export",
+                                    text = when (state.currentLanguage) {
+                                        Language.TELUGU -> "పోషణ్ ట్రాకర్ ప్రభుత్వ ఎగుమతి"
+                                        Language.HINDI -> "आधिकारिक पोषण ट्रैकर निर्यात"
+                                        Language.KANNADA -> "ಅಧಿಕೃತ ಪೋಷಣ್ ಟ್ರ್ಯಾಕರ್ ರಫ್ತು"
+                                        Language.MARATHI -> "अधिकृत पोषण ट्रॅकर निर्यात"
+                                        Language.TAMIL -> "போஷன் டிராக்கர் அரசு ஏற்றுமதி"
+                                        Language.ODIA -> "ସରକାରୀ ପୋଷଣ ଟ୍ରାକର୍ ରପ୍ତାନି"
+                                        Language.GUJARATI -> "સત્તાવાર પોષણ ટ્રેકર નિકાસ"
+                                        Language.PUNJABI -> "ਅਧਿਕਾਰਤ ਪੋਸ਼ਣ ਟਰੈਕਰ ਨਿਰਯਾਤ"
+                                        Language.ENGLISH -> "Official Poshan Tracker Export"
+                                    },
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = Color(0xFF0E6251)
                                 )
                                 Text(
-                                    text = "MoWCD / ICDS National Registry Mode",
+                                    text = "MoWCD / ICDS",
                                     fontSize = 11.sp,
                                     color = Color(0xFF166534)
                                 )
@@ -522,7 +544,17 @@ fun InsightsScreen(
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {
                             Text(
-                                text = "15/15 Ready",
+                                text = when (state.currentLanguage) {
+                                    Language.TELUGU -> "15/15 సిద్ధం"
+                                    Language.HINDI -> "15/15 तैयार"
+                                    Language.KANNADA -> "15/15 ಸಿದ್ಧ"
+                                    Language.MARATHI -> "15/15 तयार"
+                                    Language.TAMIL -> "15/15 தயார்"
+                                    Language.ODIA -> "15/15 ପ୍ରସ୍ତୁତ"
+                                    Language.GUJARATI -> "15/15 તૈયાર"
+                                    Language.PUNJABI -> "15/15 ਤਿਆਰ"
+                                    Language.ENGLISH -> "15/15 Ready"
+                                },
                                 fontSize = 10.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF166534)
@@ -533,7 +565,17 @@ fun InsightsScreen(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
-                        text = "Calibrated WHO growth classifications, biometric Z-scores, and meal distribution logs formatted for seamless upload to the national Poshan Tracker portal.",
+                        text = when (state.currentLanguage) {
+                            Language.TELUGU -> "WHO పెరుగుదల వర్గీకరణలు, Z-స్కోర్లు మరియు భోజన వివరాలు జాతీయ పోషణ్ ట్రాకర్ అప్‌లోడ్ కోసం CSV రూపంలో సిద్ధంగా ఉన్నాయి."
+                            Language.HINDI -> "WHO विकास वर्गीकरण, बायोमेट्रिक Z-स्कोर और भोजन वितरण लॉग राष्ट्रीय पोषण ट्रैकर अपलोड के लिए तैयार हैं।"
+                            Language.KANNADA -> "WHO ಬೆಳವಣಿಗೆ ವರ್ಗೀಕರಣ, Z-ಸ್ಕೋರ್ ಮತ್ತು ಆಹಾರ ದಾಖಲೆಗಳು ಪೋಷಣ್ ಟ್ರ್ಯಾಕರ್ ಅಪ್‌ಲೋಡ್‌ಗೆ ಸಿದ್ಧವಾಗಿವೆ."
+                            Language.MARATHI -> "WHO वाढीचे वर्गीकरण, Z-स्कोअर व आहार नोंदी पोषण ट्रॅकर अपलोडसाठी CSV रूपात तयार आहेत."
+                            Language.TAMIL -> "WHO வளர்ச்சி அளவுகள் மற்றும் உணவுப் பதிவுகள் தேசிய போஷன் டிராக்கர் பதிவேற்றத்திற்குத் தயாராக உள்ளன."
+                            Language.ODIA -> "WHO ଅଭିବୃଦ୍ଧି ଓ ଖାଦ୍ୟ ତାଲିକା ପୋଷଣ ଟ୍ରାକର୍ ଅପଲୋଡ୍ ପାଇଁ ପ୍ରସ୍ତୁତ ଅଛି।"
+                            Language.GUJARATI -> "WHO વૃદ્ધિ વર્ગીકરણ અને ભોજન નોંધો પોષણ ટ્રેકર અપલોડ માટે તૈયાર છે."
+                            Language.PUNJABI -> "WHO ਵਿਕਾਸ ਵਰਗੀਕਰਨ ਅਤੇ ਭੋਜਨ ਰਿਕਾਰਡ ਪੋਸ਼ਣ ਟਰੈਕਰ ਅੱਪਲੋਡ ਲਈ ਤਿਆਰ ਹਨ।"
+                            Language.ENGLISH -> "Calibrated WHO growth classifications, biometric Z-scores, and meal distribution logs formatted for seamless upload to the national Poshan Tracker portal."
+                        },
                         fontSize = 11.5.sp,
                         lineHeight = 16.sp,
                         color = Color(0xFF1F2937)
@@ -556,7 +598,21 @@ fun InsightsScreen(
                         ) {
                             Icon(Icons.Default.Visibility, contentDescription = null, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("View Sample CSV", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                            Text(
+                                when (state.currentLanguage) {
+                                    Language.TELUGU -> "CSV చూడండి"
+                                    Language.HINDI -> "CSV देखें"
+                                    Language.KANNADA -> "CSV ನೋಡಿ"
+                                    Language.MARATHI -> "CSV पहा"
+                                    Language.TAMIL -> "CSV பார்"
+                                    Language.ODIA -> "CSV ଦେଖନ୍ତୁ"
+                                    Language.GUJARATI -> "CSV જુઓ"
+                                    Language.PUNJABI -> "CSV ਦੇਖੋ"
+                                    Language.ENGLISH -> "View Sample CSV"
+                                },
+                                fontSize = 11.5.sp,
+                                fontWeight = FontWeight.Bold
+                            )
                         }
 
                         OutlinedButton(
@@ -569,7 +625,21 @@ fun InsightsScreen(
                         ) {
                             Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Export CSV", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                            Text(
+                                when (state.currentLanguage) {
+                                    Language.TELUGU -> "CSV కాపీ"
+                                    Language.HINDI -> "CSV निर्यात"
+                                    Language.KANNADA -> "CSV ರಫ್ತು"
+                                    Language.MARATHI -> "CSV कॉपी"
+                                    Language.TAMIL -> "CSV ஏற்று"
+                                    Language.ODIA -> "CSV କପି"
+                                    Language.GUJARATI -> "CSV નિકાસ"
+                                    Language.PUNJABI -> "CSV ਕਾਪੀ"
+                                    Language.ENGLISH -> "Export CSV"
+                                },
+                                fontSize = 11.5.sp,
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                     }
                 }
@@ -702,17 +772,73 @@ fun InsightsScreen(
         item {
             val highRiskPreg = state.pregnantWomen.count { it.isHighRisk }
             val pendingHealthRefs = state.healthChecklists.count { it.referralStatus == "PENDING_PHC" }
+            val l = state.currentLanguage
+            val remindersTitle = when (l) {
+                Language.TELUGU -> "పెండింగ్ పనులు & తల్లి/బిడ్డ రిమైండర్లు"
+                Language.HINDI -> "लंबित कार्य और मातृ/शिशु रिमाइंडर"
+                Language.KANNADA -> "ಬಾಕಿ ಕೆಲಸಗಳು ಮತ್ತು ತಾಯಿ/ಮಗು ಜ್ಞಾಪನೆಗಳು"
+                Language.MARATHI -> "प्रलंबित कामे व माता/बाल स्मरणपत्रे"
+                Language.TAMIL -> "நிலுவைப் பணிகள் & தாய்/சேய் நினைவூட்டல்கள்"
+                Language.ODIA -> "ବାକି କାମ ଓ ମାତୃ/ଶିଶୁ ସ୍ମାରକ"
+                Language.GUJARATI -> "બાકી કાર્યો અને માતા/બાળ રિમાઇન્ડર"
+                Language.PUNJABI -> "ਬਾਕੀ ਕੰਮ ਅਤੇ ਮਾਂ/ਬੱਚੇ ਦੀਆਂ ਯਾਦ-ਦਹਾਨੀਆਂ"
+                Language.ENGLISH -> "Pending Tasks & Maternal/Child Reminders"
+            }
+            val highRiskLine = when (l) {
+                Language.TELUGU -> "• అధిక ప్రమాద గర్భిణీ తనిఖీలు బాకీ: $highRiskPreg"
+                Language.HINDI -> "• उच्च जोखिम मातृ जांच बाकी: $highRiskPreg"
+                Language.KANNADA -> "• ಹೆಚ್ಚು ಅಪಾಯದ ಗರ್ಭಿಣಿ ತಪಾಸಣೆ ಬಾಕಿ: $highRiskPreg"
+                Language.MARATHI -> "• अतिजोखीम माता तपासण्या बाकी: $highRiskPreg"
+                Language.TAMIL -> "• அதிக ஆபத்து தாய் பரிசோதனை நிலுவை: $highRiskPreg"
+                Language.ODIA -> "• ଉଚ୍ଚ ବିପଦ ମାତୃ ଯାଞ୍ଚ ବାକି: $highRiskPreg"
+                Language.GUJARATI -> "• ઉચ્ચ જોખમ માતા તપાસ બાકી: $highRiskPreg"
+                Language.PUNJABI -> "• ਉੱਚ ਜੋਖਮ ਮਾਂ ਜਾਂਚਾਂ ਬਾਕੀ: $highRiskPreg"
+                Language.ENGLISH -> "• High-Risk Maternal Checkups Due: $highRiskPreg"
+            }
+            val refLine = when (l) {
+                Language.TELUGU -> "• పెండింగ్ PHC/RBSK ఆరోగ్య రిఫరల్స్: $pendingHealthRefs"
+                Language.HINDI -> "• लंबित PHC/RBSK स्वास्थ्य रेफरल: $pendingHealthRefs"
+                Language.KANNADA -> "• ಬಾಕಿ PHC/RBSK ಆರೋಗ್ಯ ರೆಫರಲ್: $pendingHealthRefs"
+                Language.MARATHI -> "• प्रलंबित PHC/RBSK आरोग्य संदर्भ: $pendingHealthRefs"
+                Language.TAMIL -> "• நிலுவை PHC/RBSK பரிந்துரைகள்: $pendingHealthRefs"
+                Language.ODIA -> "• ବାକି PHC/RBSK ସ୍ୱାସ୍ଥ୍ୟ ରେଫରାଲ୍: $pendingHealthRefs"
+                Language.GUJARATI -> "• બાકી PHC/RBSK આરોગ્ય રેફરલ: $pendingHealthRefs"
+                Language.PUNJABI -> "• ਬਾਕੀ PHC/RBSK ਸਿਹਤ ਰੈਫਰਲ: $pendingHealthRefs"
+                Language.ENGLISH -> "• Pending Health Screening Referrals (PHC/RBSK): $pendingHealthRefs"
+            }
+            val pncLine = when (l) {
+                Language.TELUGU -> "• ప్రసవానంతర (PNC) ఫాలో-అప్‌లు: ${state.postnatalWomen.size}"
+                Language.HINDI -> "• प्रसवोत्तर (PNC) फॉलो-अप सक्रिय: ${state.postnatalWomen.size}"
+                Language.KANNADA -> "• ಬಾಣಂತಿ (PNC) ಫಾಲೋ-ಅಪ್‌ಗಳು: ${state.postnatalWomen.size}"
+                Language.MARATHI -> "• प्रसूतीपश्चात (PNC) भेटी सक्रिय: ${state.postnatalWomen.size}"
+                Language.TAMIL -> "• பிரசவத்திற்குப் பிந்தைய (PNC) வருகைகள்: ${state.postnatalWomen.size}"
+                Language.ODIA -> "• ପ୍ରସବ ପରବର୍ତ୍ତୀ (PNC) ଫଲୋ-ଅପ୍: ${state.postnatalWomen.size}"
+                Language.GUJARATI -> "• પ્રસૂતિ પછીના (PNC) ફોલો-અપ: ${state.postnatalWomen.size}"
+                Language.PUNJABI -> "• ਜਣੇਪੇ ਤੋਂ ਬਾਅਦ (PNC) ਫਾਲੋ-ਅੱਪ: ${state.postnatalWomen.size}"
+                Language.ENGLISH -> "• Postnatal Follow-Up Visits Active: ${state.postnatalWomen.size}"
+            }
+            val growthReadyLine = when (l) {
+                Language.TELUGU -> "• పెరుగుదల & నెలవారీ రిపోర్ట్ ఎగుమతి సిద్ధం"
+                Language.HINDI -> "• विकास निगरानी व मासिक रिपोर्ट निर्यात तैयार"
+                Language.KANNADA -> "• ಬೆಳವಣಿಗೆ ಮತ್ತು ಮಾಸಿಕ ವರದಿ ರಫ್ತು ಸಿದ್ಧ"
+                Language.MARATHI -> "• वाढ निरीक्षण व मासिक अहवाल निर्यात तयार"
+                Language.TAMIL -> "• வளர்ச்சி & மாதாந்திர அறிக்கை ஏற்றுமதி தயார்"
+                Language.ODIA -> "• ଅଭିବୃଦ୍ଧି ଓ ମାସିକ ରିପୋର୍ଟ ପ୍ରସ୍ତୁତ"
+                Language.GUJARATI -> "• વૃદ્ધિ દેખરેખ અને માસિક રિપોર્ટ તૈયાર"
+                Language.PUNJABI -> "• ਵਿਕਾਸ ਨਿਗਰਾਨੀ ਤੇ ਮਹੀਨਾਵਾਰ ਰਿਪੋਰਟ ਤਿਆਰ"
+                Language.ENGLISH -> "• Growth Monitoring & Monthly Report Export Ready"
+            }
             Card(
                 colors = CardDefaults.cardColors(containerColor = Color(0xFFFEF9E7)),
                 shape = RoundedCornerShape(14.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Pending Tasks & Maternal/Child Reminders", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color(0xFF9A7D0A))
-                    Text("• High-Risk Maternal Checkups Due: $highRiskPreg", fontSize = 12.sp)
-                    Text("• Pending Health Screening Referrals (PHC/RBSK): $pendingHealthRefs", fontSize = 12.sp)
-                    Text("• Postnatal Follow-Up Visits Active: ${state.postnatalWomen.size}", fontSize = 12.sp)
-                    Text("• Growth Monitoring & Monthly Report Export Ready", fontSize = 12.sp)
+                    Text(remindersTitle, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color(0xFF9A7D0A))
+                    Text(highRiskLine, fontSize = 12.sp)
+                    Text(refLine, fontSize = 12.sp)
+                    Text(pncLine, fontSize = 12.sp)
+                    Text(growthReadyLine, fontSize = 12.sp)
                     Spacer(modifier = Modifier.height(4.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(
@@ -723,7 +849,21 @@ fun InsightsScreen(
                             colors = ButtonDefaults.buttonColors(containerColor = com.balamitra.ui.theme.BrandYellowPrimary, contentColor = com.balamitra.ui.theme.DeepBlack),
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text("Monthly Report CSV", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            Text(
+                                when (l) {
+                                    Language.TELUGU -> "నెలవారీ CSV"
+                                    Language.HINDI -> "मासिक CSV"
+                                    Language.KANNADA -> "ಮಾಸಿಕ CSV"
+                                    Language.MARATHI -> "मासिक CSV"
+                                    Language.TAMIL -> "மாதாந்திர CSV"
+                                    Language.ODIA -> "ମାସିକ CSV"
+                                    Language.GUJARATI -> "માસિક CSV"
+                                    Language.PUNJABI -> "ਮਹੀਨਾਵਾਰ CSV"
+                                    Language.ENGLISH -> "Monthly Report CSV"
+                                },
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                         OutlinedButton(
                             onClick = {
@@ -735,7 +875,21 @@ fun InsightsScreen(
                             },
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text("Share Summary", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            Text(
+                                when (l) {
+                                    Language.TELUGU -> "సారాంశం షేర్"
+                                    Language.HINDI -> "सारांश भेजें"
+                                    Language.KANNADA -> "ಸಾರಾಂಶ ಹಂಚಿ"
+                                    Language.MARATHI -> "सारांश पाठवा"
+                                    Language.TAMIL -> "சுருக்கம் பகிர்"
+                                    Language.ODIA -> "ସାରାଂଶ ପଠାନ୍ତୁ"
+                                    Language.GUJARATI -> "સારાંશ મોકલો"
+                                    Language.PUNJABI -> "ਸਾਰ ਭੇਜੋ"
+                                    Language.ENGLISH -> "Share Summary"
+                                },
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                     }
                     OutlinedButton(
@@ -750,6 +904,7 @@ fun InsightsScreen(
 
         // Offline-First Sync Queue & Conflict-Safe Synchronization
         item {
+            val l = state.currentLanguage
             Card(
                 colors = CardDefaults.cardColors(containerColor = Color(0xFFEBF5FB)),
                 shape = RoundedCornerShape(14.dp),
@@ -760,14 +915,24 @@ fun InsightsScreen(
                         text = com.balamitra.core.localization.ExtendedStrings.syncStatusLabel(
                             state.pendingSyncCount,
                             state.isNetworkConnected,
-                            state.currentLanguage
+                            l
                         ),
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.5.sp,
                         color = Color(0xFF1B4F72)
                     )
                     Text(
-                        "Records are saved to Room SQLite offline first and queued for conflict-safe synchronization when internet returns.",
+                        when (l) {
+                            Language.TELUGU -> "రికార్డులు ముందుగా Room SQLite లో ఆఫ్‌లైన్‌లో సేవ్ అవుతాయి; ఇంటర్నెట్ రాగానే డెల్టా సింక్ అవుతాయి."
+                            Language.HINDI -> "रिकॉर्ड पहले Room SQLite में ऑफलाइन सहेजे जाते हैं और इंटरनेट मिलने पर सुरक्षित सिंक होते हैं।"
+                            Language.KANNADA -> "ದಾಖಲೆಗಳು ಮೊದಲು Room SQLite ನಲ್ಲಿ ಆಫ್‌ಲೈನ್ ಆಗಿ ಉಳಿಯುತ್ತವೆ; ನೆಟ್‌ವರ್ಕ್ ಬಂದಾಗ ಸಿಂಕ್ ಆಗುತ್ತವೆ."
+                            Language.MARATHI -> "नोंदी आधी Room SQLite मध्ये ऑफलाइन जतन होतात आणि इंटरनेट आल्यावर सुरक्षित सिंक होतात."
+                            Language.TAMIL -> "பதிவுகள் முதலில் Room SQLite இல் ஆஃப்லைனில் சேமிக்கப்பட்டு இணையம் வந்ததும் ஒத்திசைக்கப்படும்."
+                            Language.ODIA -> "ରେକର୍ଡ ପ୍ରଥମେ Room SQLite ରେ ଅଫଲାଇନ୍ ସଞ୍ଚୟ ହୁଏ ଏବଂ ଇଣ୍ଟରନେଟ୍ ଆସିଲେ ସିଙ୍କ୍ ହୁଏ।"
+                            Language.GUJARATI -> "નોંધો પહેલા Room SQLite માં ઓફલાઇન સાચવાય છે અને ઇન્ટરનેટ મળતા સુરક્ષિત સિંક થાય છે."
+                            Language.PUNJABI -> "ਰਿਕਾਰਡ ਪਹਿਲਾਂ Room SQLite ਵਿੱਚ ਔਫਲਾਈਨ ਸੇਵ ਹੁੰਦੇ ਹਨ ਅਤੇ ਇੰਟਰਨੈੱਟ ਆਉਣ 'ਤੇ ਸਿੰਕ ਹੁੰਦੇ ਹਨ।"
+                            Language.ENGLISH -> "Records are saved to Room SQLite offline first and queued for conflict-safe synchronization when internet returns."
+                        },
                         fontSize = 11.sp,
                         color = Color(0xFF2C3E50)
                     )
@@ -777,13 +942,55 @@ fun InsightsScreen(
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1B4F72), contentColor = Color.White),
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text(if (state.isNetworkConnected) "Go Offline" else "Reconnect & Auto-Sync", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            Text(
+                                if (state.isNetworkConnected) {
+                                    when (l) {
+                                        Language.TELUGU -> "ఆఫ్‌లైన్ మోడ్"
+                                        Language.HINDI -> "ऑफलाइन जाएं"
+                                        Language.KANNADA -> "ಆಫ್‌ಲೈನ್ ಮೋಡ್"
+                                        Language.MARATHI -> "ऑफलाइन व्हा"
+                                        Language.TAMIL -> "ஆஃப்லைன் செல்"
+                                        Language.ODIA -> "ଅଫଲାଇନ୍ ଯାଆନ୍ତୁ"
+                                        Language.GUJARATI -> "ઓફલાઇન જાઓ"
+                                        Language.PUNJABI -> "ਔਫਲਾਈਨ ਜਾਓ"
+                                        Language.ENGLISH -> "Go Offline"
+                                    }
+                                } else {
+                                    when (l) {
+                                        Language.TELUGU -> "ఆన్‌లైన్ & ఆటో-సింక్"
+                                        Language.HINDI -> "ऑनलाइन व ऑटो-सिंक"
+                                        Language.KANNADA -> "ಮರುಸಂಪರ್ಕ ಮತ್ತು ಸಿಂಕ್"
+                                        Language.MARATHI -> "पुन्हा जोडा व सिंक"
+                                        Language.TAMIL -> "இணைத்து ஒத்திசை"
+                                        Language.ODIA -> "ଅନଲାଇନ୍ ଓ ଅଟୋ-ସିଙ୍କ୍"
+                                        Language.GUJARATI -> "ઓનલાઇન અને ઓટો-સિંક"
+                                        Language.PUNJABI -> "ਔਨਲਾਈਨ ਤੇ ਆਟੋ-ਸਿੰਕ"
+                                        Language.ENGLISH -> "Reconnect & Auto-Sync"
+                                    }
+                                },
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                         OutlinedButton(
                             onClick = { viewModel.triggerOfflineSync() },
                             modifier = Modifier.weight(0.8f)
                         ) {
-                            Text("Sync Now", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            Text(
+                                when (l) {
+                                    Language.TELUGU -> "ఇప్పుడు సింక్"
+                                    Language.HINDI -> "अभी सिंक करें"
+                                    Language.KANNADA -> "ಈಗ ಸಿಂಕ್"
+                                    Language.MARATHI -> "आता सिंक"
+                                    Language.TAMIL -> "இப்போது ஒத்திசை"
+                                    Language.ODIA -> "ଏବେ ସିଙ୍କ୍"
+                                    Language.GUJARATI -> "હવે સિંક કરો"
+                                    Language.PUNJABI -> "ਹੁਣੇ ਸਿੰਕ"
+                                    Language.ENGLISH -> "Sync Now"
+                                },
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                     }
                 }

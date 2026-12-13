@@ -1,13 +1,29 @@
 package com.balamitra.app
 
+import android.Manifest
+import android.app.Activity
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
+import android.speech.RecognizerIntent
+import android.speech.tts.TextToSpeech
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
+import com.balamitra.ai.VoiceCommandResult
+import com.balamitra.core.model.Language
+import com.balamitra.ui.components.ConfirmVoiceAttendanceDialog
+import com.balamitra.ui.components.VoiceListeningBanner
+import java.util.Locale
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Assignment
 import androidx.compose.material.icons.outlined.EditNote
@@ -32,6 +48,8 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import com.balamitra.core.localization.ExtendedStrings
 import com.balamitra.core.model.UserRole
 import com.balamitra.ui.components.DirectVoiceSaveDialog
@@ -73,7 +91,6 @@ import com.balamitra.ui.screens.ChildrenScreen
 import com.balamitra.ui.screens.HomeScreen
 import com.balamitra.ui.screens.InsightsScreen
 import com.balamitra.ui.screens.LoginScreen
-import com.balamitra.ui.screens.ObserveScreen
 import com.balamitra.ui.state.AppTab
 import com.balamitra.ui.state.BalamitraViewModel
 import com.balamitra.ui.state.BalamitraViewModelFactory
@@ -83,7 +100,7 @@ class MainActivity : ComponentActivity() {
 
     private val viewModel: BalamitraViewModel by viewModels {
         val app = application as BalamitraApplication
-        BalamitraViewModelFactory(app.repository)
+        BalamitraViewModelFactory(app.repository, app.applicationContext)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -132,6 +149,82 @@ fun BalamitraApp(
     val state by viewModel.uiState.collectAsState()
     val s = LocalAppStrings.current
     val haptic = LocalHapticFeedback.current
+    val context = LocalContext.current
+
+    var ttsReady by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    val micLabel = when (state.currentLanguage) {
+        Language.TELUGU -> "వాయిస్ అసిస్టెంట్"
+        Language.HINDI -> "वॉइस असिस्टेंट"
+        Language.KANNADA -> "ಧ್ವನಿ ಸಹಾಯಕ"
+        Language.MARATHI -> "व्हॉइस सहाय्यक"
+        Language.TAMIL -> "குரல் உதவியாளர்"
+        Language.ODIA -> "ଭଏସ୍ ସହାୟକ"
+        Language.GUJARATI -> "વૉઇસ સહાયક"
+        Language.PUNJABI -> "ਵੌਇਸ ਸਹਾਇਕ"
+        Language.ENGLISH -> "Voice Assistant"
+    }
+    val replyTts = androidx.compose.runtime.remember(context) {
+        var holder: TextToSpeech? = null
+        holder = TextToSpeech(context) { status ->
+            if (status == TextToSpeech.SUCCESS) {
+                ttsReady = true
+            }
+        }
+        holder
+    }
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        onDispose {
+            try {
+                replyTts.stop()
+                replyTts.shutdown()
+            } catch (_: Throwable) {}
+        }
+    }
+
+    LaunchedEffect(state.universalVoiceReply, ttsReady) {
+        if (ttsReady && state.universalVoiceReply.isNotBlank() && !state.isParentExplainDialogOpen) {
+            try {
+                replyTts.language = Locale.forLanguageTag(state.currentLanguage.localeTag)
+                replyTts.speak(state.universalVoiceReply, TextToSpeech.QUEUE_FLUSH, null, "bm_voice_reply")
+            } catch (_: Throwable) {}
+        }
+    }
+
+    val systemSpeechLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+            if (!spoken.isNullOrBlank()) {
+                viewModel.updateUniversalVoiceTranscript(spoken)
+                viewModel.processUniversalVoiceCommand(spoken)
+            }
+        }
+    }
+
+    fun launchSystemRecognizer() {
+        try {
+            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE, state.currentLanguage.localeTag)
+                putExtra(RecognizerIntent.EXTRA_PROMPT, "$micLabel (${state.currentLanguage.displayName})")
+            }
+            systemSpeechLauncher.launch(intent)
+        } catch (_: Throwable) {
+            viewModel.setUniversalVoiceOpen(true)
+        }
+    }
+
+    val micPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            viewModel.startSingleTapVoiceListening { launchSystemRecognizer() }
+        } else {
+            onShowToast(s.permissionRequired)
+            viewModel.setUniversalVoiceOpen(true)
+        }
+    }
 
     LaunchedEffect(state.toastMessage) {
         state.toastMessage?.let { msg ->
@@ -145,14 +238,24 @@ fun BalamitraApp(
             HeaderBar(state = state, viewModel = viewModel)
         },
         floatingActionButton = {
-            // 3D voice button: deep gold when off, neon green while the voice assistant is open
+            // 3D voice button: single tap = instant voice listening; long press = typing fallback
             com.balamitra.ui.components.VoiceMicButton(
-                listening = state.isUniversalVoiceOpen || state.isListeningToVoice,
+                listening = state.isUniversalVoiceListening || state.isListeningToVoice,
                 onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    if (state.isUniversalVoiceListening) {
+                        viewModel.stopSingleTapVoiceListening()
+                    } else if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                        viewModel.startSingleTapVoiceListening { launchSystemRecognizer() }
+                    } else {
+                        micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                    }
+                },
+                onLongClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     viewModel.setUniversalVoiceOpen(true)
                 },
-                contentDescription = "Universal Voice Assistant"
+                contentDescription = micLabel
             )
         },
         containerColor = com.balamitra.ui.theme.WarmSandBackground,
@@ -336,16 +439,57 @@ fun BalamitraApp(
                 )
             }
 
+            val pendingVoice = state.pendingVoiceConfirmation
+            if (!state.isUniversalVoiceOpen && pendingVoice is VoiceCommandResult.MarkAttendanceConfirm) {
+                ConfirmVoiceAttendanceDialog(
+                    pending = pendingVoice,
+                    language = state.currentLanguage,
+                    onPresenceToggle = { viewModel.setPendingAttendancePresence(it) },
+                    onConfirm = { viewModel.confirmPendingVoiceAction() },
+                    onDismiss = { viewModel.dismissPendingVoiceConfirmation() }
+                )
+            }
+
             if (state.isDailySummaryDialogOpen && state.dailySummaryText != null) {
+                val summaryTitle = when (state.currentLanguage) {
+                    Language.TELUGU -> "నేటి అంగన్‌వాడీ సారాంశం"
+                    Language.HINDI -> "दैनिक आंगनवाड़ी सारांश"
+                    Language.KANNADA -> "ದೈನಂದಿನ ಅಂಗನವಾಡಿ ಸಾರಾಂಶ"
+                    Language.MARATHI -> "दैनिक अंगणवाडी सारांश"
+                    Language.TAMIL -> "தினசரி அங்கன்வாடி சுருக்கம்"
+                    Language.ODIA -> "ଦୈନିକ ଅଙ୍ଗନବାଡ଼ି ସାରାଂଶ"
+                    Language.GUJARATI -> "દૈનિક આંગણવાડી સારાંશ"
+                    Language.PUNJABI -> "ਰੋਜ਼ਾਨਾ ਆਂਗਨਵਾੜੀ ਸਾਰ"
+                    Language.ENGLISH -> "Daily Anganwadi Summary"
+                }
+                val doneLabel = when (state.currentLanguage) {
+                    Language.TELUGU -> "సరే"
+                    Language.HINDI -> "ठीक है"
+                    Language.KANNADA -> "ಸರಿ"
+                    Language.MARATHI -> "ठीक आहे"
+                    Language.TAMIL -> "சரி"
+                    Language.ODIA -> "ଠିକ୍ ଅଛି"
+                    Language.GUJARATI -> "ઠીક છે"
+                    Language.PUNJABI -> "ਠੀਕ ਹੈ"
+                    Language.ENGLISH -> "Done"
+                }
                 AlertDialog(
                     onDismissRequest = { viewModel.closeDailySummaryDialog() },
-                    title = { Text("Daily Anganwadi Summary", fontWeight = FontWeight.Bold) },
+                    title = { Text(summaryTitle, fontWeight = FontWeight.Bold) },
                     text = { Text(state.dailySummaryText!!, fontSize = 12.5.sp) },
                     confirmButton = {
-                        Button(onClick = { viewModel.closeDailySummaryDialog() }) { Text("Done") }
+                        Button(onClick = { viewModel.closeDailySummaryDialog() }) { Text(doneLabel) }
                     }
                 )
             }
+
+            VoiceListeningBanner(
+                visible = state.isUniversalVoiceListening,
+                language = state.currentLanguage,
+                partialText = state.liveVoicePartialText,
+                onStopClick = { viewModel.stopSingleTapVoiceListening() },
+                modifier = Modifier.align(Alignment.BottomCenter)
+            )
 
             com.balamitra.ui.components.DataUsageMonitorDialog(
                 state = state,

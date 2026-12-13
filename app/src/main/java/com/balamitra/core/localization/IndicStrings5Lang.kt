@@ -263,11 +263,37 @@ val MarathiStrings = Strings(
 )
 
 /**
- * Extended 5-language labels for newly added modules:
+ * Extended 9-language labels for newly added modules:
  * Maternal (Pregnant/Postnatal), Family Medical History, 9-Category Health Checklist,
  * Facial Recognition Attendance, Role-Based Login, Age Categories, Universal Voice, and Sync.
  */
 object ExtendedStrings {
+
+    fun ageLabel(lang: Language, months: Int, years: Int): String = if (months in 1..23) {
+        when (lang) {
+            Language.TELUGU -> "$months నెలలు"
+            Language.HINDI -> "$months माह"
+            Language.KANNADA -> "$months ತಿಂ."
+            Language.MARATHI -> "$months महिने"
+            Language.TAMIL -> "$months மாத."
+            Language.ODIA -> "$months ମାସ"
+            Language.GUJARATI -> "$months મહિના"
+            Language.PUNJABI -> "$months ਮਹੀਨੇ"
+            Language.ENGLISH -> "${months}m"
+        }
+    } else {
+        when (lang) {
+            Language.TELUGU -> "$years ఏళ్ళు"
+            Language.HINDI -> "$years वर्ष"
+            Language.KANNADA -> "$years ವರ್ಷ"
+            Language.MARATHI -> "$years वर्षे"
+            Language.TAMIL -> "$years வயது"
+            Language.ODIA -> "$years ବର୍ଷ"
+            Language.GUJARATI -> "$years વર્ષ"
+            Language.PUNJABI -> "$years ਸਾਲ"
+            Language.ENGLISH -> "${years}y"
+        }
+    }
 
     fun roleLabel(role: UserRole, lang: Language): String = when (role) {
         UserRole.ANGANWADI_WORKER -> when (lang) {
@@ -275,21 +301,33 @@ object ExtendedStrings {
             Language.HINDI -> "आंगनवाड़ी कार्यकर्ता"
             Language.KANNADA -> "ಅಂಗನವಾಡಿ ಕಾರ್ಯಕರ್ತೆ"
             Language.MARATHI -> "अंगणवाडी सेविका"
-            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Anganwadi Worker"
+            Language.TAMIL -> "அங்கன்வாடி பணியாளர்"
+            Language.ODIA -> "ଅଙ୍ଗନବାଡ଼ି କର୍ମୀ"
+            Language.GUJARATI -> "આંગણવાડી કાર્યકર"
+            Language.PUNJABI -> "ਆਂਗਨਵਾੜੀ ਵਰਕਰ"
+            Language.ENGLISH -> "Anganwadi Worker"
         }
         UserRole.PRE_PRIMARY_TEACHER -> when (lang) {
             Language.TELUGU -> "ప్రీ-ప్రైమరీ టీచర్"
             Language.HINDI -> "प्री-प्राइमरी शिक्षक"
             Language.KANNADA -> "ಪೂರ್ವ-ಪ್ರಾಥಮಿಕ ಶಿಕ್ಷಕಿ"
             Language.MARATHI -> "पूर्व-प्राथमिक शिक्षिका"
-            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Pre-Primary Teacher"
+            Language.TAMIL -> "முன்-தொடக்க ஆசிரியை"
+            Language.ODIA -> "ପୂର୍ବ-ପ୍ରାଥମିକ ଶିକ୍ଷୟିତ୍ରୀ"
+            Language.GUJARATI -> "પૂર્વ-પ્રાથમિક શિક્ષિકા"
+            Language.PUNJABI -> "ਪ੍ਰੀ-ਪ੍ਰਾਇਮਰੀ ਅਧਿਆਪਕ"
+            Language.ENGLISH -> "Pre-Primary Teacher"
         }
         UserRole.COMBINED -> when (lang) {
             Language.TELUGU -> "రెండూ (సంపూర్ణ యాక్సెస్)"
             Language.HINDI -> "दोनों (संयुक्त पहुंच)"
             Language.KANNADA -> "ಎರಡೂ (ಸಂಪೂರ್ಣ ಪ್ರವೇಶ)"
             Language.MARATHI -> "दोन्ही (एकत्रित प्रवेश)"
-            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Both (Combined Access)"
+            Language.TAMIL -> "இரண்டும் (முழு அணுகல்)"
+            Language.ODIA -> "ଉଭୟ (ସମ୍ପୂର୍ଣ୍ଣ ପ୍ରବେଶ)"
+            Language.GUJARATI -> "બંને (સંયુક્ત પ્રવેશ)"
+            Language.PUNJABI -> "ਦੋਵੇਂ (ਸਾਂਝੀ ਪਹੁੰਚ)"
+            Language.ENGLISH -> "Both (Combined Access)"
         }
     }
 
@@ -299,35 +337,55 @@ object ExtendedStrings {
             Language.HINDI -> "0-6 माह"
             Language.KANNADA -> "0-6 ತಿಂಗಳು"
             Language.MARATHI -> "0-6 महिने"
-            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "0-6 Months"
+            Language.TAMIL -> "0-6 மாதம்"
+            Language.ODIA -> "0-6 ମାସ"
+            Language.GUJARATI -> "0-6 મહિના"
+            Language.PUNJABI -> "0-6 ਮਹੀਨੇ"
+            Language.ENGLISH -> "0-6 Months"
         }
         AgeCategory.INFANT_6_12M -> when (lang) {
             Language.TELUGU -> "6-12 నెలలు"
             Language.HINDI -> "6-12 माह"
             Language.KANNADA -> "6-12 ತಿಂಗಳು"
             Language.MARATHI -> "6-12 महिने"
-            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "6-12 Months"
+            Language.TAMIL -> "6-12 மாதம்"
+            Language.ODIA -> "6-12 ମାସ"
+            Language.GUJARATI -> "6-12 મહિના"
+            Language.PUNJABI -> "6-12 ਮਹੀਨੇ"
+            Language.ENGLISH -> "6-12 Months"
         }
         AgeCategory.TODDLER_1_3Y -> when (lang) {
             Language.TELUGU -> "1-3 ఏళ్ళు"
             Language.HINDI -> "1-3 वर्ष"
             Language.KANNADA -> "1-3 ವರ್ಷ"
             Language.MARATHI -> "1-3 वर्षे"
-            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "1-3 Years"
+            Language.TAMIL -> "1-3 வயது"
+            Language.ODIA -> "1-3 ବର୍ଷ"
+            Language.GUJARATI -> "1-3 વર્ષ"
+            Language.PUNJABI -> "1-3 ਸਾਲ"
+            Language.ENGLISH -> "1-3 Years"
         }
         AgeCategory.PRESCHOOL_3_6Y -> when (lang) {
             Language.TELUGU -> "3-6 ఏళ్ళు"
             Language.HINDI -> "3-6 वर्ष"
             Language.KANNADA -> "3-6 ವರ್ಷ"
             Language.MARATHI -> "3-6 वर्षे"
-            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "3-6 Years"
+            Language.TAMIL -> "3-6 வயது"
+            Language.ODIA -> "3-6 ବର୍ଷ"
+            Language.GUJARATI -> "3-6 વર્ષ"
+            Language.PUNJABI -> "3-6 ਸਾਲ"
+            Language.ENGLISH -> "3-6 Years"
         }
         AgeCategory.ABOVE_6Y -> when (lang) {
             Language.TELUGU -> "6+ ఏళ్ళు"
             Language.HINDI -> "6+ वर्ष"
             Language.KANNADA -> "6+ ವರ್ಷ"
             Language.MARATHI -> "6+ वर्षे"
-            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Above 6 Years"
+            Language.TAMIL -> "6+ வயது"
+            Language.ODIA -> "6+ ବର୍ଷ"
+            Language.GUJARATI -> "6+ વર્ષ"
+            Language.PUNJABI -> "6+ ਸਾਲ"
+            Language.ENGLISH -> "Above 6 Years"
         }
     }
 
@@ -372,7 +430,11 @@ object ExtendedStrings {
         Language.HINDI -> "उदा: 'सुनीता रिकॉर्ड खोलें', 'आज का सारांश', 'राजू वजन 9.8 kg'"
         Language.KANNADA -> "ಉದಾ: 'ಸುನೀತಾ ದಾಖಲೆ ತೆರೆಯಿರಿ', 'ಇಂದಿನ ಸಾರಾಂಶ', 'ರಾಜು ತೂಕ 9.8 kg'"
         Language.MARATHI -> "उदा: 'सुनीता रेकॉर्ड उघडा', 'आजचा सारांश', 'राजू वजन 9.8 kg'"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Try: 'Open Sunitha record', 'Today summary', 'Mark Raju present', 'Raju weight 9.8 kg'"
+        Language.TAMIL -> "உதா: 'சுனிதா பதிவைத் திற', 'இன்றைய சுருக்கம்', 'ராஜு எடை 9.8 kg'"
+        Language.ODIA -> "ଉଦା: 'ସୁନୀତା ରେକର୍ଡ ଖୋଲନ୍ତୁ', 'ଆଜିର ସାରାଂଶ', 'ରାଜୁ ଓଜନ 9.8 kg'"
+        Language.GUJARATI -> "દા.ત.: 'સુનીતા રેકોર્ડ ખોલો', 'આજનો સારાંશ', 'રાજુ વજન 9.8 kg'"
+        Language.PUNJABI -> "ਜਿਵੇਂ: 'ਸੁਨੀਤਾ ਰਿਕਾਰਡ ਖੋਲ੍ਹੋ', 'ਅੱਜ ਦਾ ਸਾਰ', 'ਰਾਜੂ ਭਾਰ 9.8 kg'"
+        Language.ENGLISH -> "Try: 'Open Sunitha record', 'Today summary', 'Mark Raju present', 'Raju weight 9.8 kg'"
     }
 
     fun healthChecklistTitle(lang: Language): String = when (lang) {
@@ -380,7 +442,11 @@ object ExtendedStrings {
         Language.HINDI -> "बाल स्वास्थ्य जांच एवं प्रारंभिक रेफरल"
         Language.KANNADA -> "ಮಕ್ಕಳ ಆರೋಗ್ಯ ತಪಾಸಣೆ ಮತ್ತು ರೆಫರಲ್"
         Language.MARATHI -> "बाल आरोग्य तपासणी व संदर्भ नोंद"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Child Health Checklist & Early Referral"
+        Language.TAMIL -> "குழந்தை நலப் பரிசோதனை & ஆரம்பப் பரிந்துரை"
+        Language.ODIA -> "ଶିଶୁ ସ୍ୱାସ୍ଥ୍ୟ ଯାଞ୍ଚ ଓ ପ୍ରାଥମିକ ରେଫରାଲ୍"
+        Language.GUJARATI -> "બાળ આરોગ્ય તપાસ અને પ્રારંભિક રેફરલ"
+        Language.PUNJABI -> "ਬਾਲ ਸਿਹਤ ਜਾਂਚ ਅਤੇ ਸ਼ੁਰੂਆਤੀ ਰੈਫਰਲ"
+        Language.ENGLISH -> "Child Health Checklist & Early Referral"
     }
 
     fun familyHistoryTitle(lang: Language): String = when (lang) {
@@ -388,7 +454,11 @@ object ExtendedStrings {
         Language.HINDI -> "पारिवारिक विवरण एवं स्वास्थ्य इतिहास"
         Language.KANNADA -> "ಕುಟುಂಬ ವಿವರಗಳು ಮತ್ತು ಆರೋಗ್ಯ ಇತಿಹಾಸ"
         Language.MARATHI -> "कौटुंबिक माहिती व आरोग्य इतिहास"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Family Profile & Medical History"
+        Language.TAMIL -> "குடும்ப விவரம் & மருத்துவ வரலாறு"
+        Language.ODIA -> "ପରିବାର ବିବରଣୀ ଓ ସ୍ୱାସ୍ଥ୍ୟ ଇତିହାସ"
+        Language.GUJARATI -> "કૌટુંબિક વિગતો અને આરોગ્ય ઇતિહાસ"
+        Language.PUNJABI -> "ਪਰਿਵਾਰਕ ਵੇਰਵਾ ਅਤੇ ਸਿਹਤ ਇਤਿਹਾਸ"
+        Language.ENGLISH -> "Family Profile & Medical History"
     }
 
     fun faceAttendanceTitle(lang: Language): String = when (lang) {
@@ -396,7 +466,11 @@ object ExtendedStrings {
         Language.HINDI -> "फेस रिकग्निशन उपस्थिति"
         Language.KANNADA -> "ಮುಖ ಗುರುತಿಸುವಿಕೆ ಹಾಜರಾತಿ"
         Language.MARATHI -> "चेहरा ओळख हजेरी"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Facial Recognition Attendance"
+        Language.TAMIL -> "முக அடையாள வருகைப் பதிவு"
+        Language.ODIA -> "ମୁହଁ ଚିହ୍ନଟ ଉପସ୍ଥାନ"
+        Language.GUJARATI -> "ચહેરા ઓળખ હાજરી"
+        Language.PUNJABI -> "ਚਿਹਰਾ ਪਛਾਣ ਹਾਜ਼ਰੀ"
+        Language.ENGLISH -> "Facial Recognition Attendance"
     }
 
     fun syncStatusLabel(pendingCount: Int, isOnline: Boolean, lang: Language): String = when (lang) {
@@ -404,7 +478,11 @@ object ExtendedStrings {
         Language.HINDI -> if (isOnline) "ऑनलाइन • $pendingCount सिंक बाकी" else "ऑफ़लाइन • $pendingCount रिकॉर्ड कतार में"
         Language.KANNADA -> if (isOnline) "ಆನ್‌ಲೈನ್ • $pendingCount ಸಿಂಕ್ ಬಾಕಿ" else "ಆಫ್‌ಲೈನ್ • $pendingCount ದಾಖಲೆಗಳು ಕ್ಯೂನಲ್ಲಿವೆ"
         Language.MARATHI -> if (isOnline) "ऑनलाइन • $pendingCount सिंक प्रलंबित" else "ऑफलाइन • $pendingCount नोंदी रांगेत"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> if (isOnline) "Online • $pendingCount Pending Sync" else "Offline • $pendingCount Queued Locally"
+        Language.TAMIL -> if (isOnline) "ஆன்லைன் • $pendingCount ஒத்திசைவு நிலுவை" else "ஆஃப்லைன் • $pendingCount உள்ளூரில் சேமிப்பு"
+        Language.ODIA -> if (isOnline) "ଅନଲାଇନ୍ • $pendingCount ସିଙ୍କ୍ ବାକି" else "ଅଫଲାଇନ୍ • $pendingCount ସ୍ଥାନୀୟ ଭାବେ ରଖାଯାଇଛି"
+        Language.GUJARATI -> if (isOnline) "ઓનલાઇન • $pendingCount સિંક બાકી" else "ઓફલાઇન • $pendingCount કતારમાં છે"
+        Language.PUNJABI -> if (isOnline) "ਔਨਲਾਈਨ • $pendingCount ਸਿੰਕ ਬਾਕੀ" else "ਔਫਲਾਈਨ • $pendingCount ਲੋਕਲ ਸੇਵ"
+        Language.ENGLISH -> if (isOnline) "Online • $pendingCount Pending Sync" else "Offline • $pendingCount Queued Locally"
     }
 
     fun phcReferralsLabel(lang: Language): String = when (lang) {
@@ -412,7 +490,11 @@ object ExtendedStrings {
         Language.HINDI -> "PHC रेफरल"
         Language.KANNADA -> "PHC ರೆಫರಲ್"
         Language.MARATHI -> "PHC संदर्भ"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "PHC referrals"
+        Language.TAMIL -> "PHC பரிந்துரைகள்"
+        Language.ODIA -> "PHC ରେଫରାଲ୍"
+        Language.GUJARATI -> "PHC રેફરલ"
+        Language.PUNJABI -> "PHC ਰੈਫਰਲ"
+        Language.ENGLISH -> "PHC referrals"
     }
 
     fun needsAttentionTitle(lang: Language): String = when (lang) {
@@ -420,7 +502,11 @@ object ExtendedStrings {
         Language.HINDI -> "ध्यान देने योग्य"
         Language.KANNADA -> "ಗಮನ ಅಗತ್ಯ"
         Language.MARATHI -> "लक्ष देणे आवश्यक"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Needs attention"
+        Language.TAMIL -> "கவனம் தேவை"
+        Language.ODIA -> "ଧ୍ୟାନ ଆବଶ୍ୟକ"
+        Language.GUJARATI -> "ધ્યાન જરૂરી"
+        Language.PUNJABI -> "ਧਿਆਨ ਦੀ ਲੋੜ"
+        Language.ENGLISH -> "Needs attention"
     }
 
     fun healthGalleryTitle(lang: Language): String = when (lang) {
@@ -428,7 +514,11 @@ object ExtendedStrings {
         Language.HINDI -> "रोग एवं स्वास्थ्य चित्र गैलरी"
         Language.KANNADA -> "ಆರೋಗ್ಯ ಚಿತ್ರ ಗ್ಯಾಲರಿ"
         Language.MARATHI -> "आरोग्य चित्र गॅलरी"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Health picture guide"
+        Language.TAMIL -> "ஆரோக்கிய படத் தொகுப்பு"
+        Language.ODIA -> "ସ୍ୱାସ୍ଥ୍ୟ ଚିତ୍ର ଗ୍ୟାଲେରୀ"
+        Language.GUJARATI -> "આરોગ્ય ચિત્ર ગેલેરી"
+        Language.PUNJABI -> "ਸਿਹਤ ਤਸਵੀਰ ਗੈਲਰੀ"
+        Language.ENGLISH -> "Health picture guide"
     }
 
     fun healthGallerySubtitle(lang: Language): String = when (lang) {
@@ -436,7 +526,11 @@ object ExtendedStrings {
         Language.HINDI -> "सामान्य बनाम रेफर चित्र • डॉक्टर सलाह"
         Language.KANNADA -> "ಸಾಮಾನ್ಯ vs ರೆಫರ್ ಚಿತ್ರಗಳು • ವೈದ್ಯರ ಸಲಹೆ"
         Language.MARATHI -> "सामान्य विरुद्ध संदर्भ चित्रे • डॉक्टर सल्ला"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Normal vs refer pictures · suggest a PHC visit"
+        Language.TAMIL -> "இயல்பு vs பரிந்துரை படங்கள் • PHC ஆலோசனை"
+        Language.ODIA -> "ସାଧାରଣ ବନାମ ରେଫର୍ ଚିତ୍ର • PHC ପରାମର୍ଶ"
+        Language.GUJARATI -> "સામાન્ય vs રિફર ચિત્રો • ડૉક્ટર સલાહ"
+        Language.PUNJABI -> "ਸਧਾਰਨ vs ਰੈਫਰ ਤਸਵੀਰਾਂ • ਡਾਕਟਰ ਸਲਾਹ"
+        Language.ENGLISH -> "Normal vs refer pictures · suggest a PHC visit"
     }
 
     fun guidedTourTitle(lang: Language): String = when (lang) {
@@ -444,7 +538,11 @@ object ExtendedStrings {
         Language.HINDI -> "गाइडेड टूर"
         Language.KANNADA -> "ಮಾರ್ಗದರ್ಶಿ ಪ್ರವಾಸ"
         Language.MARATHI -> "मार्गदर्शित टूर"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Guided tour"
+        Language.TAMIL -> "வழிகாட்டப்பட்ட சுற்றுப்பயணம்"
+        Language.ODIA -> "ଗାଇଡେଡ୍ ଟୁର୍"
+        Language.GUJARATI -> "માર્ગદર્શિત ટૂર"
+        Language.PUNJABI -> "ਗਾਈਡਡ ਟੂਰ"
+        Language.ENGLISH -> "Guided tour"
     }
 
     fun guidedTourSubtitle(lang: Language): String = when (lang) {
@@ -452,7 +550,11 @@ object ExtendedStrings {
         Language.HINDI -> "हर सुविधा का त्वरित परिचय"
         Language.KANNADA -> "ಪ್ರತಿ ವೈಶಿಷ್ಟ್ಯದ ಪರಿಚಯ"
         Language.MARATHI -> "प्रत्येक वैशिष्ट्याची ओळख"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "A walk through every feature"
+        Language.TAMIL -> "ஒவ்வொரு வசதியையும் பார்க்க"
+        Language.ODIA -> "ପ୍ରତ୍ୟେକ ସୁବିଧା ଦେଖନ୍ତୁ"
+        Language.GUJARATI -> "દરેક સુવિધાની ઝડપી ઓળખ"
+        Language.PUNJABI -> "ਹਰ ਫੀਚਰ ਦੀ ਜਾਣ-ਪਛਾਣ"
+        Language.ENGLISH -> "A walk through every feature"
     }
 
     fun startBtn(lang: Language): String = when (lang) {
@@ -460,12 +562,16 @@ object ExtendedStrings {
         Language.HINDI -> "शुरू करें"
         Language.KANNADA -> "ಪ್ರಾರಂಭಿಸಿ"
         Language.MARATHI -> "सुरू करा"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Start"
+        Language.TAMIL -> "தொடங்கு"
+        Language.ODIA -> "ଆରମ୍ଭ କରନ୍ତୁ"
+        Language.GUJARATI -> "શરૂ કરો"
+        Language.PUNJABI -> "ਸ਼ੁਰੂ ਕਰੋ"
+        Language.ENGLISH -> "Start"
     }
 }
 
 /**
- * 5-language strings for Maternal Care (Pregnant ANC & Postnatal PNC).
+ * 9-language strings for Maternal Care (Pregnant ANC & Postnatal PNC).
  */
 object MaternalStrings {
     fun pregnantTab(count: Int, lang: Language) = when (lang) {
@@ -473,7 +579,11 @@ object MaternalStrings {
         Language.HINDI -> "गर्भवती (ANC • $count)"
         Language.KANNADA -> "ಗರ್ಭಿಣಿ (ANC • $count)"
         Language.MARATHI -> "गरोदर (ANC • $count)"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Pregnant (ANC • $count)"
+        Language.TAMIL -> "கர்ப்பிணிகள் (ANC • $count)"
+        Language.ODIA -> "ଗର୍ଭବତୀ (ANC • $count)"
+        Language.GUJARATI -> "ગર્ભવતી (ANC • $count)"
+        Language.PUNJABI -> "ਗਰਭਵਤੀ (ANC • $count)"
+        Language.ENGLISH -> "Pregnant (ANC • $count)"
     }
 
     fun postnatalTab(count: Int, lang: Language) = when (lang) {
@@ -481,7 +591,11 @@ object MaternalStrings {
         Language.HINDI -> "प्रसूता (PNC • $count)"
         Language.KANNADA -> "ಬಾಣಂತಿ (PNC • $count)"
         Language.MARATHI -> "स्तनदा (PNC • $count)"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Postnatal (PNC • $count)"
+        Language.TAMIL -> "பிரசவித்த தாய்மார்கள் (PNC • $count)"
+        Language.ODIA -> "ପ୍ରସୂତା ମାଆ (PNC • $count)"
+        Language.GUJARATI -> "પ્રસૂતા માતા (PNC • $count)"
+        Language.PUNJABI -> "ਜਣੇਪੇ ਤੋਂ ਬਾਅਦ (PNC • $count)"
+        Language.ENGLISH -> "Postnatal (PNC • $count)"
     }
 
     fun registerAnc(lang: Language) = when (lang) {
@@ -489,7 +603,11 @@ object MaternalStrings {
         Language.HINDI -> "ANC पंजीकरण"
         Language.KANNADA -> "ANC ನೋಂದಣಿ"
         Language.MARATHI -> "ANC नोंदणी"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Register ANC"
+        Language.TAMIL -> "ANC பதிவு"
+        Language.ODIA -> "ANC ପଞ୍ଜୀକରଣ"
+        Language.GUJARATI -> "ANC નોંધણી"
+        Language.PUNJABI -> "ANC ਦਰਜ ਕਰੋ"
+        Language.ENGLISH -> "Register ANC"
     }
 
     fun registerPnc(lang: Language) = when (lang) {
@@ -497,7 +615,11 @@ object MaternalStrings {
         Language.HINDI -> "PNC पंजीकरण"
         Language.KANNADA -> "PNC ನೋಂದಣಿ"
         Language.MARATHI -> "PNC नोंदणी"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Register PNC"
+        Language.TAMIL -> "PNC பதிவு"
+        Language.ODIA -> "PNC ପଞ୍ଜୀକରଣ"
+        Language.GUJARATI -> "PNC નોંધણી"
+        Language.PUNJABI -> "PNC ਦਰਜ ਕਰੋ"
+        Language.ENGLISH -> "Register PNC"
     }
 
     fun trimester(tri: Int, lang: Language) = when (lang) {
@@ -505,7 +627,11 @@ object MaternalStrings {
         Language.HINDI -> "तिमाही $tri"
         Language.KANNADA -> "ತ್ರೈಮಾಸಿಕ $tri"
         Language.MARATHI -> "तिमाही $tri"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Trimester $tri"
+        Language.TAMIL -> "மும்மாதம் $tri"
+        Language.ODIA -> "ତ୍ରୈମାସିକ $tri"
+        Language.GUJARATI -> "ત્રિમાસિક $tri"
+        Language.PUNJABI -> "ਤਿਮਾਹੀ $tri"
+        Language.ENGLISH -> "Trimester $tri"
     }
 
     fun highRiskBadge(lang: Language) = when (lang) {
@@ -513,7 +639,11 @@ object MaternalStrings {
         Language.HINDI -> "उच्च जोखिम"
         Language.KANNADA -> "ಹೆಚ್ಚು ಅಪಾಯ"
         Language.MARATHI -> "अतिजोखीम"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "HIGH RISK"
+        Language.TAMIL -> "அதிக ஆபத்து"
+        Language.ODIA -> "ଅଧିକ ବିପଦ"
+        Language.GUJARATI -> "ઉચ્ચ જોખમ"
+        Language.PUNJABI -> "ਉੱਚ ਜੋਖਮ"
+        Language.ENGLISH -> "HIGH RISK"
     }
 
     fun husbandLabel(lang: Language) = when (lang) {
@@ -521,7 +651,11 @@ object MaternalStrings {
         Language.HINDI -> "पति"
         Language.KANNADA -> "ಪತಿ"
         Language.MARATHI -> "पती"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Husband"
+        Language.TAMIL -> "கணவர்"
+        Language.ODIA -> "ସ୍ୱାମୀ"
+        Language.GUJARATI -> "પતિ"
+        Language.PUNJABI -> "ਪਤੀ"
+        Language.ENGLISH -> "Husband"
     }
 
     fun familyLabel(lang: Language) = when (lang) {
@@ -529,7 +663,11 @@ object MaternalStrings {
         Language.HINDI -> "परिवार"
         Language.KANNADA -> "ಕುಟುಂಬ"
         Language.MARATHI -> "कुटुंब"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Family"
+        Language.TAMIL -> "குடும்பம்"
+        Language.ODIA -> "ପରିବାର"
+        Language.GUJARATI -> "પરિવાર"
+        Language.PUNJABI -> "ਪਰਿਵਾਰ"
+        Language.ENGLISH -> "Family"
     }
 
     fun eddShort(lang: Language) = when (lang) {
@@ -537,7 +675,11 @@ object MaternalStrings {
         Language.HINDI -> "अपेक्षित प्रसव"
         Language.KANNADA -> "ಪ್ರಸವ ದಿನಾಂಕ"
         Language.MARATHI -> "अपेक्षित प्रसूती"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "EDD"
+        Language.TAMIL -> "எதிர்பார்க்கப்படும் பிரசவம்"
+        Language.ODIA -> "ପ୍ରସବ ତାରିଖ"
+        Language.GUJARATI -> "અપેક્ષિત પ્રસૂતિ"
+        Language.PUNJABI -> "ਅੰਦਾਜ਼ਨ ਜਣੇਪਾ"
+        Language.ENGLISH -> "EDD"
     }
 
     fun deliveredLabel(lang: Language) = when (lang) {
@@ -545,7 +687,11 @@ object MaternalStrings {
         Language.HINDI -> "प्रसव"
         Language.KANNADA -> "ಪ್ರಸವ"
         Language.MARATHI -> "प्रसूती"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Delivered"
+        Language.TAMIL -> "பிரசவம்"
+        Language.ODIA -> "ପ୍ରସବ"
+        Language.GUJARATI -> "પ્રસૂતિ"
+        Language.PUNJABI -> "ਜਣੇਪਾ"
+        Language.ENGLISH -> "Delivered"
     }
 
     fun newbornLabel(lang: Language) = when (lang) {
@@ -553,7 +699,11 @@ object MaternalStrings {
         Language.HINDI -> "नवजात"
         Language.KANNADA -> "ನವಜಾತ ಶಿಶು"
         Language.MARATHI -> "नवजात"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Newborn"
+        Language.TAMIL -> "பிறந்த குழந்தை"
+        Language.ODIA -> "ନବଜାତ ଶିଶୁ"
+        Language.GUJARATI -> "નવજાત શિશુ"
+        Language.PUNJABI -> "ਨਵਜੰਮਿਆ ਬੱਚਾ"
+        Language.ENGLISH -> "Newborn"
     }
 
     fun newbornWtLabel(lang: Language) = when (lang) {
@@ -561,7 +711,11 @@ object MaternalStrings {
         Language.HINDI -> "शिशु वजन"
         Language.KANNADA -> "ಶಿಶುವಿನ ತೂಕ"
         Language.MARATHI -> "बाळाचे वजन"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Newborn Wt"
+        Language.TAMIL -> "குழந்தை எடை"
+        Language.ODIA -> "ଶିଶୁ ଓଜନ"
+        Language.GUJARATI -> "શિશુનું વજન"
+        Language.PUNJABI -> "ਬੱਚੇ ਦਾ ਭਾਰ"
+        Language.ENGLISH -> "Newborn Wt"
     }
 
     fun yrsLabel(lang: Language) = when (lang) {
@@ -569,7 +723,11 @@ object MaternalStrings {
         Language.HINDI -> "वर्ष"
         Language.KANNADA -> "ವರ್ಷ"
         Language.MARATHI -> "वर्षे"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "yrs"
+        Language.TAMIL -> "வயது"
+        Language.ODIA -> "ବର୍ଷ"
+        Language.GUJARATI -> "વર્ષ"
+        Language.PUNJABI -> "ਸਾਲ"
+        Language.ENGLISH -> "yrs"
     }
 
     fun highRiskFollowUpTitle(lang: Language) = when (lang) {
@@ -577,7 +735,11 @@ object MaternalStrings {
         Language.HINDI -> "उच्च जोखिम गर्भावस्था फॉलो-अप"
         Language.KANNADA -> "ಹೆಚ್ಚು ಅಪಾಯದ ಗರ್ಭಿಣಿ ಫಾಲೋ-ಅಪ್"
         Language.MARATHI -> "अतिजोखीम गरोदर पाठपुरावा"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "High-Risk Pregnancy Follow-Up"
+        Language.TAMIL -> "அதிக ஆபத்து கர்ப்ப கண்காணிப்பு"
+        Language.ODIA -> "ଉଚ୍ଚ ବିପଦ ଗର୍ଭାବସ୍ଥା ଫଲୋ-ଅପ୍"
+        Language.GUJARATI -> "ઉચ્ચ જોખમ ગર્ભાવસ્થા ફોલો-અપ"
+        Language.PUNJABI -> "ਉੱਚ ਜੋਖਮ ਗਰਭ ਅਵਸਥਾ ਫਾਲੋ-ਅੱਪ"
+        Language.ENGLISH -> "High-Risk Pregnancy Follow-Up"
     }
 
     fun regHistoryTitle(lang: Language) = when (lang) {
@@ -585,7 +747,11 @@ object MaternalStrings {
         Language.HINDI -> "पंजीकरण एवं प्रसूति इतिहास"
         Language.KANNADA -> "ನೋಂದಣಿ ಮತ್ತು ಪ್ರಸೂತಿ ಇತಿಹಾಸ"
         Language.MARATHI -> "नोंदणी व प्रसूती इतिहास"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Registration & Obstetric History"
+        Language.TAMIL -> "பதிவு & மகப்பேறு வரலாறு"
+        Language.ODIA -> "ପଞ୍ଜୀକରଣ ଓ ପ୍ରସବ ଇତିହାସ"
+        Language.GUJARATI -> "નોંધણી અને પ્રસૂતિ ઇતિહાસ"
+        Language.PUNJABI -> "ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਤੇ ਜਣੇਪਾ ਇਤਿਹਾਸ"
+        Language.ENGLISH -> "Registration & Obstetric History"
     }
 
     fun phoneLabel(lang: Language) = when (lang) {
@@ -593,7 +759,11 @@ object MaternalStrings {
         Language.HINDI -> "फ़ोन"
         Language.KANNADA -> "ಫೋನ್"
         Language.MARATHI -> "फोन"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Phone"
+        Language.TAMIL -> "தொலைபேசி"
+        Language.ODIA -> "ଫୋନ୍"
+        Language.GUJARATI -> "ફોન"
+        Language.PUNJABI -> "ਫ਼ੋਨ"
+        Language.ENGLISH -> "Phone"
     }
 
     fun expectedDeliveryFull(lang: Language) = when (lang) {
@@ -601,7 +771,11 @@ object MaternalStrings {
         Language.HINDI -> "अपेक्षित प्रसव तिथि (EDD)"
         Language.KANNADA -> "ನಿರೀಕ್ಷಿತ ಪ್ರಸವ ದಿನಾಂಕ (EDD)"
         Language.MARATHI -> "अपेक्षित प्रसूती तारीख (EDD)"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Expected Delivery Date (EDD)"
+        Language.TAMIL -> "எதிர்பார்க்கப்படும் பிரசவ தேதி (EDD)"
+        Language.ODIA -> "ସମ୍ଭାବ୍ୟ ପ୍ରସବ ତାରିଖ (EDD)"
+        Language.GUJARATI -> "અપેક્ષિત પ્રસૂતિ તારીખ (EDD)"
+        Language.PUNJABI -> "ਜਣੇਪੇ ਦੀ ਅੰਦਾਜ਼ਨ ਮਿਤੀ (EDD)"
+        Language.ENGLISH -> "Expected Delivery Date (EDD)"
     }
 
     fun prevPregnancies(lang: Language) = when (lang) {
@@ -609,7 +783,11 @@ object MaternalStrings {
         Language.HINDI -> "पिछले गर्भधारण"
         Language.KANNADA -> "ಹಿಂದಿನ ಗರ್ಭಧಾರಣೆಗಳು"
         Language.MARATHI -> "मागील गर्भधारणा"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Previous Pregnancies"
+        Language.TAMIL -> "முந்தைய கர்ப்பங்கள்"
+        Language.ODIA -> "ପୂର୍ବ ଗର୍ଭଧାରଣ"
+        Language.GUJARATI -> "અગાઉની ગર્ભાવસ્થાઓ"
+        Language.PUNJABI -> "ਪਿਛਲੇ ਗਰਭ"
+        Language.ENGLISH -> "Previous Pregnancies"
     }
 
     fun ancVisitsLabel(lang: Language) = when (lang) {
@@ -617,7 +795,11 @@ object MaternalStrings {
         Language.HINDI -> "पूर्ण ANC जांच"
         Language.KANNADA -> "ಪೂರ್ಣಗೊಂಡ ANC ಭೇಟಿಗಳು"
         Language.MARATHI -> "पूर्ण ANC तपासण्या"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "ANC Visits Completed"
+        Language.TAMIL -> "முடிந்த ANC பரிசோதனைகள்"
+        Language.ODIA -> "ସମ୍ପୂର୍ଣ୍ଣ ANC ଯାଞ୍ଚ"
+        Language.GUJARATI -> "પૂર્ણ ANC તપાસ"
+        Language.PUNJABI -> "ਪੂਰੀਆਂ ANC ਜਾਂਚਾਂ"
+        Language.ENGLISH -> "ANC Visits Completed"
     }
 
     fun ifaTabletsLabel(lang: Language) = when (lang) {
@@ -625,7 +807,11 @@ object MaternalStrings {
         Language.HINDI -> "IFA गोलियां"
         Language.KANNADA -> "IFA ಮಾತ್ರೆಗಳು"
         Language.MARATHI -> "IFA गोळ्या"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "IFA Tablets"
+        Language.TAMIL -> "IFA மாத்திரைகள்"
+        Language.ODIA -> "IFA ବଟିକା"
+        Language.GUJARATI -> "IFA ગોળીઓ"
+        Language.PUNJABI -> "IFA ਗੋਲੀਆਂ"
+        Language.ENGLISH -> "IFA Tablets"
     }
 
     fun immunizationLabel(lang: Language) = when (lang) {
@@ -633,7 +819,11 @@ object MaternalStrings {
         Language.HINDI -> "टीकाकरण"
         Language.KANNADA -> "ಲಸಿಕೆ ಸ್ಥಿತಿ"
         Language.MARATHI -> "लसीकरण"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Immunization"
+        Language.TAMIL -> "தடுப்பூசி நிலை"
+        Language.ODIA -> "ଟୀକାକରଣ ସ୍ଥିତି"
+        Language.GUJARATI -> "રસીકરણ સ્થિતિ"
+        Language.PUNJABI -> "ਟੀਕਾਕਰਨ"
+        Language.ENGLISH -> "Immunization"
     }
 
     fun nextCheckupLabel(lang: Language) = when (lang) {
@@ -641,7 +831,11 @@ object MaternalStrings {
         Language.HINDI -> "अगली जांच रिमाइंडर"
         Language.KANNADA -> "ಮುಂದಿನ ತಪಾಸಣೆ ಜ್ಞಾಪನೆ"
         Language.MARATHI -> "पुढील तपासणी स्मरणपत्र"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Next Checkup Reminder"
+        Language.TAMIL -> "அடுத்த பரிசோதனை நினைவூட்டல்"
+        Language.ODIA -> "ପରବର୍ତ୍ତୀ ଯାଞ୍ଚ ସ୍ମାରକ"
+        Language.GUJARATI -> "આગલી તપાસ રિમાઇન્ડર"
+        Language.PUNJABI -> "ਅਗਲੀ ਜਾਂਚ ਯਾਦ-ਦਹਾਨੀ"
+        Language.ENGLISH -> "Next Checkup Reminder"
     }
 
     fun viewLinkedFamilyFull(familyId: String, lang: Language) = when (lang) {
@@ -649,7 +843,11 @@ object MaternalStrings {
         Language.HINDI -> "परिवार एवं स्वास्थ्य इतिहास देखें ($familyId)"
         Language.KANNADA -> "ಕುಟುಂಬ ಮತ್ತು ಆರೋಗ್ಯ ಇತಿಹಾಸ ನೋಡಿ ($familyId)"
         Language.MARATHI -> "कुटुंब व आरोग्य इतिहास पहा ($familyId)"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "View Linked Family & Medical History ($familyId)"
+        Language.TAMIL -> "குடும்பம் & மருத்துவ வரலாற்றைக் காண்க ($familyId)"
+        Language.ODIA -> "ପରିବାର ଓ ସ୍ୱାସ୍ଥ୍ୟ ଇତିହାସ ଦେଖନ୍ତୁ ($familyId)"
+        Language.GUJARATI -> "પરિવાર અને આરોગ્ય ઇતિહાસ જુઓ ($familyId)"
+        Language.PUNJABI -> "ਪਰਿਵਾਰ ਅਤੇ ਸਿਹਤ ਇਤਿਹਾਸ ਦੇਖੋ ($familyId)"
+        Language.ENGLISH -> "View Linked Family & Medical History ($familyId)"
     }
 
     fun recordAncTitle(lang: Language) = when (lang) {
@@ -657,7 +855,11 @@ object MaternalStrings {
         Language.HINDI -> "प्रसवपूर्व जांच (ANC) दर्ज करें"
         Language.KANNADA -> "ANC ತಪಾಸಣೆ ದಾಖಲಿಸಿ"
         Language.MARATHI -> "ANC तपासणी नोंदवा"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Record Antenatal Checkup (ANC)"
+        Language.TAMIL -> "கர்ப்பகாலப் பரிசோதனை (ANC) பதிவு செய்க"
+        Language.ODIA -> "ANC ଯାଞ୍ଚ ପଞ୍ଜୀକରଣ କରନ୍ତୁ"
+        Language.GUJARATI -> "ANC તપાસ નોંધો"
+        Language.PUNJABI -> "ANC ਜਾਂਚ ਦਰਜ ਕਰੋ"
+        Language.ENGLISH -> "Record Antenatal Checkup (ANC)"
     }
 
     fun weightKgLabel(lang: Language) = when (lang) {
@@ -665,7 +867,11 @@ object MaternalStrings {
         Language.HINDI -> "वजन (kg)"
         Language.KANNADA -> "ತೂಕ (kg)"
         Language.MARATHI -> "वजन (kg)"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Weight (kg)"
+        Language.TAMIL -> "எடை (kg)"
+        Language.ODIA -> "ଓଜନ (kg)"
+        Language.GUJARATI -> "વજન (kg)"
+        Language.PUNJABI -> "ਭਾਰ (kg)"
+        Language.ENGLISH -> "Weight (kg)"
     }
 
     fun nutritionNotesLabel(lang: Language) = when (lang) {
@@ -673,7 +879,11 @@ object MaternalStrings {
         Language.HINDI -> "पोषण एवं स्वास्थ्य नोट्स"
         Language.KANNADA -> "ಪೋಷಣೆ ಮತ್ತು ಆರೋಗ್ಯ ಟಿಪ್ಪಣಿಗಳು"
         Language.MARATHI -> "पोषण व आरोग्य नोंदी"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Nutrition & Health Notes"
+        Language.TAMIL -> "ஊட்டச்சத்து & ஆரோக்கிய குறிப்புகள்"
+        Language.ODIA -> "ପୋଷଣ ଓ ସ୍ୱାସ୍ଥ୍ୟ ନୋଟ୍"
+        Language.GUJARATI -> "પોષણ અને આરોગ્ય નોંધ"
+        Language.PUNJABI -> "ਪੋਸ਼ਣ ਅਤੇ ਸਿਹਤ ਨੋਟਸ"
+        Language.ENGLISH -> "Nutrition & Health Notes"
     }
 
     fun referPhcCheck(lang: Language) = when (lang) {
@@ -681,7 +891,11 @@ object MaternalStrings {
         Language.HINDI -> "उच्च जोखिम समीक्षा के लिए PHC डॉक्टर को रेफर करें"
         Language.KANNADA -> "ಹೆಚ್ಚು ಅಪಾಯದ ಪರಿಶೀಲನೆಗೆ PHC ವೈದ್ಯರಿಗೆ ರೆಫರ್ ಮಾಡಿ"
         Language.MARATHI -> "अतिजोखीम तपासणीसाठी PHC डॉक्टरांकडे पाठवा"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Refer to PHC Medical Officer for High-Risk Review"
+        Language.TAMIL -> "அதிக ஆபத்து பரிசோதனைக்கு PHC மருத்துவருக்குப் பரிந்துரைக்கவும்"
+        Language.ODIA -> "ଉଚ୍ଚ ବିପଦ ଯାଞ୍ଚ ପାଇଁ PHC ଡାକ୍ତରଙ୍କୁ ରେଫର୍ କରନ୍ତୁ"
+        Language.GUJARATI -> "ઉચ્ચ જોખમ સમીક્ષા માટે PHC ડૉક્ટરને રેફર કરો"
+        Language.PUNJABI -> "ਉੱਚ ਜੋਖਮ ਜਾਂਚ ਲਈ PHC ਡਾਕਟਰ ਕੋਲ ਰੈਫਰ ਕਰੋ"
+        Language.ENGLISH -> "Refer to PHC Medical Officer for High-Risk Review"
     }
 
     fun saveAncBtn(lang: Language) = when (lang) {
@@ -689,7 +903,11 @@ object MaternalStrings {
         Language.HINDI -> "ANC जांच सहेजें और अगली तारीख तय करें"
         Language.KANNADA -> "ANC ತಪಾಸಣೆ ಉಳಿಸಿ ಮತ್ತು ಮುಂದಿನ ಭೇಟಿ ನಿಗದಿಪಡಿಸಿ"
         Language.MARATHI -> "ANC तपासणी जतन करा व पुढील भेट ठरवा"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Save ANC Checkup & Schedule Next Visit"
+        Language.TAMIL -> "ANC பரிசோதனையைச் சேமித்து அடுத்த தேதியை அமை"
+        Language.ODIA -> "ANC ଯାଞ୍ଚ ସଞ୍ଚୟ କରି ପରବର୍ତ୍ତୀ ତାରିଖ ସ୍ଥିର କରନ୍ତୁ"
+        Language.GUJARATI -> "ANC તપાસ સાચવો અને આગલી મુલાકાત નક્કી કરો"
+        Language.PUNJABI -> "ANC ਜਾਂਚ ਸੇਵ ਕਰਕੇ ਅਗਲੀ ਮਿਤੀ ਤੈਅ ਕਰੋ"
+        Language.ENGLISH -> "Save ANC Checkup & Schedule Next Visit"
     }
 
     fun postnatalCareTitle(lang: Language) = when (lang) {
@@ -697,7 +915,11 @@ object MaternalStrings {
         Language.HINDI -> "प्रसवोत्तर देखभाल"
         Language.KANNADA -> "ಪ್ರಸವೋತ್ತರ ಆರೈಕೆ"
         Language.MARATHI -> "प्रसूतीपश्चात काळजी"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Postnatal Care"
+        Language.TAMIL -> "பிரசவத்திற்குப் பிந்தைய பராமரிப்பு"
+        Language.ODIA -> "ପ୍ରସବ ପରବର୍ତ୍ତୀ ଯତ୍ନ"
+        Language.GUJARATI -> "પ્રસૂતિ પછીની સંભાળ"
+        Language.PUNJABI -> "ਜਣੇਪੇ ਤੋਂ ਬਾਅਦ ਦੀ ਦੇਖਭਾਲ"
+        Language.ENGLISH -> "Postnatal Care"
     }
 
     fun deliverySummaryTitle(lang: Language) = when (lang) {
@@ -705,7 +927,11 @@ object MaternalStrings {
         Language.HINDI -> "प्रसव एवं नवजात विवरण"
         Language.KANNADA -> "ಪ್ರಸವ ಮತ್ತು ನವಜಾತ ಶಿಶು ವಿವರ"
         Language.MARATHI -> "प्रसूती व नवजात सारांश"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Delivery & Newborn Summary"
+        Language.TAMIL -> "பிரசவம் & பிறந்த குழந்தை விவரம்"
+        Language.ODIA -> "ପ୍ରସବ ଓ ନବଜାତ ଶିଶୁ ବିବରଣୀ"
+        Language.GUJARATI -> "પ્રસૂતિ અને નવજાત વિગતો"
+        Language.PUNJABI -> "ਜਣੇਪਾ ਅਤੇ ਨਵਜੰਮੇ ਬੱਚੇ ਦਾ ਵੇਰਵਾ"
+        Language.ENGLISH -> "Delivery & Newborn Summary"
     }
 
     fun deliveryDateLabel(lang: Language) = when (lang) {
@@ -713,7 +939,11 @@ object MaternalStrings {
         Language.HINDI -> "प्रसव तिथि"
         Language.KANNADA -> "ಪ್ರಸವ ದಿನಾಂಕ"
         Language.MARATHI -> "प्रसूती तारीख"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Delivery Date"
+        Language.TAMIL -> "பிரசவ தேதி"
+        Language.ODIA -> "ପ୍ରସବ ତାରିଖ"
+        Language.GUJARATI -> "પ્રસૂતિ તારીખ"
+        Language.PUNJABI -> "ਜਣੇਪੇ ਦੀ ਮਿਤੀ"
+        Language.ENGLISH -> "Delivery Date"
     }
 
     fun pncVisitsLabel(lang: Language) = when (lang) {
@@ -721,7 +951,11 @@ object MaternalStrings {
         Language.HINDI -> "PNC जांच"
         Language.KANNADA -> "PNC ಭೇಟಿಗಳು"
         Language.MARATHI -> "PNC भेटी"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "PNC Visits"
+        Language.TAMIL -> "PNC வருகைகள்"
+        Language.ODIA -> "PNC ପରିଦର୍ଶନ"
+        Language.GUJARATI -> "PNC મુલાકાતો"
+        Language.PUNJABI -> "PNC ਮੁਲਾਕਾਤਾਂ"
+        Language.ENGLISH -> "PNC Visits"
     }
 
     fun supplementsLabel(lang: Language) = when (lang) {
@@ -729,7 +963,11 @@ object MaternalStrings {
         Language.HINDI -> "सप्लीमेंट्स"
         Language.KANNADA -> "ಪೂರಕಗಳು"
         Language.MARATHI -> "पूरक आहार/गोळ्या"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Supplements"
+        Language.TAMIL -> "ஊட்டச்சத்து மாத்திரைகள்"
+        Language.ODIA -> "ସପ୍ଲିମେଣ୍ଟ୍"
+        Language.GUJARATI -> "સપ્લિમેન્ટ્સ"
+        Language.PUNJABI -> "ਸਪਲੀਮੈਂਟ"
+        Language.ENGLISH -> "Supplements"
     }
 
     fun nextFollowUpLabel(lang: Language) = when (lang) {
@@ -737,7 +975,11 @@ object MaternalStrings {
         Language.HINDI -> "अगला फॉलो-अप"
         Language.KANNADA -> "ಮುಂದಿನ ಫಾಲೋ-ಅಪ್"
         Language.MARATHI -> "पुढील पाठपुरावा"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Next Follow-up"
+        Language.TAMIL -> "அடுத்த தொடர் வருகை"
+        Language.ODIA -> "ପରବର୍ତ୍ତୀ ଫଲୋ-ଅପ୍"
+        Language.GUJARATI -> "આગલું ફોલો-અપ"
+        Language.PUNJABI -> "ਅਗਲਾ ਫਾਲੋ-ਅੱਪ"
+        Language.ENGLISH -> "Next Follow-up"
     }
 
     fun referralHistoryLabel(lang: Language) = when (lang) {
@@ -745,7 +987,11 @@ object MaternalStrings {
         Language.HINDI -> "रेफरल इतिहास"
         Language.KANNADA -> "ರೆಫರಲ್ ಇತಿಹಾಸ"
         Language.MARATHI -> "संदर्भ इतिहास"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Referral History"
+        Language.TAMIL -> "பரிந்துரை வரலாறு"
+        Language.ODIA -> "ରେଫରାଲ୍ ଇତିହାସ"
+        Language.GUJARATI -> "રેફરલ ઇતિહાસ"
+        Language.PUNJABI -> "ਰੈਫਰਲ ਇਤਿਹਾਸ"
+        Language.ENGLISH -> "Referral History"
     }
 
     fun viewLinkedFamilyShort(familyId: String, lang: Language) = when (lang) {
@@ -753,7 +999,11 @@ object MaternalStrings {
         Language.HINDI -> "परिवार देखें ($familyId)"
         Language.KANNADA -> "ಕುಟುಂಬ ನೋಡಿ ($familyId)"
         Language.MARATHI -> "कुटुंब पहा ($familyId)"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "View Linked Family ($familyId)"
+        Language.TAMIL -> "குடும்பத்தைக் காண்க ($familyId)"
+        Language.ODIA -> "ପରିବାର ଦେଖନ୍ତୁ ($familyId)"
+        Language.GUJARATI -> "પરિવાર જુઓ ($familyId)"
+        Language.PUNJABI -> "ਪਰਿਵਾਰ ਦੇਖੋ ($familyId)"
+        Language.ENGLISH -> "View Linked Family ($familyId)"
     }
 
     fun updatePncTitle(lang: Language) = when (lang) {
@@ -761,7 +1011,11 @@ object MaternalStrings {
         Language.HINDI -> "प्रसवोत्तर जांच अपडेट करें"
         Language.KANNADA -> "ಪ್ರಸವೋತ್ತರ ತಪಾಸಣೆ ನವೀಕರಿಸಿ"
         Language.MARATHI -> "प्रसूतीपश्चात तपासणी अद्यतनित करा"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Update Postnatal Checkup"
+        Language.TAMIL -> "பிரசவத்திற்குப் பிந்தைய பரிசோதனையைப் புதுப்பி"
+        Language.ODIA -> "ପ୍ରସବ ପରବର୍ତ୍ତୀ ଯାଞ୍ଚ ଅପଡେଟ୍ କରନ୍ତୁ"
+        Language.GUJARATI -> "પ્રસૂતિ પછીની તપાસ અપડેટ કરો"
+        Language.PUNJABI -> "ਜਣੇਪੇ ਤੋਂ ਬਾਅਦ ਦੀ ਜਾਂਚ ਅੱਪਡੇਟ ਕਰੋ"
+        Language.ENGLISH -> "Update Postnatal Checkup"
     }
 
     fun maternalObsLabel(lang: Language) = when (lang) {
@@ -769,7 +1023,11 @@ object MaternalStrings {
         Language.HINDI -> "मातृ स्वास्थ्य अवलोकन"
         Language.KANNADA -> "ತಾಯಿಯ ಆರೋಗ್ಯ ವೀಕ್ಷಣೆ"
         Language.MARATHI -> "मातेची आरोग्य नोंद"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Maternal Health Observation"
+        Language.TAMIL -> "தாய் ஆரோக்கிய கண்காணிப்பு"
+        Language.ODIA -> "ମାଆଙ୍କ ସ୍ୱାସ୍ଥ୍ୟ ପର୍ଯ୍ୟବେକ୍ଷଣ"
+        Language.GUJARATI -> "માતાના આરોગ્યનું નિરીક્ષણ"
+        Language.PUNJABI -> "ਮਾਂ ਦੀ ਸਿਹਤ ਨਿਰੀਖਣ"
+        Language.ENGLISH -> "Maternal Health Observation"
     }
 
     fun breastfeedingObsLabel(lang: Language) = when (lang) {
@@ -777,7 +1035,11 @@ object MaternalStrings {
         Language.HINDI -> "स्तनपान अवलोकन"
         Language.KANNADA -> "ಸ್ತನ್ಯಪಾನ ವೀಕ್ಷಣೆ"
         Language.MARATHI -> "स्तनपान नोंद"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Breastfeeding Observation"
+        Language.TAMIL -> "தாய்ப்பால் ஊட்டல் கண்காணிப்பு"
+        Language.ODIA -> "ସ୍ତନ୍ୟପାନ ପର୍ଯ୍ୟବେକ୍ଷଣ"
+        Language.GUJARATI -> "સ્તનપાન નિરીક્ષણ"
+        Language.PUNJABI -> "ਦੁੱਧ ਪਿਲਾਉਣ ਦਾ ਨਿਰੀਖਣ"
+        Language.ENGLISH -> "Breastfeeding Observation"
     }
 
     fun maternalNutritionLabel(lang: Language) = when (lang) {
@@ -785,7 +1047,11 @@ object MaternalStrings {
         Language.HINDI -> "मातृ पोषण एवं सप्लीमेंट्स"
         Language.KANNADA -> "ತಾಯಿಯ ಪೋಷಣೆ ಮತ್ತು ಪೂರಕಗಳು"
         Language.MARATHI -> "मातेचे पोषण व गोळ्या"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Maternal Nutrition & Supplements"
+        Language.TAMIL -> "தாய் ஊட்டச்சத்து & மாத்திரைகள்"
+        Language.ODIA -> "ମାଆଙ୍କ ପୋଷଣ ଓ ସପ୍ଲିମେଣ୍ଟ୍"
+        Language.GUJARATI -> "માતાનું પોષણ અને સપ્લિમેન્ટ્સ"
+        Language.PUNJABI -> "ਮਾਂ ਦਾ ਪੋਸ਼ਣ ਅਤੇ ਸਪਲੀਮੈਂਟ"
+        Language.ENGLISH -> "Maternal Nutrition & Supplements"
     }
 
     fun savePncBtn(lang: Language) = when (lang) {
@@ -793,7 +1059,11 @@ object MaternalStrings {
         Language.HINDI -> "PNC जांच एवं फॉलो-अप सहेजें"
         Language.KANNADA -> "PNC ಭೇಟಿ ಮತ್ತು ಫಾಲೋ-ಅಪ್ ಉಳಿಸಿ"
         Language.MARATHI -> "PNC भेट व पाठपुरावा जतन करा"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Save PNC Visit & Follow-Up"
+        Language.TAMIL -> "PNC வருகை & தொடர்ச்சியைச் சேமி"
+        Language.ODIA -> "PNC ପରିଦର୍ଶନ ଓ ଫଲୋ-ଅପ୍ ସଞ୍ଚୟ କରନ୍ତୁ"
+        Language.GUJARATI -> "PNC મુલાકાત અને ફોલો-અપ સાચવો"
+        Language.PUNJABI -> "PNC ਮੁਲਾਕਾਤ ਅਤੇ ਫਾਲੋ-ਅੱਪ ਸੇਵ ਕਰੋ"
+        Language.ENGLISH -> "Save PNC Visit & Follow-Up"
     }
 
     fun regPregDialogTitle(lang: Language) = when (lang) {
@@ -801,7 +1071,11 @@ object MaternalStrings {
         Language.HINDI -> "गर्भवती महिला पंजीकरण (ANC)"
         Language.KANNADA -> "ಗರ್ಭಿಣಿ ಮಹಿಳೆ ನೋಂದಣಿ (ANC)"
         Language.MARATHI -> "गरोदर महिला नोंदणी (ANC)"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Register Pregnant Woman (ANC)"
+        Language.TAMIL -> "கர்ப்பிணிப் பதிவு (ANC)"
+        Language.ODIA -> "ଗର୍ଭବତୀ ମହିଳା ପଞ୍ଜୀକରଣ (ANC)"
+        Language.GUJARATI -> "ગર્ભવતી મહિલા નોંધણી (ANC)"
+        Language.PUNJABI -> "ਗਰਭਵਤੀ ਮਹਿਲਾ ਰਜਿਸਟ੍ਰੇਸ਼ਨ (ANC)"
+        Language.ENGLISH -> "Register Pregnant Woman (ANC)"
     }
 
     fun regPostDialogTitle(lang: Language) = when (lang) {
@@ -809,7 +1083,11 @@ object MaternalStrings {
         Language.HINDI -> "प्रसूता माता पंजीकरण (PNC)"
         Language.KANNADA -> "ಬಾಣಂತಿ ತಾಯಿ ನೋಂದಣಿ (PNC)"
         Language.MARATHI -> "स्तनदा माता नोंदणी (PNC)"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Register Postnatal Mother (PNC)"
+        Language.TAMIL -> "பிரசவித்த தாய் பதிவு (PNC)"
+        Language.ODIA -> "ପ୍ରସୂତା ମାତା ପଞ୍ଜୀକରଣ (PNC)"
+        Language.GUJARATI -> "પ્રસૂતા માતા નોંધણી (PNC)"
+        Language.PUNJABI -> "ਜਣੇਪੇ ਤੋਂ ਬਾਅਦ ਮਾਂ ਦੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ (PNC)"
+        Language.ENGLISH -> "Register Postnatal Mother (PNC)"
     }
 
     fun womanNameLabel(lang: Language) = when (lang) {
@@ -817,7 +1095,11 @@ object MaternalStrings {
         Language.HINDI -> "महिला का नाम *"
         Language.KANNADA -> "ಮಹಿಳೆಯ ಹೆಸರು *"
         Language.MARATHI -> "महिलेचे नाव *"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Woman Name *"
+        Language.TAMIL -> "பெண் பெயர் *"
+        Language.ODIA -> "ମହିଳାଙ୍କ ନାମ *"
+        Language.GUJARATI -> "મહિલાનું નામ *"
+        Language.PUNJABI -> "ਮਹਿਲਾ ਦਾ ਨਾਮ *"
+        Language.ENGLISH -> "Woman Name *"
     }
 
     fun motherNameLabel(lang: Language) = when (lang) {
@@ -825,7 +1107,11 @@ object MaternalStrings {
         Language.HINDI -> "माता का नाम *"
         Language.KANNADA -> "ತಾಯಿಯ ಹೆಸರು *"
         Language.MARATHI -> "आईचे नाव *"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Mother Name *"
+        Language.TAMIL -> "தாய் பெயர் *"
+        Language.ODIA -> "ମାଆଙ୍କ ନାମ *"
+        Language.GUJARATI -> "માતાનું નામ *"
+        Language.PUNJABI -> "ਮਾਂ ਦਾ ਨਾਮ *"
+        Language.ENGLISH -> "Mother Name *"
     }
 
     fun newbornNameInputLabel(lang: Language) = when (lang) {
@@ -833,7 +1119,11 @@ object MaternalStrings {
         Language.HINDI -> "नवजात का नाम *"
         Language.KANNADA -> "ಶಿಶುವಿನ ಹೆಸರು *"
         Language.MARATHI -> "बाळाचे नाव *"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Newborn Name *"
+        Language.TAMIL -> "குழந்தை பெயர் *"
+        Language.ODIA -> "ନବଜାତ ନାମ *"
+        Language.GUJARATI -> "નવજાતનું નામ *"
+        Language.PUNJABI -> "ਬੱਚੇ ਦਾ ਨਾਮ *"
+        Language.ENGLISH -> "Newborn Name *"
     }
 
     fun newbornBirthWtLabel(lang: Language) = when (lang) {
@@ -841,7 +1131,11 @@ object MaternalStrings {
         Language.HINDI -> "जन्म के समय वजन (kg)"
         Language.KANNADA -> "ಜನನದ ತೂಕ (kg)"
         Language.MARATHI -> "जन्मताचे वजन (kg)"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Newborn Birth Weight (kg)"
+        Language.TAMIL -> "பிறப்பு எடை (kg)"
+        Language.ODIA -> "ଜନ୍ମ ଓଜନ (kg)"
+        Language.GUJARATI -> "જન્મ વજન (kg)"
+        Language.PUNJABI -> "ਜਨਮ ਸਮੇਂ ਭਾਰ (kg)"
+        Language.ENGLISH -> "Newborn Birth Weight (kg)"
     }
 
     fun ageLabel(lang: Language) = when (lang) {
@@ -849,7 +1143,11 @@ object MaternalStrings {
         Language.HINDI -> "उम्र"
         Language.KANNADA -> "ವಯಸ್ಸು"
         Language.MARATHI -> "वय"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Age"
+        Language.TAMIL -> "வயது"
+        Language.ODIA -> "ବୟସ"
+        Language.GUJARATI -> "ઉંમર"
+        Language.PUNJABI -> "ਉਮਰ"
+        Language.ENGLISH -> "Age"
     }
 
     fun trimesterInputLabel(lang: Language) = when (lang) {
@@ -857,7 +1155,11 @@ object MaternalStrings {
         Language.HINDI -> "तिमाही (1-3)"
         Language.KANNADA -> "ತ್ರೈಮಾಸಿಕ (1-3)"
         Language.MARATHI -> "तिमाही (1-3)"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Trimester (1-3)"
+        Language.TAMIL -> "மும்மாதம் (1-3)"
+        Language.ODIA -> "ତ୍ରୈମାସିକ (1-3)"
+        Language.GUJARATI -> "ત્રિમાસિક (1-3)"
+        Language.PUNJABI -> "ਤਿਮਾਹੀ (1-3)"
+        Language.ENGLISH -> "Trimester (1-3)"
     }
 
     fun husbandInputLabel(lang: Language) = when (lang) {
@@ -865,7 +1167,11 @@ object MaternalStrings {
         Language.HINDI -> "पति का नाम"
         Language.KANNADA -> "ಪತಿಯ ಹೆಸರು"
         Language.MARATHI -> "पतीचे नाव"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Husband Name"
+        Language.TAMIL -> "கணவர் பெயர்"
+        Language.ODIA -> "ସ୍ୱାମୀଙ୍କ ନାମ"
+        Language.GUJARATI -> "પતિનું નામ"
+        Language.PUNJABI -> "ਪਤੀ ਦਾ ਨਾਮ"
+        Language.ENGLISH -> "Husband Name"
     }
 
     fun wardLabel(lang: Language) = when (lang) {
@@ -873,7 +1179,11 @@ object MaternalStrings {
         Language.HINDI -> "वार्ड"
         Language.KANNADA -> "ವಾರ್ಡ್"
         Language.MARATHI -> "वॉर्ड"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Ward"
+        Language.TAMIL -> "வார்டு"
+        Language.ODIA -> "ୱାର୍ଡ"
+        Language.GUJARATI -> "વોર્ડ"
+        Language.PUNJABI -> "ਵਾਰਡ"
+        Language.ENGLISH -> "Ward"
     }
 
     fun registerBtn(lang: Language) = when (lang) {
@@ -881,7 +1191,11 @@ object MaternalStrings {
         Language.HINDI -> "पंजीकृत करें"
         Language.KANNADA -> "ನೋಂದಾಯಿಸಿ"
         Language.MARATHI -> "नोंदणी करा"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Register"
+        Language.TAMIL -> "பதிவு செய்"
+        Language.ODIA -> "ପଞ୍ଜୀକରଣ କରନ୍ତୁ"
+        Language.GUJARATI -> "નોંધણી કરો"
+        Language.PUNJABI -> "ਦਰਜ ਕਰੋ"
+        Language.ENGLISH -> "Register"
     }
 
     fun cancelBtn(lang: Language) = when (lang) {
@@ -889,7 +1203,11 @@ object MaternalStrings {
         Language.HINDI -> "रद्द करें"
         Language.KANNADA -> "ರದ್ದು"
         Language.MARATHI -> "रद्द करा"
-        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Cancel"
+        Language.TAMIL -> "ரத்து"
+        Language.ODIA -> "ବାତିଲ୍"
+        Language.GUJARATI -> "રદ કરો"
+        Language.PUNJABI -> "ਰੱਦ ਕਰੋ"
+        Language.ENGLISH -> "Cancel"
     }
 
     /** Translates common seeded clinical phrases in maternal records into the selected language. */
@@ -930,6 +1248,7 @@ object MaternalStrings {
                 "Stable postnatal recovery" to "ಪ್ರಸವೋತ್ತರ ಆರೋಗ್ಯ ಸ್ಥಿರವಾಗಿದೆ",
                 "Severe Anemia" to "ತೀವ್ರ ರಕ್ತಹೀನತೆ",
                 "High BP" to "ಅಧಿಕ ರಕ್ತದೊತ್ತಡ",
+                "Gestational" to "ಗರ್ಭಾವಸ್ಥೆಯ",
                 "None" to "ಯಾವುದೂ ಇಲ್ಲ",
                 "TT-1 & TT-2 Completed" to "TT-1 ಮತ್ತು TT-2 ಪೂರ್ಣ",
                 "TT-1 Given" to "TT-1 ನೀಡಲಾಗಿದೆ",
@@ -942,12 +1261,65 @@ object MaternalStrings {
                 "Stable postnatal recovery" to "प्रसूतीपश्चात प्रकृती स्थिर आहे",
                 "Severe Anemia" to "तीव्र रक्तक्षय",
                 "High BP" to "उच्च रक्तदाब",
+                "Gestational" to "गर्भधारणा संबंधित",
                 "None" to "काहीही नाही",
                 "TT-1 & TT-2 Completed" to "TT-1 व TT-2 पूर्ण",
                 "TT-1 Given" to "TT-1 दिले",
                 "IFA & Calcium active" to "IFA व कॅल्शियम सुरू"
             )
-            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> emptyList()
+            Language.TAMIL -> listOf(
+                "Exclusive Breastfeeding initiated" to "தாய்ப்பால் மட்டுமே தொடங்கப்பட்டது",
+                "Exclusive Breastfeeding" to "தாய்ப்பால் மட்டுமே",
+                "Normal Institutional" to "சாதாரண மருத்துவமனை பிரசவம்",
+                "Stable postnatal recovery" to "பிரசவத்திற்குப் பிந்தைய நலம் சீராக உள்ளது",
+                "Severe Anemia" to "கடுமையான இரத்தசோகை",
+                "High BP" to "அதிக இரத்த அழுத்தம்",
+                "Gestational" to "கர்ப்பகால",
+                "None" to "ஏதுமில்லை",
+                "TT-1 & TT-2 Completed" to "TT-1 & TT-2 முடிந்தது",
+                "TT-1 Given" to "TT-1 போடப்பட்டது",
+                "IFA & Calcium active" to "IFA & கால்சியம் பயன்பாட்டில்"
+            )
+            Language.ODIA -> listOf(
+                "Exclusive Breastfeeding initiated" to "କେବଳ ସ୍ତନ୍ୟପାନ ଆରମ୍ଭ ହୋଇଛି",
+                "Exclusive Breastfeeding" to "କେବଳ ସ୍ତନ୍ୟପାନ",
+                "Normal Institutional" to "ସାଧାରଣ ଡାକ୍ତରଖାନା ପ୍ରସବ",
+                "Stable postnatal recovery" to "ପ୍ରସବ ପରବର୍ତ୍ତୀ ସ୍ୱାସ୍ଥ୍ୟ ସ୍ଥିର ଅଛି",
+                "Severe Anemia" to "ଗୁରୁତର ରକ୍ତହୀନତା",
+                "High BP" to "ଉଚ୍ଚ ରକ୍ତଚାପ",
+                "Gestational" to "ଗର୍ଭକାଳୀନ",
+                "None" to "କିଛି ନାହିଁ",
+                "TT-1 & TT-2 Completed" to "TT-1 ଓ TT-2 ସମ୍ପୂର୍ଣ୍ଣ",
+                "TT-1 Given" to "TT-1 ଦିଆଯାଇଛି",
+                "IFA & Calcium active" to "IFA ଓ କ୍ୟାଲସିୟମ୍ ଚାଲିଛି"
+            )
+            Language.GUJARATI -> listOf(
+                "Exclusive Breastfeeding initiated" to "માત્ર સ્તનપાન શરૂ કરાયું",
+                "Exclusive Breastfeeding" to "માત્ર સ્તનપાન",
+                "Normal Institutional" to "સામાન્ય હોસ્પિટલ પ્રસૂતિ",
+                "Stable postnatal recovery" to "પ્રસૂતિ પછીની તબિયત સ્થિર છે",
+                "Severe Anemia" to "ગંભીર એનિમિયા",
+                "High BP" to "હાઈ બીપી",
+                "Gestational" to "ગર્ભાવસ્થા દરમિયાન",
+                "None" to "કોઈ નહીં",
+                "TT-1 & TT-2 Completed" to "TT-1 અને TT-2 પૂર્ણ",
+                "TT-1 Given" to "TT-1 આપેલ છે",
+                "IFA & Calcium active" to "IFA અને કેલ્શિયમ ચાલુ"
+            )
+            Language.PUNJABI -> listOf(
+                "Exclusive Breastfeeding initiated" to "ਸਿਰਫ਼ ਮਾਂ ਦਾ ਦੁੱਧ ਸ਼ੁਰੂ ਕੀਤਾ ਗਿਆ",
+                "Exclusive Breastfeeding" to "ਸਿਰਫ਼ ਮਾਂ ਦਾ ਦੁੱਧ",
+                "Normal Institutional" to "ਆਮ ਹਸਪਤਾਲ ਜਣੇਪਾ",
+                "Stable postnatal recovery" to "ਜਣੇਪੇ ਤੋਂ ਬਾਅਦ ਸਿਹਤ ਸਥਿਰ ਹੈ",
+                "Severe Anemia" to "ਗੰਭੀਰ ਅਨੀਮੀਆ",
+                "High BP" to "ਹਾਈ ਬੀਪੀ",
+                "Gestational" to "ਗਰਭ ਅਵਸਥਾ ਦੌਰਾਨ",
+                "None" to "ਕੋਈ ਨਹੀਂ",
+                "TT-1 & TT-2 Completed" to "TT-1 ਅਤੇ TT-2 ਮੁਕੰਮਲ",
+                "TT-1 Given" to "TT-1 ਦਿੱਤਾ ਗਿਆ",
+                "IFA & Calcium active" to "IFA ਅਤੇ ਕੈਲਸ਼ੀਅਮ ਜਾਰੀ"
+            )
+            Language.ENGLISH -> emptyList()
         }
         for ((en, loc) in replacements) {
             out = out.replace(en, loc, ignoreCase = true)

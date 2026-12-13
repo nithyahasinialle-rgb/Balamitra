@@ -9,10 +9,12 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -271,13 +273,15 @@ fun BalamitraMark(modifier: Modifier = Modifier, height: Dp = 38.dp) {
  * 3D voice button. Deep gold dome when off; sinks and turns neon green when pressed or listening,
  * with a green ring pulsing outwards and moving bars while it listens.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun VoiceMicButton(
     listening: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     size: Dp = 68.dp,
-    contentDescription: String = "Speak"
+    contentDescription: String = "Speak",
+    onLongClick: (() -> Unit)? = null
 ) {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
@@ -319,7 +323,13 @@ fun VoiceMicButton(
                 )
             }
             .clip(CircleShape)
-            .clickable(interactionSource = source, indication = null, role = Role.Button, onClick = onClick)
+            .combinedClickable(
+                interactionSource = source,
+                indication = null,
+                role = Role.Button,
+                onClick = onClick,
+                onLongClick = onLongClick
+            )
             .semantics { this.contentDescription = contentDescription },
         contentAlignment = Alignment.Center
     ) {

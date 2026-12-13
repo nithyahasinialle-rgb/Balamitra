@@ -2,7 +2,6 @@ package com.balamitra.ui.components
 
 import android.Manifest
 import android.app.Activity
-import com.balamitra.domain.ChildEnrollmentVoiceParser
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.speech.RecognizerIntent
@@ -11,9 +10,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,14 +35,9 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChildCare
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Female
-import androidx.compose.material.icons.filled.FitnessCenter
-import androidx.compose.material.icons.filled.Height
 import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Male
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -75,6 +67,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import com.balamitra.core.model.Language
+import com.balamitra.domain.ChildEnrollmentVoiceParser
 import com.balamitra.ui.state.BalamitraUiState
 import com.balamitra.ui.state.BalamitraViewModel
 import com.balamitra.ui.theme.BrandYellowPrimary
@@ -82,6 +75,165 @@ import com.balamitra.ui.theme.DeepBlack
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+
+private data class AddChildUiTexts(
+    val title: String,
+    val centerSubtitle: String,
+    val timestampLabel: String,
+    val voiceEnrollTitle: String,
+    val speakBtn: String,
+    val voicePrompt: String,
+    val spokenPlaceholder: String,
+    val autoFillBtn: String,
+    val filledToastPrefix: String,
+    val unclearSpeechMsg: String,
+    val voiceStoppedMsg: String,
+    val micPermMsg: String,
+    val childNameLabel: String,
+    val ageYearsLabel: String,
+    val boyLabel: String,
+    val girlLabel: String,
+    val weightLabel: String,
+    val heightLabel: String,
+    val fatherLabel: String,
+    val motherLabel: String,
+    val wardLabel: String,
+    val icdsReqTitle: String,
+    val req1Local: String,
+    val req2Mcp: String,
+    val req3Meal: String,
+    val enrollBtn: String,
+    val cancelBtn: String
+)
+
+private fun addChildUiTextsFor(lang: Language): AddChildUiTexts = when (lang) {
+    Language.TELUGU -> AddChildUiTexts(
+        "కొత్త విద్యార్థి నమోదు", "బచ్చుపల్లి అంగన్‌వాడీ కేంద్రం", "నమోదు సమయం:",
+        "వాయిస్ ద్వారా నమోదు చేయండి", "మాట్లాడు", "పిల్లవాడి పేరు, వయస్సు, బరువు చెప్పండి...",
+        "ఉదా: రవి 3 ఏళ్ళు బాలుడు 12 kg తండ్రి సురేష్", "ఆటో-ఫిల్",
+        "వివరాలు నింపబడ్డాయి", "మాటలు స్పష్టంగా వినబడలేదు.", "వాయిస్ ఆగిపోయింది. కింద టైప్ చేసి ఆటో-ఫిల్ నొక్కండి.",
+        "వాయిస్ కోసం మైక్రోఫోన్ అనుమతి అవసరం.", "బిడ్డ పేరు", "వయస్సు (సం.)",
+        "బాలుడు", "బాలిక", "బరువు (kg)", "ఎత్తు (cm)",
+        "తండ్రి పేరు", "తల్లి పేరు", "గ్రామం / వార్డు",
+        "అంగన్‌వాడీ చేరిక అర్హత ప్రమాణాలు (ICDS):",
+        "1. బచ్చుపల్లి పరిధిలో స్థానిక నివాసం",
+        "2. మాతా-శిశు సంరక్షణ / టీకాల కార్డు (MCP)",
+        "3. వేడి భోజనం & రేషన్ అర్హత",
+        "నమోదు చేయండి", "రద్దు"
+    )
+    Language.HINDI -> AddChildUiTexts(
+        "नया बच्चा नामांकन", "बाचुपल्ली आंगनवाड़ी केंद्र", "पंजीकरण समय:",
+        "आवाज़ से बच्चा दर्ज करें", "बोलें", "बच्चे का नाम, उम्र, वजन बोलें...",
+        "उदा: रवि 3 साल लड़का 12 kg पिता सुरेश", "ऑटो-भरें",
+        "विवरण भर गया", "आवाज़ साफ सुनाई नहीं दी।", "वॉइस बंद हुआ। नीचे टाइप करके भरें।",
+        "वॉइस इनपुट के लिए माइक अनुमति आवश्यक है।", "बच्चे का नाम", "उम्र (वर्ष)",
+        "लड़का", "लड़की", "वजन (kg)", "ऊंचाई (cm)",
+        "पिता का नाम", "माता का नाम", "गाँव / वार्ड",
+        "आंगनवाड़ी प्रवेश पात्रता जांच (ICDS):",
+        "1. क्षेत्र का स्थानीय निवासी",
+        "2. मातृ-शिशु सुरक्षा कार्ड (MCP) उपलब्ध",
+        "3. गर्म पका भोजन एवं राशन पात्र",
+        "नामांकन करें", "रद्द करें"
+    )
+    Language.KANNADA -> AddChildUiTexts(
+        "ಹೊಸ ಮಗುವಿನ ನೋಂದಣಿ", "ಬಾಚುಪಲ್ಲಿ ಅಂಗನವಾಡಿ ಕೇಂದ್ರ", "ನೋಂದಣಿ ಸಮಯ:",
+        "ಧ್ವನಿ ಮೂಲಕ ನೋಂದಾಯಿಸಿ", "ಮಾತನಾಡಿ", "ಮಗುವಿನ ಹೆಸರು, ವಯಸ್ಸು, ತೂಕ ಹೇಳಿ...",
+        "ಉದಾ: ರವಿ 3 ವರ್ಷ ಹುಡುಗ 12 kg ತಂದೆ ಸುರೇಶ್", "ಸ್ವಯಂ ತುಂಬಿಸಿ",
+        "ವಿವರಗಳನ್ನು ತುಂಬಲಾಗಿದೆ", "ಮಾತು ಸ್ಪಷ್ಟವಾಗಿ ಕೇಳಿಸಲಿಲ್ಲ.", "ಧ್ವನಿ ನಿಂತಿದೆ. ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ ತುಂಬಿಸಿ.",
+        "ಮೈಕ್ರೋಫೋನ್ ಅನುಮತಿ ಅಗತ್ಯವಿದೆ.", "ಮಗುವಿನ ಹೆಸರು", "ವಯಸ್ಸು (ವರ್ಷ)",
+        "ಹುಡುಗ", "ಹುಡುಗಿ", "ತೂಕ (kg)", "ಎತ್ತರ (cm)",
+        "ತಂದೆಯ ಹೆಸರು", "ತಾಯಿಯ ಹೆಸರು", "ಗ್ರಾಮ / ವಾರ್ಡ್",
+        "ಅಂಗನವಾಡಿ ಸೇರ್ಪಡೆ ಅರ್ಹತೆ (ICDS):",
+        "1. ಸ್ಥಳೀಯ ವ್ಯಾಪ್ತಿಯ ನಿವಾಸಿ",
+        "2. ತಾಯಿ-ಮಗು ರಕ್ಷಣಾ ಕಾರ್ಡ್ (MCP) ಲಭ್ಯ",
+        "3. ಬಿಸಿ ಊಟ ಮತ್ತು ಪಡಿತರ ಅರ್ಹತೆ",
+        "ನೋಂದಾಯಿಸಿ", "ರದ್ದು"
+    )
+    Language.MARATHI -> AddChildUiTexts(
+        "नवीन बाल नोंदणी", "बाचुपल्ली अंगणवाडी केंद्र", "नोंदणी वेळ:",
+        "आवाजातून नोंदणी करा", "बोला", "मुलाचे नाव, वय, वजन सांगा...",
+        "उदा: रवी 3 वर्षे मुलगा 12 kg वडील सुरेश", "ऑटो-भरा",
+        "माहिती भरली", "आवाज स्पष्ट ऐकू आला नाही.", "व्हॉइस थांबले. खाली टाइप करून भरा.",
+        "व्हॉइससाठी माइक परवानगी आवश्यक आहे.", "मुलाचे नाव", "वय (वर्षे)",
+        "मुलगा", "मुलगी", "वजन (kg)", "उंची (cm)",
+        "वडिलांचे नाव", "आईचे नाव", "गाव / वॉर्ड",
+        "अंगणवाडी प्रवेश पात्रता (ICDS):",
+        "1. स्थानिक कार्यक्षेत्रातील रहिवासी",
+        "2. माता-बाल संरक्षण कार्ड (MCP) उपलब्ध",
+        "3. गरम आहार व शिधा पात्र",
+        "नोंदणी करा", "रद्द करा"
+    )
+    Language.TAMIL -> AddChildUiTexts(
+        "புதிய குழந்தை சேர்க்கை", "பச்சுபள்ளி அங்கன்வாடி மையம்", "பதிவு நேரம்:",
+        "குரல் வழிப் பதிவு", "பேசு", "குழந்தை பெயர், வயது, எடையைச் சொல்லவும்...",
+        "எ.கா: ரவி 3 வயது சிறுவன் 12 kg தந்தை சுரேஷ்", "தானாக நிரப்பு",
+        "விவரங்கள் நிரப்பப்பட்டன", "குரல் தெளிவாகக் கேட்கவில்லை.", "குரல் நின்றது. கீழே தட்டச்சு செய்க.",
+        "மைக் அனுமதி தேவை.", "குழந்தையின் பெயர்", "வயது (ஆண்டு)",
+        "சிறுவன்", "சிறுமி", "எடை (kg)", "உயரம் (cm)",
+        "தந்தை பெயர்", "தாய் பெயர்", "கிராமம் / வார்டு",
+        "அங்கன்வாடி சேர்க்கை தகுதி (ICDS):",
+        "1. உள்ளூர் பகுதி குடியிருப்பாளர்",
+        "2. தாய்-சேய் பாதுகாப்பு அட்டை (MCP)",
+        "3. சூடான உணவு மற்றும் ரேஷன் தகுதி",
+        "சேர்க்கவும்", "ரத்து"
+    )
+    Language.ODIA -> AddChildUiTexts(
+        "ନୂଆ ଶିଶୁ ପଞ୍ଜୀକରଣ", "ବାଚୁପଲ୍ଲୀ ଅଙ୍ଗନବାଡ଼ି କେନ୍ଦ୍ର", "ପଞ୍ଜୀକରଣ ସମୟ:",
+        "ଭଏସ୍ ଦ୍ୱାରା ପଞ୍ଜୀକରଣ", "କୁହନ୍ତୁ", "ଶିଶୁର ନାମ, ବୟସ, ଓଜନ କୁହନ୍ତୁ...",
+        "ଉଦା: ରବି 3 ବର୍ଷ ପୁଅ 12 kg ବାପା ସୁରେଶ", "ଅଟୋ-ଭରନ୍ତୁ",
+        "ତଥ୍ୟ ଭରାଗଲା", "କଥା ସ୍ପଷ୍ଟ ଶୁଣାଗଲା ନାହିଁ।", "ଭଏସ୍ ବନ୍ଦ ହେଲା। ତଳେ ଟାଇପ୍ କରନ୍ତୁ।",
+        "ମାଇକ୍ରୋଫୋନ୍ ଅନୁମତି ଆବଶ୍ୟକ।", "ଶିଶୁର ନାମ", "ବୟସ (ବର୍ଷ)",
+        "ପୁଅ", "ଝିଅ", "ଓଜନ (kg)", "ଉଚ୍ଚତା (cm)",
+        "ବାପାଙ୍କ ନାମ", "ମାଆଙ୍କ ନାମ", "ଗ୍ରାମ / ୱାର୍ଡ",
+        "ଅଙ୍ଗନବାଡ଼ି ଯୋଗଦାନ ଯୋଗ୍ୟତା (ICDS):",
+        "1. ସ୍ଥାନୀୟ ଅଞ୍ଚଳର ବାସିନ୍ଦା",
+        "2. ମାତୃ-ଶିଶୁ ସୁରକ୍ଷା କାର୍ଡ (MCP)",
+        "3. ଗରମ ରନ୍ଧା ଖାଦ୍ୟ ଓ ରାସନ ଯୋଗ୍ୟ",
+        "ପଞ୍ଜୀକରଣ କରନ୍ତୁ", "ବାତିଲ୍"
+    )
+    Language.GUJARATI -> AddChildUiTexts(
+        "નવું બાળક નોંધણી", "બાચુપલ્લી આંગણવાડી કેન્દ્ર", "નોંધણી સમય:",
+        "વૉઇસ દ્વારા નોંધણી", "બોલો", "બાળકનું નામ, ઉંમર, વજન બોલો...",
+        "દા.ત: રવિ 3 વર્ષ છોકરો 12 kg પિતા સુરેશ", "ઓટો-ભરો",
+        "વિગતો ભરાઈ ગઈ", "અવાજ સ્પષ્ટ સંભળાયો નહીં.", "વૉઇસ બંધ થયું. નીચે ટાઇપ કરો.",
+        "માઇક્રોફોન પરવાનગી જરૂરી છે.", "બાળકનું નામ", "ઉંમર (વર્ષ)",
+        "છોકરો", "છોકરી", "વજન (kg)", "ઊંચાઈ (cm)",
+        "પિતાનું નામ", "માતાનું નામ", "ગામ / વોર્ડ",
+        "આંગણવાડી પ્રવેશ પાત્રતા (ICDS):",
+        "1. સ્થાનિક વિસ્તારના રહેવાસી",
+        "2. માતા-બાળ સુરક્ષા કાર્ડ (MCP) ઉપલબ્ધ",
+        "3. ગરમ ભોજન અને રાશન પાત્ર",
+        "નોંધણી કરો", "રદ કરો"
+    )
+    Language.PUNJABI -> AddChildUiTexts(
+        "ਨਵੇਂ ਬੱਚੇ ਦੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ", "ਬਾਚੁਪੱਲੀ ਆਂਗਨਵਾੜੀ ਕੇਂਦਰ", "ਦਰਜ ਕਰਨ ਦਾ ਸਮਾਂ:",
+        "ਵੌਇਸ ਰਾਹੀਂ ਦਰਜ ਕਰੋ", "ਬੋਲੋ", "ਬੱਚੇ ਦਾ ਨਾਮ, ਉਮਰ, ਭਾਰ ਬੋਲੋ...",
+        "ਜਿਵੇਂ: ਰਵੀ 3 ਸਾਲ ਮੁੰਡਾ 12 kg ਪਿਤਾ ਸੁਰੇਸ਼", "ਆਟੋ-ਭਰੋ",
+        "ਵੇਰਵੇ ਭਰੇ ਗਏ", "ਆਵਾਜ਼ ਸਾਫ਼ ਨਹੀਂ ਸੁਣੀ।", "ਵੌਇਸ ਬੰਦ ਹੋਇਆ। ਹੇਠਾਂ ਟਾਈਪ ਕਰੋ।",
+        "ਮਾਈਕ ਦੀ ਇਜਾਜ਼ਤ ਲੋੜੀਂਦੀ ਹੈ।", "ਬੱਚੇ ਦਾ ਨਾਮ", "ਉਮਰ (ਸਾਲ)",
+        "ਮੁੰਡਾ", "ਕੁੜੀ", "ਭਾਰ (kg)", "ਕੱਦ (cm)",
+        "ਪਿਤਾ ਦਾ ਨਾਮ", "ਮਾਂ ਦਾ ਨਾਮ", "ਪਿੰਡ / ਵਾਰਡ",
+        "ਆਂਗਨਵਾੜੀ ਦਾਖਲਾ ਯੋਗਤਾ (ICDS):",
+        "1. ਸਥਾਨਕ ਖੇਤਰ ਦਾ ਵਸਨੀਕ",
+        "2. ਮਾਂ-ਬੱਚਾ ਸੁਰੱਖਿਆ ਕਾਰਡ (MCP) ਉਪਲਬਧ",
+        "3. ਗਰਮ ਭੋਜਨ ਤੇ ਰਾਸ਼ਨ ਯੋਗ",
+        "ਦਰਜ ਕਰੋ", "ਰੱਦ ਕਰੋ"
+    )
+    Language.ENGLISH -> AddChildUiTexts(
+        "New Child Enrollment", "Bachupally Anganwadi Center", "Timestamp:",
+        "Voice-Assisted Enrollment", "Speak", "Say child's name, age, weight...",
+        "Ex: Ravi 3 yrs boy 12 kg father Suresh", "Auto-Fill",
+        "Fields populated", "Speech unclear. Please retry.", "Voice cancelled. Use Auto-Fill below.",
+        "Microphone permission required for voice input.", "Child Name", "Age (Yrs)",
+        "Boy", "Girl", "Weight (kg)", "Height (cm)",
+        "Father's Name", "Mother's Name", "Village / Ward",
+        "ICDS Joining Requirements Checklist:",
+        "1. Local Catchment Resident",
+        "2. Maternal & Child Protection Card (MCP) Available",
+        "3. Eligible for Hot Meal & Take-Home Ration",
+        "Enroll Child", "Cancel"
+    )
+}
 
 @Composable
 fun AddChildDialog(
@@ -92,10 +244,10 @@ fun AddChildDialog(
 
     val context = LocalContext.current
     val lang = state.currentLanguage
+    val ui = addChildUiTextsFor(lang)
 
-    // Live Date and Time
     val realTimeFormatted = remember {
-        val sdf = SimpleDateFormat("dd MMMM yyyy, hh:mm a", Locale.getDefault())
+        val sdf = SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.forLanguageTag(lang.localeTag))
         sdf.format(Date())
     }
 
@@ -110,12 +262,10 @@ fun AddChildDialog(
     var baselineNotes by remember { mutableStateOf("") }
     var recognizedSpokenText by remember { mutableStateOf("") }
 
-    // ICDS Criteria Checkboxes
     var residentInCatchment by remember { mutableStateOf(true) }
     var mcpCardAvailable by remember { mutableStateOf(true) }
     var eligibleForMealRation by remember { mutableStateOf(true) }
 
-    // Comprehensive Voice Parser for Child Enrollment
     fun parseVoiceToEnrollment(spoken: String) {
         val clean = spoken.trim()
         recognizedSpokenText = clean
@@ -132,9 +282,9 @@ fun AddChildDialog(
         parsed.villageWard?.let { villageWard = it }
 
         val displayInfo = buildString {
-            append("✓ వివరాలు నింపబడ్డాయి:\n")
-            if (name.isNotBlank()) append("పేరు: $name • ")
-            append("$ageYearsText సం ($gender)")
+            append("${ui.filledToastPrefix}: ")
+            if (name.isNotBlank()) append("$name • ")
+            append("$ageYearsText ($gender)")
             if (weightKgText.isNotBlank()) append(" • $weightKgText kg")
         }
         Toast.makeText(context, displayInfo, Toast.LENGTH_LONG).show()
@@ -149,71 +299,45 @@ fun AddChildDialog(
             if (!spoken.isNullOrBlank()) {
                 parseVoiceToEnrollment(spoken)
             } else {
-                Toast.makeText(context, "మాటలు స్పష్టంగా వినబడలేదు. మళ్ళీ ప్రయత్నించండి.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, ui.unclearSpeechMsg, Toast.LENGTH_SHORT).show()
             }
         } else {
-            Toast.makeText(context, "వాయిస్ రికగ్నిషన్ ఆగిపోయింది. కింద ఉన్న 'ఆటో-ఫిల్' వాడండి.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, ui.voiceStoppedMsg, Toast.LENGTH_SHORT).show()
         }
     }
 
-    var hasAudioPermission by remember {
-        mutableStateOf(
-            ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-        )
+    fun launchSpeechIntent() {
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang.localeTag)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, lang.localeTag)
+            putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, false)
+            putExtra("android.speech.extra.EXTRA_ADDITIONAL_LANGUAGES", arrayOf(lang.localeTag, "en-IN"))
+            putExtra(RecognizerIntent.EXTRA_PROMPT, ui.voicePrompt)
+            putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
+        }
+        try {
+            speechLauncher.launch(intent)
+        } catch (e: Exception) {
+            Toast.makeText(context, "Voice unavailable: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+        }
     }
 
     val audioPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { isGranted ->
-        hasAudioPermission = isGranted
         if (isGranted) {
-            val langTag = when (lang) {
-                Language.TELUGU -> "te-IN"
-                Language.HINDI -> "hi-IN"
-                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "en-IN"
-            }
-            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE, langTag)
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, langTag)
-                putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, false)
-                putExtra("android.speech.extra.EXTRA_ADDITIONAL_LANGUAGES", arrayOf("te-IN", "hi-IN", "en-IN"))
-                putExtra(RecognizerIntent.EXTRA_PROMPT, "పిల్లవాడి పేరు, వయస్సు, బరువు చెప్పండి...")
-                putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
-            }
-            try {
-                speechLauncher.launch(intent)
-            } catch (e: Exception) {
-                Toast.makeText(context, "Voice input unavailable: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
-            }
+            launchSpeechIntent()
         } else {
-            Toast.makeText(context, "Microphone permission is required for voice input", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, ui.micPermMsg, Toast.LENGTH_SHORT).show()
         }
     }
 
     fun triggerVoiceInput() {
-        if (!hasAudioPermission) {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             audioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
         } else {
-            val langTag = when (lang) {
-                Language.TELUGU -> "te-IN"
-                Language.HINDI -> "hi-IN"
-                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "en-IN"
-            }
-            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE, langTag)
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, langTag)
-                putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, false)
-                putExtra("android.speech.extra.EXTRA_ADDITIONAL_LANGUAGES", arrayOf("te-IN", "hi-IN", "en-IN"))
-                putExtra(RecognizerIntent.EXTRA_PROMPT, "పిల్లవాడి పేరు, వయస్సు, బరువు చెప్పండి...")
-                putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
-            }
-            try {
-                speechLauncher.launch(intent)
-            } catch (e: Exception) {
-                Toast.makeText(context, "Voice input unavailable: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
-            }
+            launchSpeechIntent()
         }
     }
 
@@ -237,10 +361,8 @@ fun AddChildDialog(
                 color = Color.White,
                 shadowElevation = 10.dp
             ) {
-                Column(
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    // 1. PINNED HEADER (Always Visible at Top)
+                Column(modifier = Modifier.fillMaxSize()) {
+                    // 1. Pinned Header
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -264,32 +386,18 @@ fun AddChildDialog(
                                 }
                                 Spacer(modifier = Modifier.width(10.dp))
                                 Column {
-                                    Text(
-                                        text = when (lang) {
-                                            Language.TELUGU -> "కొత్త విద్యార్థి నమోదు"
-                                            Language.HINDI -> "नया बच्चा नामांकन"
-                                            Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "New Child Enrollment"
-                                        },
-                                        fontSize = 16.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = DeepBlack
-                                    )
-                                    Text(
-                                        text = "Bachupally Anganwadi Center",
-                                        fontSize = 11.sp,
-                                        color = Color(0xFF555555)
-                                    )
+                                    Text(ui.title, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = DeepBlack)
+                                    Text(ui.centerSubtitle, fontSize = 11.sp, color = Color(0xFF555555))
                                 }
                             }
 
                             IconButton(onClick = { viewModel.closeAddChildDialog() }) {
-                                Icon(Icons.Default.Close, contentDescription = "Close", tint = DeepBlack)
+                                Icon(Icons.Default.Close, contentDescription = ui.cancelBtn, tint = DeepBlack)
                             }
                         }
 
                         Spacer(modifier = Modifier.height(6.dp))
 
-                        // Real-Time Date & Timestamp Banner
                         Card(
                             colors = CardDefaults.cardColors(containerColor = Color(0xFFFEFDF5)),
                             shape = RoundedCornerShape(10.dp),
@@ -303,25 +411,15 @@ fun AddChildDialog(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(
-                                    text = "నమోదు సమయం (Real-Time Timestamp):",
-                                    fontSize = 10.5.sp,
-                                    color = Color(0xFF555555),
-                                    fontWeight = FontWeight.Medium
-                                )
-                                Text(
-                                    text = realTimeFormatted,
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = DeepBlack
-                                )
+                                Text(ui.timestampLabel, fontSize = 10.5.sp, color = Color(0xFF555555), fontWeight = FontWeight.Medium)
+                                Text(realTimeFormatted, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = DeepBlack)
                             }
                         }
                     }
 
                     HorizontalDivider(thickness = 1.dp, color = Color(0xFFE2E8F0))
 
-                    // 2. SCROLLABLE MIDDLE BODY
+                    // 2. Scrollable Body
                     Column(
                         modifier = Modifier
                             .weight(1f)
@@ -329,7 +427,6 @@ fun AddChildDialog(
                             .verticalScroll(rememberScrollState())
                             .padding(horizontal = 16.dp, vertical = 12.dp)
                     ) {
-                        // Voice-Assisted Enrollment Bar
                         Card(
                             colors = CardDefaults.cardColors(containerColor = Color(0xFFF1F5F9)),
                             shape = RoundedCornerShape(12.dp),
@@ -341,22 +438,10 @@ fun AddChildDialog(
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.weight(1f)
-                                    ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
                                         Icon(Icons.Default.Mic, contentDescription = null, tint = DeepBlack, modifier = Modifier.size(18.dp))
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text(
-                                            text = when (lang) {
-                                                Language.TELUGU -> "వాయిస్ ద్వారా నమోదు చేయండి"
-                                                Language.HINDI -> "आवाज से बच्चे का विवरण दर्ज करें"
-                                                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Voice-Assisted Enrollment"
-                                            },
-                                            fontSize = 11.5.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            color = DeepBlack
-                                        )
+                                        Text(ui.voiceEnrollTitle, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = DeepBlack)
                                     }
 
                                     Button(
@@ -366,49 +451,12 @@ fun AddChildDialog(
                                     ) {
                                         Icon(Icons.Default.Mic, contentDescription = null, tint = DeepBlack, modifier = Modifier.size(14.dp))
                                         Spacer(modifier = Modifier.width(4.dp))
-                                        Text("Speak / మాట్లాడు", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = DeepBlack)
+                                        Text(ui.speakBtn, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = DeepBlack)
                                     }
                                 }
 
                                 Spacer(modifier = Modifier.height(8.dp))
 
-                                // Quick Voice 1-Tap Presets (Triggers Real Parser)
-                                Text(
-                                    text = "త్వరిత నమూనా వాయిస్ వాక్యాలు (Quick Voice Samples - 1 Tap Auto-Fill):",
-                                    fontSize = 10.sp,
-                                    color = Color(0xFF555555),
-                                    fontWeight = FontWeight.Medium
-                                )
-                                Spacer(modifier = Modifier.height(4.dp))
-
-                                Row(
-                                    modifier = Modifier.horizontalScroll(rememberScrollState()),
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
-                                    listOf(
-                                        Pair("విహాన్ (3y బాలుడు)", "విహాన్, 3 సంవత్సరాలు, బాలుడు, బరువు 12.8 కేజీలు, ఎత్తు 93 సెం.మీ, తండ్రి రాజేష్ రెడ్డి, తల్లి ప్రియ, బచ్చుపల్లి వార్డ్ 4"),
-                                        Pair("సాయిశ్రీ (4y బాలిక)", "సాయిశ్రీ, 4 సంవత్సరాలు, బాలిక, బరువు 13.5 కేజీలు, ఎత్తు 98 సెం.మీ, తండ్రి ప్రసాద్, తల్లి లత, బచ్చుపల్లి వార్డ్ 2"),
-                                        Pair("ఆరవ్ (3y బాలుడు)", "ఆరవ్, 3 సంవత్సరాలు, బాలుడు, బరువు 13.0 కేజీలు, ఎత్తు 94 సెం.మీ, తండ్రి వెంకట్ రావు, తల్లి అనీత, బచ్చుపల్లి వార్డ్ 1"),
-                                        Pair("అన్విత (2y బాలిక)", "అన్విత, 2 సంవత్సరాలు, బాలిక, బరువు 11.2 కేజీలు, ఎత్తు 85 సెం.మీ, తండ్రి మహేష్, తల్లి కవిత, బచ్చుపల్లి వార్డ్ 3")
-                                    ).forEach { (label, phrase) ->
-                                        Box(
-                                            modifier = Modifier
-                                                .clip(RoundedCornerShape(6.dp))
-                                                .background(Color.White)
-                                                .border(BorderStroke(1.dp, Color(0xFFCBD5E1)), RoundedCornerShape(6.dp))
-                                                .clickable {
-                                                    parseVoiceToEnrollment(phrase)
-                                                }
-                                                .padding(horizontal = 8.dp, vertical = 5.dp)
-                                        ) {
-                                            Text("🗣️ $label", fontSize = 10.5.sp, color = DeepBlack, fontWeight = FontWeight.SemiBold)
-                                        }
-                                    }
-                                }
-
-                                Spacer(modifier = Modifier.height(8.dp))
-
-                                // Spoken / Typed Utterance Field + Auto-Fill Button
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -417,7 +465,7 @@ fun AddChildDialog(
                                     OutlinedTextField(
                                         value = recognizedSpokenText,
                                         onValueChange = { recognizedSpokenText = it },
-                                        placeholder = { Text("ఉదా: రవి 3 ఏళ్ళు బాలుడు 12 కేజీలు తండ్రి సురేష్", fontSize = 10.5.sp, color = Color(0xFF888888)) },
+                                        placeholder = { Text(ui.spokenPlaceholder, fontSize = 10.5.sp, color = Color(0xFF888888)) },
                                         modifier = Modifier.weight(1f),
                                         singleLine = true
                                     )
@@ -434,7 +482,7 @@ fun AddChildDialog(
                                     ) {
                                         Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = DeepBlack, modifier = Modifier.size(14.dp))
                                         Spacer(modifier = Modifier.width(4.dp))
-                                        Text("ఆటో-ఫిల్", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = DeepBlack)
+                                        Text(ui.autoFillBtn, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = DeepBlack)
                                     }
                                 }
                             }
@@ -442,11 +490,10 @@ fun AddChildDialog(
 
                         Spacer(modifier = Modifier.height(14.dp))
 
-                        // Child Basic Info Fields
                         OutlinedTextField(
                             value = name,
                             onValueChange = { name = it },
-                            label = { Text("పిల్లవాడి పేరు (Child Name)") },
+                            label = { Text(ui.childNameLabel) },
                             leadingIcon = { Icon(Icons.Default.Person, contentDescription = null, modifier = Modifier.size(18.dp)) },
                             modifier = Modifier.fillMaxWidth(),
                             singleLine = true
@@ -458,13 +505,12 @@ fun AddChildDialog(
                             OutlinedTextField(
                                 value = ageYearsText,
                                 onValueChange = { ageYearsText = it },
-                                label = { Text("వయస్సు (Age Yrs)") },
+                                label = { Text(ui.ageYearsLabel) },
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                 modifier = Modifier.weight(1f),
                                 singleLine = true
                             )
 
-                            // Gender Selector
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier = Modifier
@@ -480,7 +526,7 @@ fun AddChildDialog(
                                         .padding(vertical = 10.dp),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text("👦 బాలుడు", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = DeepBlack)
+                                    Text(ui.boyLabel, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = DeepBlack)
                                 }
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Box(
@@ -492,7 +538,7 @@ fun AddChildDialog(
                                         .padding(vertical = 10.dp),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text("👧 బాలిక", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = DeepBlack)
+                                    Text(ui.girlLabel, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = DeepBlack)
                                 }
                             }
                         }
@@ -503,7 +549,7 @@ fun AddChildDialog(
                             OutlinedTextField(
                                 value = weightKgText,
                                 onValueChange = { weightKgText = it },
-                                label = { Text("బరువు (Weight kg)") },
+                                label = { Text(ui.weightLabel) },
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                 modifier = Modifier.weight(1f),
                                 singleLine = true
@@ -511,7 +557,7 @@ fun AddChildDialog(
                             OutlinedTextField(
                                 value = heightCmText,
                                 onValueChange = { heightCmText = it },
-                                label = { Text("ఎత్తు (Height cm)") },
+                                label = { Text(ui.heightLabel) },
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                 modifier = Modifier.weight(1f),
                                 singleLine = true
@@ -523,7 +569,7 @@ fun AddChildDialog(
                         OutlinedTextField(
                             value = fatherName,
                             onValueChange = { fatherName = it },
-                            label = { Text("తండ్రి పేరు (Father's Name)") },
+                            label = { Text(ui.fatherLabel) },
                             modifier = Modifier.fillMaxWidth(),
                             singleLine = true
                         )
@@ -533,7 +579,7 @@ fun AddChildDialog(
                         OutlinedTextField(
                             value = motherName,
                             onValueChange = { motherName = it },
-                            label = { Text("తల్లి పేరు (Mother's Name)") },
+                            label = { Text(ui.motherLabel) },
                             modifier = Modifier.fillMaxWidth(),
                             singleLine = true
                         )
@@ -543,7 +589,7 @@ fun AddChildDialog(
                         OutlinedTextField(
                             value = villageWard,
                             onValueChange = { villageWard = it },
-                            label = { Text("ప్రాంతం / నివాసం (Village / Ward)") },
+                            label = { Text(ui.wardLabel) },
                             leadingIcon = { Icon(Icons.Default.LocationOn, contentDescription = null, modifier = Modifier.size(18.dp)) },
                             modifier = Modifier.fillMaxWidth(),
                             singleLine = true
@@ -551,13 +597,7 @@ fun AddChildDialog(
 
                         Spacer(modifier = Modifier.height(14.dp))
 
-                        // ICDS Joining Requirements Checklist
-                        Text(
-                            text = "అంగన్‌వాడీ చేరిక అర్హత ప్రమాణాలు (ICDS Joining Requirements):",
-                            fontSize = 11.5.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = DeepBlack
-                        )
+                        Text(ui.icdsReqTitle, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = DeepBlack)
                         Spacer(modifier = Modifier.height(6.dp))
 
                         Card(
@@ -570,17 +610,17 @@ fun AddChildDialog(
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Checkbox(checked = residentInCatchment, onCheckedChange = { residentInCatchment = it })
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("1. బచ్చుపల్లి పరిధిలో స్థానిక నివాసం (Local Catchment Resident)", fontSize = 11.sp, color = DeepBlack)
+                                    Text(ui.req1Local, fontSize = 11.sp, color = DeepBlack)
                                 }
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Checkbox(checked = mcpCardAvailable, onCheckedChange = { mcpCardAvailable = it })
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("2. మాతా-శిశు సంరక్షణ / టీకాల కార్డు (MCP Card Available)", fontSize = 11.sp, color = DeepBlack)
+                                    Text(ui.req2Mcp, fontSize = 11.sp, color = DeepBlack)
                                 }
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Checkbox(checked = eligibleForMealRation, onCheckedChange = { eligibleForMealRation = it })
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("3. వేడి భోజనం & రేషన్ అర్హత (Eligible for Meal / Ration)", fontSize = 11.sp, color = DeepBlack)
+                                    Text(ui.req3Meal, fontSize = 11.sp, color = DeepBlack)
                                 }
                             }
                         }
@@ -588,13 +628,9 @@ fun AddChildDialog(
                         Spacer(modifier = Modifier.height(8.dp))
                     }
 
-                    // 3. PINNED BOTTOM BUTTON BAR (Always Visible at Bottom)
                     HorizontalDivider(thickness = 1.dp, color = Color(0xFFE2E8F0))
 
-                    Surface(
-                        color = Color(0xFFF8FAFC),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
+                    Surface(color = Color(0xFFF8FAFC), modifier = Modifier.fillMaxWidth()) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -620,10 +656,7 @@ fun AddChildDialog(
                                         notes = baselineNotes
                                     )
                                 },
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = BrandYellowPrimary,
-                                    contentColor = DeepBlack
-                                ),
+                                colors = ButtonDefaults.buttonColors(containerColor = BrandYellowPrimary, contentColor = DeepBlack),
                                 shape = RoundedCornerShape(10.dp),
                                 modifier = Modifier
                                     .weight(1.3f)
@@ -631,11 +664,7 @@ fun AddChildDialog(
                             ) {
                                 Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    text = "విద్యార్థిని చేర్చు (Enroll)",
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Bold
-                                )
+                                Text(ui.enrollBtn, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                             }
 
                             Button(
@@ -646,7 +675,7 @@ fun AddChildDialog(
                                     .weight(0.7f)
                                     .height(48.dp)
                             ) {
-                                Text("రద్దు (Cancel)", color = DeepBlack, fontSize = 12.5.sp)
+                                Text(ui.cancelBtn, color = DeepBlack, fontSize = 12.5.sp)
                             }
                         }
                     }

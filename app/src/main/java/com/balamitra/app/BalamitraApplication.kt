@@ -13,6 +13,7 @@ class BalamitraApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        com.balamitra.data.sync.NetworkTrafficMonitor.ensureBaseline()
         val database = BalamitraDatabase.getInstance(this)
         val sttEngine = LocalIndicSTTEngine(this)
         val llmEngine = OnDeviceIndicNluEngine()

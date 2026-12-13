@@ -397,7 +397,20 @@ fun HeaderBar(
                             )
                         }
 
-                        // Data Usage Monitor Pill (Feature Request: 0.00 KB)
+                        // Live Data Usage & Sync Queue Pill
+                        val dataLabel = when (state.currentLanguage) {
+                            Language.TELUGU -> "డేటా"
+                            Language.HINDI -> "डेटा"
+                            Language.ENGLISH -> "Data"
+                            Language.KANNADA -> "ಡೇಟಾ"
+                            Language.MARATHI -> "डेटा"
+                            Language.TAMIL -> "தரவு"
+                            Language.ODIA -> "ଡାଟା"
+                            Language.GUJARATI -> "ડેટા"
+                            Language.PUNJABI -> "ਡੇટા"
+                        }
+                        val formattedData = com.balamitra.data.sync.NetworkTrafficMonitor.formatBytes(state.dataUsedTodayBytes)
+                        val syncBadge = if (state.pendingSyncCount > 0) " • ${state.pendingSyncCount}" else ""
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
@@ -408,17 +421,16 @@ fun HeaderBar(
                                 .padding(horizontal = 7.dp, vertical = 3.5.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.CloudOff,
-                                contentDescription = "Data Usage",
+                                imageVector = if (state.isNetworkConnected) Icons.Default.CloudOff else Icons.Default.CloudOff,
+                                contentDescription = dataLabel,
                                 tint = DeepBlack,
                                 modifier = Modifier.size(11.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "Data: 0.00 KB",
+                                text = "$dataLabel: $formattedData$syncBadge",
                                 color = DeepBlack,
                                 fontSize = 11.5.sp,
-
                                 lineHeight = 17.sp,
                                 fontWeight = FontWeight.Bold
                             )

@@ -102,7 +102,187 @@ data class VerifiableActivity(
     val verificationEvidenceEn: String,
     val verificationEvidenceTe: String,
     val verificationEvidenceHi: String
-)
+) {
+    fun localizedTitle(language: Language): String = when (id) {
+        "act_blue_ball" -> when (language) {
+            Language.TELUGU -> titleTe
+            Language.HINDI -> titleHi
+            Language.KANNADA -> "ನೀಲಿ ಬಣ್ಣದ ಚೆಂಡನ್ನು ತೆಗೆದುಕೋ"
+            Language.MARATHI -> "निळा चेंडू उचल"
+            Language.TAMIL -> "நீலப் பந்தை எடு"
+            Language.ODIA -> "ନୀଳ ରଙ୍ଗର ବଲ୍ ଉଠାଅ"
+            Language.GUJARATI -> "વાદળી દડો ઉઠાવો"
+            Language.PUNJABI -> "ਨੀਲੀ ਗੇਂਦ ਚੁੱਕੋ"
+            Language.ENGLISH -> titleEn
+        }
+        "act_stack_cups" -> when (language) {
+            Language.TELUGU -> titleTe
+            Language.HINDI -> titleHi
+            Language.KANNADA -> "ಮೂರು ಕಪ್‌ಗಳನ್ನು ಒಂದರ ಮೇಲೊಂದು ಜೋಡಿಸು"
+            Language.MARATHI -> "तीन कप एकावर एक रच"
+            Language.TAMIL -> "மூன்று கோப்பைகளை ஒன்றன் மேல் ஒன்றாக அடுக்கு"
+            Language.ODIA -> "ତିନୋଟି କପ୍ କୁ ଗୋଟିଏ ଉପରେ ଗୋଟିଏ ସଜାଅ"
+            Language.GUJARATI -> "ત્રણ કપ એકની ઉપર એક ગોઠવો"
+            Language.PUNJABI -> "ਤਿੰਨ ਕੱਪ ਇੱਕ ਦੂਜੇ ਦੇ ਉੱਪਰ ਰੱਖੋ"
+            Language.ENGLISH -> titleEn
+        }
+        else -> when (language) {
+            Language.TELUGU -> titleTe
+            Language.HINDI -> titleHi
+            Language.KANNADA -> "ಚಪ್ಪಾಳೆ ತಟ್ಟಿ ಮೊಣಕಾಲುಗಳನ್ನು ಮುಟ್ಟು"
+            Language.MARATHI -> "टाळी वाजव आणि गुडघ्यांना स्पर्श कर"
+            Language.TAMIL -> "கை தட்டி முழங்கால்களைத் தொடு"
+            Language.ODIA -> "ତାଳି ମାରି ଆଣ୍ଠୁକୁ ଛୁଅଁ"
+            Language.GUJARATI -> "તાળી પાડો અને ઘૂંટણને અડો"
+            Language.PUNJABI -> "ਤਾੜੀ ਵਜਾਓ ਅਤੇ ਗੋਡਿਆਂ ਨੂੰ ਛੂਹੋ"
+            Language.ENGLISH -> titleEn
+        }
+    }
+
+    fun localizedTargetObject(language: Language): String = when (id) {
+        "act_blue_ball" -> when (language) {
+            Language.TELUGU -> "నీలం రబ్బరు బంతి"
+            Language.HINDI -> "नीली रबर की गेंद"
+            Language.KANNADA -> "ನೀಲಿ ರಬ್ಬರ್ ಚೆಂಡು"
+            Language.MARATHI -> "निळा रबरी चेंडू"
+            Language.TAMIL -> "நீல ரப்பர் பந்து"
+            Language.ODIA -> "ନୀଳ ରବର ବଲ୍"
+            Language.GUJARATI -> "વાદળી રબરનો દડો"
+            Language.PUNJABI -> "ਨੀਲੀ ਰਬੜ ਦੀ ਗੇਂਦ"
+            Language.ENGLISH -> targetObject
+        }
+        "act_stack_cups" -> when (language) {
+            Language.TELUGU -> "3 ప్లాస్టిక్ కప్పులు / బ్లాక్‌లు"
+            Language.HINDI -> "3 प्लास्टिक कप / ब्लॉक"
+            Language.KANNADA -> "3 ಪ್ಲಾಸ್ಟಿಕ್ ಕಪ್‌ಗಳು / ಬ್ಲಾಕ್‌ಗಳು"
+            Language.MARATHI -> "3 प्लास्टिक कप / ब्लॉक"
+            Language.TAMIL -> "3 பிளாஸ்டிக் கோப்பைகள் / கட்டைகள்"
+            Language.ODIA -> "3ଟି ପ୍ଲାଷ୍ଟିକ୍ କପ୍ / ବ୍ଲକ୍"
+            Language.GUJARATI -> "3 પ્લાસ્ટિક કપ / બ્લોક્સ"
+            Language.PUNJABI -> "3 ਪਲਾਸਟਿਕ ਕੱਪ / ਬਲਾਕ"
+            Language.ENGLISH -> targetObject
+        }
+        else -> when (language) {
+            Language.TELUGU -> "శిశువు భంగిమ మరియు చేతి కదలికలు"
+            Language.HINDI -> "बच्चे की मुद्रा और हाथ के इशारे"
+            Language.KANNADA -> "ಮಗುವಿನ ಭಂಗಿ ಮತ್ತು ಕೈ ಚಲನೆಗಳು"
+            Language.MARATHI -> "मुलाची मुद्रा आणि हातांच्या हालचाली"
+            Language.TAMIL -> "குழந்தையின் தோரணை மற்றும் கை சைகைகள்"
+            Language.ODIA -> "ଶିଶୁର ଭଙ୍ଗୀ ଏବଂ ହାତର ସଙ୍କେତ"
+            Language.GUJARATI -> "બાળકની મુદ્રા અને હાથના હાવભાવ"
+            Language.PUNJABI -> "ਬੱਚੇ ਦੀ ਮੁਦਰਾ ਅਤੇ ਹੱਥਾਂ ਦੇ ਇਸ਼ਾਰੇ"
+            Language.ENGLISH -> targetObject
+        }
+    }
+
+    fun localizedMilestone(language: Language): String = when (id) {
+        "act_blue_ball" -> when (language) {
+            Language.TELUGU -> "రంగు గుర్తింపు & చక్కటి మోటార్ నైపుణ్యం"
+            Language.HINDI -> "रंग पहचान और सूक्ष्म मोटर कौशल"
+            Language.KANNADA -> "ಬಣ್ಣ ಗುರುತಿಸುವಿಕೆ ಮತ್ತು ಸೂಕ್ಷ್ಮ ಚಲನೆ"
+            Language.MARATHI -> "रंग ओळख आणि सूक्ष्म मोटर कौशल्य"
+            Language.TAMIL -> "நிறம் அடையாளம் & நுண்ணிய இயக்கத் திறன்"
+            Language.ODIA -> "ରଙ୍ଗ ଚିହ୍ନଟ ଏବଂ ସୂକ୍ଷ୍ମ ମୋଟର ଦକ୍ଷତା"
+            Language.GUJARATI -> "રંગ ઓળખ અને સૂક્ષ્મ મોટર કૌશલ્ય"
+            Language.PUNJABI -> "ਰੰਗ ਪਛਾਣ ਅਤੇ ਸੂਖਮ ਮੋਟਰ ਹੁਨਰ"
+            Language.ENGLISH -> detectedMilestone
+        }
+        "act_stack_cups" -> when (language) {
+            Language.TELUGU -> "రెండు చేతుల సమన్వయం & సమతుల్యత"
+            Language.HINDI -> "द्वि-हस्त समन्वय और स्थानिक संतुलन"
+            Language.KANNADA -> "ಎರಡು ಕೈಗಳ ಸಮನ್ವಯ ಮತ್ತು ಸಮತೋಲನ"
+            Language.MARATHI -> "दोन्ही हातांचा समन्वय आणि संतुलन"
+            Language.TAMIL -> "இரு கை ஒருங்கிணைப்பு மற்றும் சமநிலை"
+            Language.ODIA -> "ଦୁଇ ହାତର ସମନ୍ୱୟ ଏବଂ ସନ୍ତୁଳନ"
+            Language.GUJARATI -> "બંને હાથનો સંકલન અને સંતુલન"
+            Language.PUNJABI -> "ਦੋਵਾਂ ਹੱਥਾਂ ਦਾ ਤਾਲਮੇਲ ਅਤੇ ਸੰਤੁਲਨ"
+            Language.ENGLISH -> detectedMilestone
+        }
+        else -> when (language) {
+            Language.TELUGU -> "వరుస సూచనల అవగాహన & మోటార్ నియంత్రణ"
+            Language.HINDI -> "क्रमिक श्रवण समझ और मोटर नियंत्रण"
+            Language.KANNADA -> "ಕ್ರಮಾನುಗತ ಶ್ರವಣ ಗ್ರಹಿಕೆ ಮತ್ತು ಚಲನೆ ನಿಯಂತ್ರಣ"
+            Language.MARATHI -> "क्रमिक श्रवण आकलन आणि मोटर नियंत्रण"
+            Language.TAMIL -> "தொடர் கேட்புப் புரிதல் மற்றும் இயக்கக் கட்டுப்பாடு"
+            Language.ODIA -> "କ୍ରମିକ ଶ୍ରବଣ ବୁଝାମଣା ଏବଂ ମୋଟର ନିୟନ୍ତ୍ରଣ"
+            Language.GUJARATI -> "ક્રમિક શ્રવણ સમજ અને મોટર નિયંત્રણ"
+            Language.PUNJABI -> "ਕ੍ਰਮਵਾਰ ਸੁਣਨ ਸਮਝ ਅਤੇ ਮੋਟਰ ਨਿਯੰਤਰਣ"
+            Language.ENGLISH -> detectedMilestone
+        }
+    }
+
+    fun localizedBoundingBoxLabel(language: Language): String = when (id) {
+        "act_blue_ball" -> when (language) {
+            Language.TELUGU -> "లక్ష్యం: నీలం బంతి (96%)"
+            Language.HINDI -> "लक्ष्य: नीली गेंद (96%)"
+            Language.KANNADA -> "ಗುರಿ: ನೀಲಿ ಚೆಂಡು (96%)"
+            Language.MARATHI -> "लक्ष्य: निळा चेंडू (96%)"
+            Language.TAMIL -> "இலக்கு: நீலப் பந்து (96%)"
+            Language.ODIA -> "ଲକ୍ଷ୍ୟ: ନୀଳ ବଲ୍ (96%)"
+            Language.GUJARATI -> "લક્ષ્ય: વાદળી દડો (96%)"
+            Language.PUNJABI -> "ਟੀਚਾ: ਨੀਲੀ ਗੇਂਦ (96%)"
+            Language.ENGLISH -> boundingBoxLabel
+        }
+        "act_stack_cups" -> when (language) {
+            Language.TELUGU -> "లక్ష్యం: 3-అంతస్తుల పేర్పు (93%)"
+            Language.HINDI -> "लक्ष्य: 3-स्तरीय ढेर (93%)"
+            Language.KANNADA -> "ಗುರಿ: 3-ಹಂತದ ಜೋಡಣೆ (93%)"
+            Language.MARATHI -> "लक्ष्य: 3-स्तरीय रचणूक (93%)"
+            Language.TAMIL -> "இலக்கு: 3-அடுக்கு குவியல் (93%)"
+            Language.ODIA -> "ଲକ୍ଷ୍ୟ: 3-ସ୍ତରୀୟ ସଜା (93%)"
+            Language.GUJARATI -> "લક્ષ્ય: 3-સ્તરીય ગોઠવણ (93%)"
+            Language.PUNJABI -> "ਟੀਚਾ: 3-ਪੱਧਰੀ ਢੇਰੀ (93%)"
+            Language.ENGLISH -> boundingBoxLabel
+        }
+        else -> when (language) {
+            Language.TELUGU -> "చర్య: 2-దశల భంగిమ ట్రాకింగ్ (97%)"
+            Language.HINDI -> "क्रिया: 2-चरणीय मुद्रा ट्रैकिंग (97%)"
+            Language.KANNADA -> "ಕ್ರಿಯೆ: 2-ಹಂತದ ಭಂಗಿ ಟ್ರ್ಯಾಕಿಂಗ್ (97%)"
+            Language.MARATHI -> "कृती: 2-टप्प्यांचे मुद्रा ट्रॅकिंग (97%)"
+            Language.TAMIL -> "செயல்: 2-நிலை தோரணை கண்காணிப்பு (97%)"
+            Language.ODIA -> "କାର୍ଯ୍ୟ: 2-ସ୍ତରୀୟ ଭଙ୍ଗୀ ଟ୍ରାକିଂ (97%)"
+            Language.GUJARATI -> "ક્રિયા: 2-પગલાં મુદ્રા ટ્રેકિંગ (97%)"
+            Language.PUNJABI -> "ਕਿਰਿਆ: 2-ਪੜਾਅ ਮੁਦਰਾ ਟਰੈਕਿੰਗ (97%)"
+            Language.ENGLISH -> boundingBoxLabel
+        }
+    }
+
+    fun localizedEvidence(language: Language): String = when (id) {
+        "act_blue_ball" -> when (language) {
+            Language.TELUGU -> verificationEvidenceTe
+            Language.HINDI -> verificationEvidenceHi
+            Language.KANNADA -> "ಮಗು ಇತರ ವಸ್ತುಗಳ ನಡುವೆ ನೀಲಿ ಚೆಂಡನ್ನು ನಿಖರವಾಗಿ ಗುರುತಿಸಿ ಸ್ವತಂತ್ರವಾಗಿ ಹಿಡಿದಿದೆ."
+            Language.MARATHI -> "मुलाने विविध वस्तूंमधून निळा चेंडू अचूक ओळखला आणि स्वतंत्रपणे हातात धरला."
+            Language.TAMIL -> "குழந்தை மற்ற பொருட்களுக்கிடையே நீலப் பந்தைச் சரியாக அடையாளம் கண்டு தானாகவே பிடித்தது."
+            Language.ODIA -> "ଶିଶୁଟି ଅନ୍ୟ ବସ୍ତୁ ମଧ୍ୟରୁ ନୀଳ ବଲ୍‌କୁ ସଠିକ୍ ଭାବରେ ଚିହ୍ନି ସ୍ୱାଧୀନ ଭାବେ ଧରିଲା।"
+            Language.GUJARATI -> "બાળકે અન્ય વસ્તુઓમાંથી વાદળી દડો ચોક્કસ ઓળખીને જાતે જ હાથમાં પકડ્યો."
+            Language.PUNJABI -> "ਬੱਚੇ ਨੇ ਵੱਖ-ਵੱਖ ਵਸਤੂਆਂ ਵਿੱਚੋਂ ਨੀਲੀ ਗੇਂਦ ਨੂੰ ਸਹੀ ਪਛਾਣਿਆ ਅਤੇ ਆਪਣੇ ਆਪ ਫੜਿਆ।"
+            Language.ENGLISH -> verificationEvidenceEn
+        }
+        "act_stack_cups" -> when (language) {
+            Language.TELUGU -> verificationEvidenceTe
+            Language.HINDI -> verificationEvidenceHi
+            Language.KANNADA -> "ಮಗು ಕೆಳಗಿನ ಕಪ್ ಅನ್ನು ಸ್ಥಿರವಾಗಿ ಇರಿಸಿ, ಮೇಲಿನ ಎರಡು ಕಪ್‌ಗಳನ್ನು ಬೀಳದಂತೆ ಸಮತೋಲನದಿಂದ ಜೋಡಿಸಿದೆ."
+            Language.MARATHI -> "मुलाने तळाचा कप स्थिर ठेवून वरचे दोन कप न पडता संतुलितपणे रचले."
+            Language.TAMIL -> "குழந்தை அடித்தளக் கோப்பையை நிலையாக வைத்து, அடுத்த 2 அடுக்குகளையும் விழாமல் சமநிலையாக அடுக்கியது."
+            Language.ODIA -> "ଶିଶୁଟି ତଳ କପ୍‌କୁ ସ୍ଥିର ରଖି ବାକି ୨ଟି କପ୍‌କୁ ନ ପକାଇ ସନ୍ତୁଳିତ ଭାବେ ସଜାଇଲା।"
+            Language.GUJARATI -> "બાળકે નીચેનો કપ સ્થિર રાખીને ઉપરના ૨ કપ પડ્યા વગર સંતુલનથી ગોઠવ્યા."
+            Language.PUNJABI -> "ਬੱਚੇ ਨੇ ਹੇਠਲਾ ਕੱਪ ਪੱਕਾ ਰੱਖਿਆ ਅਤੇ ਬਾਕੀ 2 ਕੱਪ ਡਿੱਗੇ ਬਿਨਾਂ ਸੰਤੁਲਨ ਨਾਲ ਉੱਪਰ ਰੱਖੇ।"
+            Language.ENGLISH -> verificationEvidenceEn
+        }
+        else -> when (language) {
+            Language.TELUGU -> verificationEvidenceTe
+            Language.HINDI -> verificationEvidenceHi
+            Language.KANNADA -> "ಮಗು ಸೂಚನೆಯನ್ನು ಕೇಳಿದ ತಕ್ಷಣ ಹಂತ 1 (ಚಪ್ಪಾಳೆ) ಮತ್ತು ನಂತರ ಹಂತ 2 (ಮೊಣಕಾಲು ಮುಟ್ಟುವುದು) ಪೂರ್ಣಗೊಳಿಸಿದೆ."
+            Language.MARATHI -> "मुलाने सूचना ऐकताच टप्पा 1 (टाळी) आणि लगेचच टप्पा 2 (गुडघ्यांना स्पर्श) अचूक क्रमाने पूर्ण केला."
+            Language.TAMIL -> "குழந்தை கட்டளையைக் கேட்டவுடன் படி 1 (கை தட்டல்) மற்றும் உடனே படி 2 (முழங்கால் தொடுதல்) ஆகியவற்றைச் சரியாகச் செய்தது."
+            Language.ODIA -> "ଶିଶୁଟି ନିର୍ଦ୍ଦେଶ ଶୁଣିବା ମାତ୍ରେ ପଦକ୍ଷେପ ୧ (ତାଳି) ଏବଂ ତୁରନ୍ତ ପଦକ୍ଷେପ ୨ (ଆଣ୍ଠୁ ଛୁଇଁବା) ସମ୍ପୂର୍ଣ୍ଣ କଲା।"
+            Language.GUJARATI -> "બાળકે સૂચના સાંભળતા જ પગલું 1 (તાળી) અને તરત જ પગલું 2 (ઘૂંટણ અડવું) યોગ્ય ક્રમમાં પૂર્ણ કર્યું."
+            Language.PUNJABI -> "ਬੱਚੇ ਨੇ ਹਦਾਇਤ ਸੁਣਦਿਆਂ ਹੀ ਕਦਮ 1 (ਤਾੜੀ) ਅਤੇ ਤੁਰੰਤ ਬਾਅਦ ਕਦਮ 2 (ਗੋਡੇ ਛੂਹਣਾ) ਸਹੀ ਕ੍ਰਮ ਵਿੱਚ ਪੂਰਾ ਕੀਤਾ।"
+            Language.ENGLISH -> verificationEvidenceEn
+        }
+    }
+}
 
 val SampleVerifiableActivities = listOf(
     VerifiableActivity(
@@ -202,7 +382,17 @@ fun CameraActivityVerifierDialog(
                 for (step in 1..6) {
                     delay(350)
                     if (step == 3) actionPhase = 2
-                    liveMetricText = "నమూనా బంతి (Sample Ball): 94.2% ✓"
+                    liveMetricText = when (language) {
+                        Language.TELUGU -> "నమూనా పరీక్ష: 94.2%"
+                        Language.HINDI -> "सैंपल जांच: 94.2%"
+                        Language.KANNADA -> "ಮಾದರಿ ಪರೀಕ್ಷೆ: 94.2%"
+                        Language.MARATHI -> "नमुना चाचणी: 94.2%"
+                        Language.TAMIL -> "மாதிரி சோதனை: 94.2%"
+                        Language.ODIA -> "ନମୁନା ପରୀକ୍ଷା: 94.2%"
+                        Language.GUJARATI -> "સેમ્પલ ટેસ્ટ: 94.2%"
+                        Language.PUNJABI -> "ਸੈਂਪਲ ਟੈਸਟ: 94.2%"
+                        Language.ENGLISH -> "Sample Check: 94.2%"
+                    }
                 }
                 objectFound = true
                 isSimulatingDemoSample = false
@@ -236,7 +426,18 @@ fun CameraActivityVerifierDialog(
                                 }
                                 val pct = if (totalSampled > 0) (bluePixels.toFloat() / totalSampled) * 100f else 0f
                                 if (pct > maxMetric) maxMetric = pct
-                                liveMetricText = "నీలం రంగు (Blue): ${String.format(java.util.Locale.US, "%.1f", pct)}% (కనిష్టంగా: 2.0%)"
+                                val pctStr = String.format(java.util.Locale.US, "%.1f", pct)
+                                liveMetricText = when (language) {
+                                    Language.TELUGU -> "నీలం రంగు: $pctStr% (కనిష్టం: 2.0%)"
+                                    Language.HINDI -> "नीला रंग: $pctStr% (न्यूनतम: 2.0%)"
+                                    Language.KANNADA -> "ನೀಲಿ ಬಣ್ಣ: $pctStr% (ಕನಿಷ್ಠ: 2.0%)"
+                                    Language.MARATHI -> "निळा रंग: $pctStr% (किमान: 2.0%)"
+                                    Language.TAMIL -> "நீல நிறம்: $pctStr% (குறைந்தபட்சம்: 2.0%)"
+                                    Language.ODIA -> "ନୀଳ ରଙ୍ଗ: $pctStr% (ସର୍ବନିମ୍ନ: 2.0%)"
+                                    Language.GUJARATI -> "વાદળી રંગ: $pctStr% (ઓછામાં ઓછું: 2.0%)"
+                                    Language.PUNJABI -> "ਨੀਲਾ ਰੰਗ: $pctStr% (ਘੱਟੋ-ਘੱਟ: 2.0%)"
+                                    Language.ENGLISH -> "Blue Chroma: $pctStr% (Min: 2.0%)"
+                                }
                                 if (pct >= 2.0f) {
                                     objectFound = true
                                 }
@@ -263,7 +464,18 @@ fun CameraActivityVerifierDialog(
                                 val diffSum = columnBrightness.fold(0f) { acc, v -> acc + (v - mean) * (v - mean) }
                                 variance = kotlin.math.sqrt(diffSum / columnBrightness.size)
                                 if (variance > maxMetric) maxMetric = variance
-                                liveMetricText = "కప్పుల అమరిక (Contrast): ${String.format(java.util.Locale.US, "%.1f", variance)} (కనిష్టంగా: 16.0)"
+                                val varStr = String.format(java.util.Locale.US, "%.1f", variance)
+                                liveMetricText = when (language) {
+                                    Language.TELUGU -> "కప్పుల అమరిక: $varStr (కనిష్టం: 16.0)"
+                                    Language.HINDI -> "कप संतुलन: $varStr (न्यूनतम: 16.0)"
+                                    Language.KANNADA -> "ಕಪ್ ಜೋಡಣೆ: $varStr (ಕನಿಷ್ಠ: 16.0)"
+                                    Language.MARATHI -> "कप रचना: $varStr (किमान: 16.0)"
+                                    Language.TAMIL -> "கோப்பை அடுக்கு: $varStr (குறைந்தபட்சம்: 16.0)"
+                                    Language.ODIA -> "କପ୍ ସଜା: $varStr (ସର୍ବନିମ୍ନ: 16.0)"
+                                    Language.GUJARATI -> "કપ ગોઠવણ: $varStr (ઓછામાં ઓછું: 16.0)"
+                                    Language.PUNJABI -> "ਕੱਪ ਸੰਤੁਲਨ: $varStr (ਘੱਟੋ-ਘੱਟ: 16.0)"
+                                    Language.ENGLISH -> "Stack Contrast: $varStr (Min: 16.0)"
+                                }
                                 if (variance >= 16.0f) {
                                     objectFound = true
                                 }
@@ -282,7 +494,17 @@ fun CameraActivityVerifierDialog(
                                     }
                                 }
                                 val avg = if (count > 0) centerBrightness / count else 0L
-                                liveMetricText = "కదలిక గుర్తింపు (Motion Tracking): యాక్టివ్"
+                                liveMetricText = when (language) {
+                                    Language.TELUGU -> "కదలిక గుర్తింపు: యాక్టివ్"
+                                    Language.HINDI -> "गतिविधि पहचान: सक्रिय"
+                                    Language.KANNADA -> "ಚಲನೆ ಗುರುತಿಸುವಿಕೆ: ಸಕ್ರಿಯ"
+                                    Language.MARATHI -> "हालचाल ओळख: सक्रिय"
+                                    Language.TAMIL -> "அசைவு கண்டறிதல்: செயலில்"
+                                    Language.ODIA -> "ଗତିବିଧି ଚିହ୍ନଟ: ସକ୍ରିୟ"
+                                    Language.GUJARATI -> "હલનચલન ઓળખ: સક્રિય"
+                                    Language.PUNJABI -> "ਹਰਕਤ ਪਛਾਣ: ਸਰਗਰਮ"
+                                    Language.ENGLISH -> "Motion Tracking: Active"
+                                }
                                 if (avg > 15) {
                                     objectFound = true
                                 }
@@ -300,21 +522,40 @@ fun CameraActivityVerifierDialog(
                 actionPhase = 3 // Verified!
             } else {
                 actionPhase = 4 // Failed / Target Not Found
+                val maxStr = String.format(java.util.Locale.US, "%.1f", maxMetric)
                 failureReasonText = when (selectedActivityIndex) {
                     0 -> when (language) {
-                        Language.TELUGU -> "❌ నీలం బంతి కెమెరాలో కనిపించలేదు. బ్లూ పిక్సెల్స్: ${String.format(java.util.Locale.US, "%.1f", maxMetric)}% (కనిష్టంగా 2.0% ఉండాలి). దయచేసి నీలం రంగు బంతిని కెమెరా ముందు ఉంచండి."
-                        Language.HINDI -> "❌ नीली गेंद कैमरे में नहीं दिखी। नीला रंग: ${String.format(java.util.Locale.US, "%.1f", maxMetric)}% (न्यूनतम 2.0% आवश्यक)। कृपया नीली गेंद को कैमरे के सामने रखें।"
-                        Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "❌ Blue ball not detected in camera frame. Blue chroma: ${String.format(java.util.Locale.US, "%.1f", maxMetric)}% (Requires >= 2.0%). Please bring the blue ball into view."
+                        Language.TELUGU -> "నీలం బంతి కెమెరాలో కనిపించలేదు. బ్లూ పిక్సెల్స్: $maxStr% (కనిష్టంగా 2.0% ఉండాలి). దయచేసి నీలం రంగు బంతిని కెమెరా ముందు ఉంచండి."
+                        Language.HINDI -> "नीली गेंद कैमरे में नहीं दिखी। नीला रंग: $maxStr% (न्यूनतम 2.0% आवश्यक)। कृपया नीली गेंद को कैमरे के सामने रखें।"
+                        Language.KANNADA -> "ನೀಲಿ ಚೆಂಡು ಕ್ಯಾಮೆರಾದಲ್ಲಿ ಕಾಣಿಸಲಿಲ್ಲ. ನೀಲಿ ಬಣ್ಣ: $maxStr% (ಕನಿಷ್ಠ 2.0% ಅಗತ್ಯ). ದಯವಿಟ್ಟು ನೀಲಿ ಚೆಂಡನ್ನು ಕ್ಯಾಮೆರಾ ಮುಂದೆ ತನ್ನಿ."
+                        Language.MARATHI -> "निळा चेंडू कॅमेऱ्यात दिसला नाही. निळा रंग: $maxStr% (किमान 2.0% आवश्यक). कृपया निळा चेंडू कॅमेऱ्यासमोर ठेवा."
+                        Language.TAMIL -> "நீலப் பந்து கேமராவில் தென்படவில்லை. நீல நிறம்: $maxStr% (குறைந்தது 2.0% தேவை). நீலப் பந்தை கேமரா முன் காட்டவும்."
+                        Language.ODIA -> "ନୀଳ ବଲ୍ କ୍ୟାମେରାରେ ଦେଖାଗଲା ନାହିଁ। ନୀଳ ରଙ୍ଗ: $maxStr% (ସର୍ବନିମ୍ନ 2.0% ଆବଶ୍ୟକ)। ଦୟାକରି ନୀଳ ବଲ୍ କୁ କ୍ୟାମେରା ସାମନାରେ ରଖନ୍ତୁ।"
+                        Language.GUJARATI -> "વાદળી દડો કેમેરામાં દેખાયો નથી. વાદળી રંગ: $maxStr% (ઓછામાં ઓછું 2.0% જરૂરી). કૃપા કરીને વાદળી દડો કેમેરા સામે લાવો."
+                        Language.PUNJABI -> "ਨੀਲੀ ਗੇਂਦ ਕੈਮਰੇ ਵਿੱਚ ਨਹੀਂ ਦਿਖੀ। ਨੀਲਾ ਰੰਗ: $maxStr% (ਘੱਟੋ-ਘੱਟ 2.0% ਲੋੜੀਂਦਾ)। ਕਿਰਪਾ ਕਰਕੇ ਨੀਲੀ ਗੇਂਦ ਕੈਮਰੇ ਸਾਹਮਣੇ ਲਿਆਓ।"
+                        Language.ENGLISH -> "Blue ball not detected in camera frame. Blue chroma: $maxStr% (Requires >= 2.0%). Please bring the blue ball into view."
                     }
                     1 -> when (language) {
-                        Language.TELUGU -> "❌ పేర్చడానికి కప్పులు లేదా వస్తువులు కనిపించలేదు. దయచేసి 3 కప్పులను కెమెరా పరిధిలో ఉంచండి."
-                        Language.HINDI -> "❌ कप या वस्तुएं कैमरे में नहीं दिखीं। कृपया कपों को कैमरे के सामने रखें।"
-                        Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "❌ Cups or stackable objects not detected in camera frame. Please place 3 cups within view."
+                        Language.TELUGU -> "పేర్చడానికి కప్పులు లేదా వస్తువులు కనిపించలేదు. దయచేసి 3 కప్పులను కెమెరా పరిధిలో ఉంచండి."
+                        Language.HINDI -> "कप या वस्तुएं कैमरे में नहीं दिखीं। कृपया 3 कपों को कैमरे के सामने रखें।"
+                        Language.KANNADA -> "ಜೋಡಿಸಲು ಕಪ್‌ಗಳು ಅಥವಾ ವಸ್ತುಗಳು ಕಾಣಿಸಲಿಲ್ಲ. ದಯವಿಟ್ಟು 3 ಕಪ್‌ಗಳನ್ನು ಕ್ಯಾಮೆರಾ ವ್ಯಾಪ್ತಿಯಲ್ಲಿ ಇರಿಸಿ."
+                        Language.MARATHI -> "रचण्यासाठी कप किंवा वस्तू दिसल्या नाहीत. कृपया 3 कप कॅमेऱ्याच्या समोर ठेवा."
+                        Language.TAMIL -> "அடுக்கக்கூடிய கோப்பைகள் அல்லது பொருட்கள் தென்படவில்லை. 3 கோப்பைகளைக் கேமரா முன் வைக்கவும்."
+                        Language.ODIA -> "ସଜାଇବା ପାଇଁ କପ୍ କିମ୍ବା ବସ୍ତୁ ଦେଖାଗଲା ନାହିଁ। ଦୟାକରି 3ଟି କପ୍ କ୍ୟାମେରା ସାମନାରେ ରଖନ୍ତୁ।"
+                        Language.GUJARATI -> "ગોઠવવા માટે કપ કે વસ્તુઓ દેખાઈ નથી. કૃપા કરીને 3 કપ કેમેરાની સામે મૂકો."
+                        Language.PUNJABI -> "ਰੱਖਣ ਲਈ ਕੱਪ ਜਾਂ ਵਸਤੂਆਂ ਨਹੀਂ ਦਿਖੀਆਂ। ਕਿਰਪਾ ਕਰਕੇ 3 ਕੱਪ ਕੈਮਰੇ ਦੇ ਸਾਹਮਣੇ ਰੱਖੋ।"
+                        Language.ENGLISH -> "Cups or stackable objects not detected in camera frame. Please place 3 cups within view."
                     }
                     else -> when (language) {
-                        Language.TELUGU -> "❌ పిల్లవాడి కదలిక లేదా చప్పట్లు గుర్తించబడలేదు. దయచేసి మళ్ళీ ప్రయత్నించండి."
-                        Language.HINDI -> "❌ बच्चे की गतिविधि या ताली नहीं दिखी। कृपया पुनः प्रयास करें।"
-                        Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "❌ Child movement or clapping not detected. Please try again."
+                        Language.TELUGU -> "పిల్లవాడి కదలిక లేదా చప్పట్లు గుర్తించబడలేదు. దయచేసి మళ్ళీ ప్రయత్నించండి."
+                        Language.HINDI -> "बच्चे की गतिविधि या ताली नहीं दिखी। कृपया पुनः प्रयास करें।"
+                        Language.KANNADA -> "ಮಗುವಿನ ಚಲನೆ ಅಥವಾ ಚಪ್ಪಾಳೆ ಕಾಣಿಸಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+                        Language.MARATHI -> "मुलाची हालचाल किंवा टाळी दिसली नाही. कृपया पुन्हा प्रयत्न करा."
+                        Language.TAMIL -> "குழந்தையின் அசைவு அல்லது கை தட்டல் தென்படவில்லை. மீண்டும் முயற்சிக்கவும்."
+                        Language.ODIA -> "ଶିଶୁର ଗତିବିଧି କିମ୍ବା ତାଳି ଚିହ୍ନଟ ହୋଇପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+                        Language.GUJARATI -> "બાળકની હલનચલન કે તાળી દેખાઈ નથી. કૃપા કરીને ફરી પ્રયાસ કરો."
+                        Language.PUNJABI -> "ਬੱਚੇ ਦੀ ਹਰਕਤ ਜਾਂ ਤਾੜੀ ਨਹੀਂ ਦਿਖੀ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+                        Language.ENGLISH -> "Child movement or clapping not detected. Please try again."
                     }
                 }
             }
@@ -356,13 +597,33 @@ fun CameraActivityVerifierDialog(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
-                                text = "Camera AI Activity Verification",
+                                text = when (language) {
+                                    Language.TELUGU -> "కెమెరా AI కార్యాచరణ నిర్ధారణ"
+                                    Language.HINDI -> "कैमरा AI गतिविधि सत्यापन"
+                                    Language.KANNADA -> "ಕ್ಯಾಮೆರಾ AI ಚಟುವಟಿಕೆ ಪರಿಶೀಲನೆ"
+                                    Language.MARATHI -> "कॅमेरा AI उपक्रम पडताळणी"
+                                    Language.TAMIL -> "கேமரா AI செயல்பாடு சரிபார்ப்பு"
+                                    Language.ODIA -> "କ୍ୟାମେରା AI କାର୍ଯ୍ୟକଳାପ ଯାଞ୍ଚ"
+                                    Language.GUJARATI -> "કેમેરા AI પ્રવૃત્તિ ચકાસણી"
+                                    Language.PUNJABI -> "ਕੈਮਰਾ AI ਗਤੀਵਿਧੀ ਤਸਦੀਕ"
+                                    Language.ENGLISH -> "Camera AI Activity Verification"
+                                },
                                 color = Color.White,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 15.sp
                             )
                             Text(
-                                text = "Observing: ${child.name} (${child.ageYears}y) • On-Device Vision + LLM",
+                                text = when (language) {
+                                    Language.TELUGU -> "పరిశీలన: ${child.name} (${child.ageYears} సం.) • ఆన్-డివైస్ విజన్ + AI"
+                                    Language.HINDI -> "अवलोकन: ${child.name} (${child.ageYears} वर्ष) • ऑन-डिवाइस विज़न + AI"
+                                    Language.KANNADA -> "ವೀಕ್ಷಣೆ: ${child.name} (${child.ageYears} ವ.) • ಆನ್-ಡಿವೈಸ್ ವಿಷನ್ + AI"
+                                    Language.MARATHI -> "निरीक्षण: ${child.name} (${child.ageYears} व.) • ऑन-डिव्हाइस व्हिजन + AI"
+                                    Language.TAMIL -> "கவனிப்பு: ${child.name} (${child.ageYears} வ.) • ஆன்-டிவைஸ் விஷன் + AI"
+                                    Language.ODIA -> "ପର୍ଯ୍ୟବେକ୍ଷଣ: ${child.name} (${child.ageYears} ବ.) • ଅନ୍-ଡିଭାଇସ୍ ଭିଜନ୍ + AI"
+                                    Language.GUJARATI -> "અવલોકન: ${child.name} (${child.ageYears} વ.) • ઓન-ડિવાઇસ વિઝન + AI"
+                                    Language.PUNJABI -> "ਨਿਰੀਖਣ: ${child.name} (${child.ageYears} ਸਾ.) • ਆਨ-ਡਿਵਾਈਸ ਵਿਜ਼ਨ + AI"
+                                    Language.ENGLISH -> "Observing: ${child.name} (${child.ageYears}y) • On-Device Vision + AI"
+                                },
                                 color = BrandYellowPrimary,
                                 fontSize = 11.sp
                             )
@@ -370,7 +631,7 @@ fun CameraActivityVerifierDialog(
                     }
 
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White)
+                        Icon(Icons.Default.Close, contentDescription = null, tint = Color.White)
                     }
                 }
 
@@ -381,7 +642,13 @@ fun CameraActivityVerifierDialog(
                     text = when (language) {
                         Language.TELUGU -> "ధృవీకరించాల్సిన కార్యాచరణను ఎంచుకోండి:"
                         Language.HINDI -> "सत्यापन के लिए गतिविधि चुनें:"
-                        Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Select Activity to Verify:"
+                        Language.KANNADA -> "ಪರಿಶೀಲಿಸಲು ಚಟುವಟಿಕೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ:"
+                        Language.MARATHI -> "पडताळणीसाठी उपक्रम निवडा:"
+                        Language.TAMIL -> "சரிபார்க்க செயல்பாட்டைத் தேர்ந்தெடுக்கவும்:"
+                        Language.ODIA -> "ଯାଞ୍ଚ କରିବାକୁ କାର୍ଯ୍ୟକଳାପ ବାଛନ୍ତୁ:"
+                        Language.GUJARATI -> "ચકાસણી માટે પ્રવૃત્તિ પસંદ કરો:"
+                        Language.PUNJABI -> "ਤਸਦੀਕ ਲਈ ਗਤੀਵਿਧੀ ਚੁਣੋ:"
+                        Language.ENGLISH -> "Select Activity to Verify:"
                     },
                     color = Color(0xFF94A3B8),
                     fontSize = 11.sp,
@@ -411,7 +678,17 @@ fun CameraActivityVerifierDialog(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "Act ${idx + 1}",
+                                text = when (language) {
+                                    Language.TELUGU -> "కృత్యం ${idx + 1}"
+                                    Language.HINDI -> "गतिविधि ${idx + 1}"
+                                    Language.KANNADA -> "ಚಟುವಟಿಕೆ ${idx + 1}"
+                                    Language.MARATHI -> "उपक्रम ${idx + 1}"
+                                    Language.TAMIL -> "செயல் ${idx + 1}"
+                                    Language.ODIA -> "କାର୍ଯ୍ୟ ${idx + 1}"
+                                    Language.GUJARATI -> "પ્રવૃત્તિ ${idx + 1}"
+                                    Language.PUNJABI -> "ਗਤੀਵਿਧੀ ${idx + 1}"
+                                    Language.ENGLISH -> "Act ${idx + 1}"
+                                },
                                 color = if (isSelected) DeepBlack else Color.White,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp
@@ -433,18 +710,24 @@ fun CameraActivityVerifierDialog(
                             Icon(Icons.Default.Psychology, contentDescription = null, tint = BrandYellowPrimary, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "LLM Context Extracted from Worker Speech",
+                                text = when (language) {
+                                    Language.TELUGU -> "కార్యకర్త మాటల నుండి గుర్తించిన అంశం"
+                                    Language.HINDI -> "कार्यकर्ता की आवाज़ से प्राप्त संदर्भ"
+                                    Language.KANNADA -> "ಕಾರ್ಯಕರ್ತೆಯ ಮಾತಿನಿಂದ ಪಡೆದ ಸನ್ನಿವೇಶ"
+                                    Language.MARATHI -> "कार्यकर्त्याच्या आवाजातून मिळालेला संदर्भ"
+                                    Language.TAMIL -> "பணியாளரின் பேச்சிலிருந்து பெறப்பட்ட விவரம்"
+                                    Language.ODIA -> "କର୍ମୀଙ୍କ କଥାରୁ ପ୍ରାପ୍ତ ସନ୍ଦର୍ଭ"
+                                    Language.GUJARATI -> "કાર્યકરના અવાજમાંથી મેળવેલ સંદર્ભ"
+                                    Language.PUNJABI -> "ਵਰਕਰ ਦੀ ਆਵਾਜ਼ ਤੋਂ ਲਿਆ ਗਿਆ ਸੰਦਰਭ"
+                                    Language.ENGLISH -> "Activity Context from Worker Voice"
+                                },
                                 color = BrandYellowPrimary,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold
                             )
                         }
                         Spacer(modifier = Modifier.height(6.dp))
-                        val instruction = when (language) {
-                            Language.TELUGU -> currentActivity.titleTe
-                            Language.HINDI -> currentActivity.titleHi
-                            Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> currentActivity.titleEn
-                        }
+                        val instruction = currentActivity.localizedTitle(language)
                         Text(
                             text = "\"$instruction\"",
                             color = Color.White,
@@ -452,14 +735,36 @@ fun CameraActivityVerifierDialog(
                             fontSize = 13.sp
                         )
                         Spacer(modifier = Modifier.height(4.dp))
+                        val targetLabel = when (language) {
+                            Language.TELUGU -> "లక్ష్యం"
+                            Language.HINDI -> "लक्ष्य"
+                            Language.KANNADA -> "ಗುರಿ"
+                            Language.MARATHI -> "लक्ष्य"
+                            Language.TAMIL -> "இலக்கு"
+                            Language.ODIA -> "ଲକ୍ଷ୍ୟ"
+                            Language.GUJARATI -> "લક્ષ્ય"
+                            Language.PUNJABI -> "ਟੀਚਾ"
+                            Language.ENGLISH -> "Target"
+                        }
+                        val milestoneLabel = when (language) {
+                            Language.TELUGU -> "మైలురాయి"
+                            Language.HINDI -> "मील का पत्थर"
+                            Language.KANNADA -> "ಮೈಲಿಗಲ್ಲು"
+                            Language.MARATHI -> "टप्पा"
+                            Language.TAMIL -> "மைல்கல்"
+                            Language.ODIA -> "ମାଇଲଖୁଣ୍ଟ"
+                            Language.GUJARATI -> "સીમાચિહ્ન"
+                            Language.PUNJABI -> "ਮੀਲ ਪੱਥਰ"
+                            Language.ENGLISH -> "Milestone"
+                        }
                         Text(
-                            text = "• Target: ${currentActivity.targetObject} • Intent: ${currentActivity.targetAction}",
+                            text = "• $targetLabel: ${currentActivity.localizedTargetObject(language)}",
                             color = Color(0xFF94A3B8),
                             fontSize = 10.5.sp,
                             fontFamily = FontFamily.Monospace
                         )
                         Text(
-                            text = "• Milestone: ${currentActivity.detectedMilestone}",
+                            text = "• $milestoneLabel: ${currentActivity.localizedMilestone(language)}",
                             color = Color(0xFF38BDF8),
                             fontSize = 10.5.sp
                         )
@@ -489,6 +794,7 @@ fun CameraActivityVerifierDialog(
                     RealCameraPreview(
                         modifier = Modifier.fillMaxSize(),
                         hasCameraPermission = hasCameraPermission,
+                        language = language,
                         onRequestPermission = { permissionLauncher.launch(Manifest.permission.CAMERA) },
                         onTextureViewCreated = { activeTextureView = it }
                     )
@@ -519,7 +825,17 @@ fun CameraActivityVerifierDialog(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = if (isRecording) "RECORDING & ANALYZING" else "LIVE CAMERA ACTIVE",
+                                    text = when (language) {
+                                        Language.TELUGU -> if (isRecording) "రికార్డింగ్ & విశ్లేషణ" else "లైవ్ కెమెరా యాక్టివ్"
+                                        Language.HINDI -> if (isRecording) "रिकॉर्डिंग और विश्लेषण" else "लाइव कैमरा सक्रिय"
+                                        Language.KANNADA -> if (isRecording) "ರೆಕಾರ್ಡಿಂಗ್ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ" else "ಲೈವ್ ಕ್ಯಾಮೆರಾ ಸಕ್ರಿಯ"
+                                        Language.MARATHI -> if (isRecording) "रेकॉर्डिंग आणि विश्लेषण" else "लाइव्ह कॅमेरा सक्रिय"
+                                        Language.TAMIL -> if (isRecording) "பதிவு மற்றும் பகுப்பாய்வு" else "நேரலை கேமரா செயலில்"
+                                        Language.ODIA -> if (isRecording) "ରେକର୍ଡିଂ ଏବଂ ବିଶ୍ଳେଷଣ" else "ଲାଇଭ୍ କ୍ୟାମେରା ସକ୍ରିୟ"
+                                        Language.GUJARATI -> if (isRecording) "રેકોર્ડિંગ અને વિશ્લેષણ" else "લાઇવ કેમેરા સક્રિય"
+                                        Language.PUNJABI -> if (isRecording) "ਰਿਕਾਰਡਿੰਗ ਅਤੇ ਵਿਸ਼ਲੇਸ਼ਣ" else "ਲਾਈਵ ਕੈਮਰਾ ਸਰਗਰਮ"
+                                        Language.ENGLISH -> if (isRecording) "RECORDING & ANALYZING" else "LIVE CAMERA ACTIVE"
+                                    },
                                     color = Color.White,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
@@ -528,7 +844,17 @@ fun CameraActivityVerifierDialog(
                             }
 
                             Text(
-                                text = "ఆన్-డివైస్ విజన్ (On-Device Vision)",
+                                text = when (language) {
+                                    Language.TELUGU -> "ఆన్-డివైస్ విజన్"
+                                    Language.HINDI -> "ऑन-डिवाइस विज़न"
+                                    Language.KANNADA -> "ಆನ್-ಡಿವೈಸ್ ವಿಷನ್"
+                                    Language.MARATHI -> "ऑन-डिव्हाइस व्हिजन"
+                                    Language.TAMIL -> "ஆன்-டிவைஸ் விஷன்"
+                                    Language.ODIA -> "ଅନ୍-ଡିଭାଇସ୍ ଭିଜନ୍"
+                                    Language.GUJARATI -> "ઓન-ડિવાઇસ વિઝન"
+                                    Language.PUNJABI -> "ਆਨ-ਡਿਵਾਈਸ ਵਿਜ਼ਨ"
+                                    Language.ENGLISH -> "On-Device Vision"
+                                },
                                 color = BrandYellowPrimary,
                                 fontSize = 10.sp,
                                 fontFamily = FontFamily.Monospace
@@ -555,7 +881,7 @@ fun CameraActivityVerifierDialog(
                                 .padding(6.dp)
                         ) {
                             Text(
-                                text = liveMetricText ?: currentActivity.boundingBoxLabel,
+                                text = liveMetricText ?: currentActivity.localizedBoundingBoxLabel(language),
                                 color = when (actionPhase) {
                                     3 -> Color(0xFF22C55E)
                                     4 -> Color(0xFFEF4444)
@@ -598,11 +924,61 @@ fun CameraActivityVerifierDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             val phaseText = when (actionPhase) {
-                                0 -> "Point camera at child and object"
-                                1 -> "Phase 1: Scanning frame for target object..."
-                                2 -> "Phase 2: Verifying grasp and action..."
-                                3 -> "Phase 3: VERIFIED - Child completed action ✓"
-                                4 -> "❌ FAILED: Target object not detected"
+                                0 -> when (language) {
+                                    Language.TELUGU -> "శిశువు మరియు వస్తువు వైపు కెమెరా ఉంచండి"
+                                    Language.HINDI -> "बच्चे और वस्तु की ओर कैमरा रखें"
+                                    Language.KANNADA -> "ಮಗು ಮತ್ತು ವಸ್ತುವಿನ ಕಡೆಗೆ ಕ್ಯಾಮೆರಾ ಹಿಡಿಯಿರಿ"
+                                    Language.MARATHI -> "मुल आणि वस्तूकडे कॅमेरा धरा"
+                                    Language.TAMIL -> "குழந்தை மற்றும் பொருளை நோக்கி கேமராவை வைக்கவும்"
+                                    Language.ODIA -> "ଶିଶୁ ଏବଂ ବସ୍ତୁ ଆଡ଼କୁ କ୍ୟାମେରା ରଖନ୍ତୁ"
+                                    Language.GUJARATI -> "બાળક અને વસ્તુ તરફ કેમેરા રાખો"
+                                    Language.PUNJABI -> "ਬੱਚੇ ਅਤੇ ਵਸਤੂ ਵੱਲ ਕੈਮਰਾ ਰੱਖੋ"
+                                    Language.ENGLISH -> "Point camera at child and object"
+                                }
+                                1 -> when (language) {
+                                    Language.TELUGU -> "దశ 1: లక్ష్య వస్తువు కోసం ఫ్రేమ్‌ను స్కాన్ చేస్తోంది..."
+                                    Language.HINDI -> "चरण 1: लक्ष्य वस्तु के लिए फ्रेम स्कैन हो रहा है..."
+                                    Language.KANNADA -> "ಹಂತ 1: ಗುರಿ ವಸ್ತುಗಾಗಿ ಫ್ರೇಮ್ ಸ್ಕ್ಯಾನ್ ಆಗುತ್ತಿದೆ..."
+                                    Language.MARATHI -> "टप्पा 1: लक्ष्य वस्तूसाठी फ्रेम स्कॅन होत आहे..."
+                                    Language.TAMIL -> "நிலை 1: இலக்குப் பொருளுக்காக ஸ்கேன் செய்யப்படுகிறது..."
+                                    Language.ODIA -> "ପର୍ଯ୍ୟାୟ 1: ଲକ୍ଷ୍ୟ ବସ୍ତୁ ପାଇଁ ଫ୍ରେମ୍ ସ୍କାନ୍ ହେଉଛି..."
+                                    Language.GUJARATI -> "તબક્કો 1: લક્ષ્ય વસ્તુ માટે ફ્રેમ સ્કેન થઈ રહી છે..."
+                                    Language.PUNJABI -> "ਪੜਾਅ 1: ਟੀਚਾ ਵਸਤੂ ਲਈ ਫਰੇਮ ਸਕੈਨ ਹੋ ਰਿਹਾ ਹੈ..."
+                                    Language.ENGLISH -> "Phase 1: Scanning frame for target object..."
+                                }
+                                2 -> when (language) {
+                                    Language.TELUGU -> "దశ 2: పట్టుకోవడం మరియు కదలికను నిర్ధారిస్తోంది..."
+                                    Language.HINDI -> "चरण 2: पकड़ और गतिविधि की पुष्टि हो रही है..."
+                                    Language.KANNADA -> "ಹಂತ 2: ಹಿಡಿತ ಮತ್ತು ಕ್ರಿಯೆಯನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ..."
+                                    Language.MARATHI -> "टप्पा 2: पकड आणि कृतीची पडताळणी होत आहे..."
+                                    Language.TAMIL -> "நிலை 2: பிடிப்பு மற்றும் செயல்பாடு சரிபார்க்கப்படுகிறது..."
+                                    Language.ODIA -> "ପର୍ଯ୍ୟାୟ 2: ଧରିବା ଏବଂ କାର୍ଯ୍ୟକଳାପ ଯାଞ୍ଚ ହେଉଛି..."
+                                    Language.GUJARATI -> "તબક્કો 2: પકડ અને ક્રિયાની ચકાસણી થઈ રહી છે..."
+                                    Language.PUNJABI -> "ਪੜਾਅ 2: ਪਕੜ ਅਤੇ ਕਿਰਿਆ ਦੀ ਤਸਦੀਕ ਹੋ ਰਹੀ ਹੈ..."
+                                    Language.ENGLISH -> "Phase 2: Verifying grasp and action..."
+                                }
+                                3 -> when (language) {
+                                    Language.TELUGU -> "దశ 3: నిర్ధారించబడింది - శిశువు కార్యం పూర్తి చేశారు"
+                                    Language.HINDI -> "चरण 3: सत्यापित - बच्चे ने गतिविधि पूरी की"
+                                    Language.KANNADA -> "ಹಂತ 3: ದೃಢೀಕರಿಸಲಾಗಿದೆ - ಮಗು ಚಟುವಟಿಕೆ ಪೂರ್ಣಗೊಳಿಸಿದೆ"
+                                    Language.MARATHI -> "टप्पा 3: सत्यापित - मुलाने उपक्रम पूर्ण केला"
+                                    Language.TAMIL -> "நிலை 3: உறுதிப்படுத்தப்பட்டது - குழந்தை செயலை முடித்தது"
+                                    Language.ODIA -> "ପର୍ଯ୍ୟାୟ 3: ଯାଞ୍ଚ ହୋଇଛି - ଶିଶୁ କାର୍ଯ୍ୟ ସମ୍ପୂର୍ଣ୍ଣ କରିଛି"
+                                    Language.GUJARATI -> "તબક્કો 3: ચકાસાયેલ - બાળકે પ્રવૃત્તિ પૂર્ણ કરી"
+                                    Language.PUNJABI -> "ਪੜਾਅ 3: ਤਸਦੀਕ - ਬੱਚੇ ਨੇ ਗਤੀਵਿਧੀ ਪੂਰੀ ਕੀਤੀ"
+                                    Language.ENGLISH -> "Phase 3: VERIFIED - Child completed action"
+                                }
+                                4 -> when (language) {
+                                    Language.TELUGU -> "విఫలమైంది: లక్ష్య వస్తువు గుర్తించబడలేదు"
+                                    Language.HINDI -> "असफल: लक्ष्य वस्तु नहीं मिली"
+                                    Language.KANNADA -> "ವಿಫಲವಾಗಿದೆ: ಗುರಿ ವಸ್ತು ಕಂಡುಬಂದಿಲ್ಲ"
+                                    Language.MARATHI -> "अयशस्वी: लक्ष्य वस्तू आढळली नाही"
+                                    Language.TAMIL -> "தோல்வி: இலக்குப் பொருள் கண்டறியப்படவில்லை"
+                                    Language.ODIA -> "ବିଫଳ: ଲକ୍ଷ୍ୟ ବସ୍ତୁ ଚିହ୍ନଟ ହୋଇପାରିଲା ନାହିଁ"
+                                    Language.GUJARATI -> "નિષ્ફળ: લક્ષ્ય વસ્તુ મળી નથી"
+                                    Language.PUNJABI -> "ਅਸਫਲ: ਟੀਚਾ ਵਸਤੂ ਨਹੀਂ ਮਿਲੀ"
+                                    Language.ENGLISH -> "FAILED: Target object not detected"
+                                }
                                 else -> ""
                             }
                             Text(
@@ -652,7 +1028,17 @@ fun CameraActivityVerifierDialog(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = if (isRecording) "విశ్లేషణ జరుగుతోంది..." else "కెమెరాతో పరిశీలించండి",
+                                text = when (language) {
+                                    Language.TELUGU -> if (isRecording) "విశ్లేషణ జరుగుతోంది..." else "కెమెరాతో పరిశీలించండి"
+                                    Language.HINDI -> if (isRecording) "विश्लेषण हो रहा है..." else "कैमरे से जांचें"
+                                    Language.KANNADA -> if (isRecording) "ವಿಶ್ಲೇಷಣೆ ನಡೆಯುತ್ತಿದೆ..." else "ಕ್ಯಾಮೆರಾದಿಂದ ಪರಿಶೀಲಿಸಿ"
+                                    Language.MARATHI -> if (isRecording) "विश्लेषण सुरू आहे..." else "कॅमेऱ्याने तपासा"
+                                    Language.TAMIL -> if (isRecording) "பகுப்பாய்வு செய்யப்படுகிறது..." else "கேமரா மூலம் சரிபார்க்கவும்"
+                                    Language.ODIA -> if (isRecording) "ବିଶ୍ଳେଷଣ ଚାଲିଛି..." else "କ୍ୟାମେରାରେ ଯାଞ୍ଚ କରନ୍ତୁ"
+                                    Language.GUJARATI -> if (isRecording) "વિશ્લેષણ ચાલી રહ્યું છે..." else "કેમેરાથી તપાસો"
+                                    Language.PUNJABI -> if (isRecording) "ਵਿਸ਼ਲੇਸ਼ਣ ਹੋ ਰਿਹਾ ਹੈ..." else "ਕੈਮਰੇ ਨਾਲ ਜਾਂਚ ਕਰੋ"
+                                    Language.ENGLISH -> if (isRecording) "Analyzing frame..." else "Verify via Camera"
+                                },
                                 color = DeepBlack,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.5.sp
@@ -669,7 +1055,22 @@ fun CameraActivityVerifierDialog(
                             shape = RoundedCornerShape(10.dp),
                             border = BorderStroke(1.dp, BrandYellowPrimary)
                         ) {
-                            Text("🧪 టెస్ట్ బంతి", color = BrandYellowPrimary, fontWeight = FontWeight.Bold, fontSize = 11.5.sp)
+                            Text(
+                                text = when (language) {
+                                    Language.TELUGU -> "నమూనా పరీక్ష"
+                                    Language.HINDI -> "सैंपल टेस्ट"
+                                    Language.KANNADA -> "ಮಾದರಿ ಪರೀಕ್ಷೆ"
+                                    Language.MARATHI -> "नमुना चाचणी"
+                                    Language.TAMIL -> "மாதிரி சோதனை"
+                                    Language.ODIA -> "ନମୁନା ପରୀକ୍ଷା"
+                                    Language.GUJARATI -> "સેમ્પલ ટેસ્ટ"
+                                    Language.PUNJABI -> "ਸੈਂਪਲ ਟੈਸਟ"
+                                    Language.ENGLISH -> "Demo Sample"
+                                },
+                                color = BrandYellowPrimary,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 11.5.sp
+                            )
                         }
                     }
                 } else if (actionPhase == 4) {
@@ -685,9 +1086,15 @@ fun CameraActivityVerifierDialog(
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = when (language) {
-                                        Language.TELUGU -> "వస్తువు గుర్తించబడలేదు (Not Detected)"
-                                        Language.HINDI -> "वस्तु नहीं मिली (Not Detected)"
-                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Target Object Not Detected"
+                                        Language.TELUGU -> "లక్ష్య వస్తువు గుర్తించబడలేదు"
+                                        Language.HINDI -> "लक्ष्य वस्तु नहीं मिली"
+                                        Language.KANNADA -> "ಗುರಿ ವಸ್ತು ಕಂಡುಬಂದಿಲ್ಲ"
+                                        Language.MARATHI -> "लक्ष्य वस्तू आढळली नाही"
+                                        Language.TAMIL -> "இலக்குப் பொருள் கண்டறியப்படவில்லை"
+                                        Language.ODIA -> "ଲକ୍ଷ୍ୟ ବସ୍ତୁ ଚିହ୍ନଟ ହୋଇପାରିଲା ନାହିଁ"
+                                        Language.GUJARATI -> "લક્ષ્ય વસ્તુ મળી નથી"
+                                        Language.PUNJABI -> "ਟੀਚਾ ਵਸਤੂ ਨਹੀਂ ਮਿਲੀ"
+                                        Language.ENGLISH -> "Target Object Not Detected"
                                     },
                                     color = Color.White,
                                     fontWeight = FontWeight.Bold,
@@ -696,7 +1103,17 @@ fun CameraActivityVerifierDialog(
                             }
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = failureReasonText ?: "Target object was not found in camera frame.",
+                                text = failureReasonText ?: when (language) {
+                                    Language.TELUGU -> "కెమెరా ఫ్రేమ్‌లో లక్ష్య వస్తువు కనిపించలేదు."
+                                    Language.HINDI -> "कैमरा फ्रेम में लक्ष्य वस्तु नहीं दिखी।"
+                                    Language.KANNADA -> "ಕ್ಯಾಮೆರಾ ಫ್ರೇಮ್‌ನಲ್ಲಿ ಗುರಿ ವಸ್ತು ಕಾಣಿಸಲಿಲ್ಲ."
+                                    Language.MARATHI -> "कॅमेरा फ्रेममध्ये लक्ष्य वस्तू दिसली नाही."
+                                    Language.TAMIL -> "கேமரா காட்சியில் இலக்குப் பொருள் தென்படவில்லை."
+                                    Language.ODIA -> "କ୍ୟାମେରା ଫ୍ରେମରେ ଲକ୍ଷ୍ୟ ବସ୍ତୁ ଦେଖାଗଲା ନାହିଁ।"
+                                    Language.GUJARATI -> "કેમેરા ફ્રેમમાં લક્ષ્ય વસ્તુ દેખાઈ નથી."
+                                    Language.PUNJABI -> "ਕੈਮਰਾ ਫਰੇਮ ਵਿੱਚ ਟੀਚਾ ਵਸਤੂ ਨਹੀਂ ਦਿਖੀ।"
+                                    Language.ENGLISH -> "Target object was not found in camera frame."
+                                },
                                 color = Color(0xFFFEE2E2),
                                 fontSize = 12.sp,
                                 lineHeight = 16.sp
@@ -720,7 +1137,22 @@ fun CameraActivityVerifierDialog(
                                 ) {
                                     Icon(Icons.Default.Refresh, contentDescription = null, tint = DeepBlack, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("మళ్ళీ ప్రయత్నించండి (Try Again)", color = DeepBlack, fontWeight = FontWeight.Bold, fontSize = 11.5.sp)
+                                    Text(
+                                        text = when (language) {
+                                            Language.TELUGU -> "మళ్ళీ ప్రయత్నించండి"
+                                            Language.HINDI -> "पुनः प्रयास करें"
+                                            Language.KANNADA -> "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+                                            Language.MARATHI -> "पुन्हा प्रयत्न करा"
+                                            Language.TAMIL -> "மீண்டும் முயற்சிக்கவும்"
+                                            Language.ODIA -> "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
+                                            Language.GUJARATI -> "ફરી પ્રયાસ કરો"
+                                            Language.PUNJABI -> "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ"
+                                            Language.ENGLISH -> "Try Again"
+                                        },
+                                        color = DeepBlack,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 11.5.sp
+                                    )
                                 }
 
                                 OutlinedButton(
@@ -732,7 +1164,21 @@ fun CameraActivityVerifierDialog(
                                     shape = RoundedCornerShape(10.dp),
                                     border = BorderStroke(1.dp, Color.White.copy(alpha = 0.6f))
                                 ) {
-                                    Text("🧪 టెస్ట్ నమూనా", color = Color.White, fontSize = 11.5.sp)
+                                    Text(
+                                        text = when (language) {
+                                            Language.TELUGU -> "నమూనా పరీక్ష"
+                                            Language.HINDI -> "सैंपल टेस्ट"
+                                            Language.KANNADA -> "ಮಾದರಿ ಪರೀಕ್ಷೆ"
+                                            Language.MARATHI -> "नमुना चाचणी"
+                                            Language.TAMIL -> "மாதிரி சோதனை"
+                                            Language.ODIA -> "ନମୁନା ପରୀକ୍ଷା"
+                                            Language.GUJARATI -> "સેમ્પલ ટેસ્ટ"
+                                            Language.PUNJABI -> "ਸੈਂਪਲ ਟੈਸਟ"
+                                            Language.ENGLISH -> "Test Sample"
+                                        },
+                                        color = Color.White,
+                                        fontSize = 11.5.sp
+                                    )
                                 }
                             }
                         }
@@ -749,18 +1195,24 @@ fun CameraActivityVerifierDialog(
                                 Icon(Icons.Default.CheckCircle, contentDescription = null, tint = Color(0xFF4ADE80), modifier = Modifier.size(20.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "AI Activity Verification Complete",
+                                    text = when (language) {
+                                        Language.TELUGU -> "AI కార్యాచరణ నిర్ధారణ పూర్తయింది"
+                                        Language.HINDI -> "AI गतिविधि सत्यापन पूर्ण"
+                                        Language.KANNADA -> "AI ಚಟುವಟಿಕೆ ಪರಿಶೀಲನೆ ಪೂರ್ಣಗೊಂಡಿದೆ"
+                                        Language.MARATHI -> "AI उपक्रम पडताळणी पूर्ण झाली"
+                                        Language.TAMIL -> "AI செயல்பாடு சரிபார்ப்பு முடிந்தது"
+                                        Language.ODIA -> "AI କାର୍ଯ୍ୟକଳାପ ଯାଞ୍ଚ ସମ୍ପୂର୍ଣ୍ଣ ହେଲା"
+                                        Language.GUJARATI -> "AI પ્રવૃત્તિ ચકાસણી પૂર્ણ થઈ"
+                                        Language.PUNJABI -> "AI ਗਤੀਵਿਧੀ ਤਸਦੀਕ ਪੂਰੀ ਹੋਈ"
+                                        Language.ENGLISH -> "AI Activity Verification Complete"
+                                    },
                                     color = Color.White,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 13.5.sp
                                 )
                             }
                             Spacer(modifier = Modifier.height(6.dp))
-                            val evidence = when (language) {
-                                Language.TELUGU -> currentActivity.verificationEvidenceTe
-                                Language.HINDI -> currentActivity.verificationEvidenceHi
-                                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> currentActivity.verificationEvidenceEn
-                            }
+                            val evidence = currentActivity.localizedEvidence(language)
                             Text(
                                 text = evidence,
                                 color = Color(0xFFDCFCE7),
@@ -771,7 +1223,17 @@ fun CameraActivityVerifierDialog(
                             Spacer(modifier = Modifier.height(14.dp))
 
                             Text(
-                                text = "Select Performance Level:",
+                                text = when (language) {
+                                    Language.TELUGU -> "పనితీరు స్థాయిని ఎంచుకోండి:"
+                                    Language.HINDI -> "प्रदर्शन स्तर चुनें:"
+                                    Language.KANNADA -> "ಕಾರ್ಯಕ್ಷಮತೆಯ ಮಟ್ಟವನ್ನು ಆಯ್ಕೆಮಾಡಿ:"
+                                    Language.MARATHI -> "कामगिरीची पातळी निवडा:"
+                                    Language.TAMIL -> "செயல்திறன் நிலையைத் தேர்ந்தெடுக்கவும்:"
+                                    Language.ODIA -> "କାର୍ଯ୍ୟଦକ୍ଷତା ସ୍ତର ବାଛନ୍ତୁ:"
+                                    Language.GUJARATI -> "પ્રદર્શન સ્તર પસંદ કરો:"
+                                    Language.PUNJABI -> "ਪ੍ਰਦਰਸ਼ਨ ਪੱਧਰ ਚੁਣੋ:"
+                                    Language.ENGLISH -> "Select Performance Level:"
+                                },
                                 color = Color.White,
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 11.5.sp
@@ -784,29 +1246,77 @@ fun CameraActivityVerifierDialog(
                                 listOf(
                                     Triple(
                                         ActivityOutcome.INDEPENDENT,
-                                        "😊 Did Independently",
                                         when (language) {
-                                            Language.TELUGU -> "స్వతంత్రంగా పూర్తి చేశాడు (సహాయం లేకుండా)"
-                                            Language.HINDI -> "स्वतंत्र रूप से किया (बिना किसी सहायता)"
-                                            Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Completed action without adult assistance"
+                                            Language.TELUGU -> "స్వతంత్రంగా చేశారు"
+                                            Language.HINDI -> "स्वतंत्र रूप से किया"
+                                            Language.KANNADA -> "ಸ್ವತಂತ್ರವಾಗಿ ಮಾಡಿದೆ"
+                                            Language.MARATHI -> "स्वतंत्रपणे केले"
+                                            Language.TAMIL -> "சுயமாகச் செய்தது"
+                                            Language.ODIA -> "ସ୍ୱାଧୀନ ଭାବେ କଲା"
+                                            Language.GUJARATI -> "જાતે કર્યું"
+                                            Language.PUNJABI -> "ਆਪਣੇ ਆਪ ਕੀਤਾ"
+                                            Language.ENGLISH -> "Did Independently"
+                                        },
+                                        when (language) {
+                                            Language.TELUGU -> "సహాయం లేకుండా స్వతంత్రంగా పూర్తి చేశారు"
+                                            Language.HINDI -> "बिना किसी सहायता के कार्य पूरा किया"
+                                            Language.KANNADA -> "ಹಿರಿಯರ ಸಹಾಯವಿಲ್ಲದೆ ಪೂರ್ಣಗೊಳಿಸಿದೆ"
+                                            Language.MARATHI -> "मोठ्यांच्या मदतीशिवाय पूर्ण केले"
+                                            Language.TAMIL -> "பெரியவர் உதவியின்றி செயலை முடித்தது"
+                                            Language.ODIA -> "ବଡ଼ଙ୍କ ସହାୟତା ବିନା କାର୍ଯ୍ୟ ସମ୍ପୂର୍ଣ୍ଣ କଲା"
+                                            Language.GUJARATI -> "મોટાઓની મદદ વિના પૂર્ણ કર્યું"
+                                            Language.PUNJABI -> "ਕਿਸੇ ਮਦਦ ਤੋਂ ਬਿਨਾਂ ਕੰਮ ਪੂਰਾ ਕੀਤਾ"
+                                            Language.ENGLISH -> "Completed action without adult assistance"
                                         }
                                     ),
                                     Triple(
                                         ActivityOutcome.NEEDED_HELP,
-                                        "😐 Needed Assistance",
                                         when (language) {
-                                            Language.TELUGU -> "సహాయంతో చేశాడు (సూచన లేదా ప్రోత్సాహం)"
-                                            Language.HINDI -> "सहायता के साथ किया (मार्गदर्शन के साथ)"
-                                            Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Completed with prompt or adult guidance"
+                                            Language.TELUGU -> "సహాయం అవసరమైంది"
+                                            Language.HINDI -> "सहायता की आवश्यकता थी"
+                                            Language.KANNADA -> "ಸಹಾಯ ಬೇಕಾಗಿತ್ತು"
+                                            Language.MARATHI -> "मदतीची गरज होती"
+                                            Language.TAMIL -> "உதவி தேவைப்பட்டது"
+                                            Language.ODIA -> "ସହାୟତା ଆବଶ୍ୟକ ଥିଲା"
+                                            Language.GUJARATI -> "મદદની જરૂર પડી"
+                                            Language.PUNJABI -> "ਮਦਦ ਦੀ ਲੋੜ ਪਈ"
+                                            Language.ENGLISH -> "Needed Assistance"
+                                        },
+                                        when (language) {
+                                            Language.TELUGU -> "సూచన లేదా ప్రోత్సాహంతో పూర్తి చేశారు"
+                                            Language.HINDI -> "संकेत या मार्गदर्शन के साथ पूरा किया"
+                                            Language.KANNADA -> "ಸೂಚನೆ ಅಥವಾ ಮಾರ್ಗದರ್ಶನದೊಂದಿಗೆ ಪೂರ್ಣಗೊಳಿಸಿದೆ"
+                                            Language.MARATHI -> "सूचना किंवा मार्गदर्शनाने पूर्ण केले"
+                                            Language.TAMIL -> "வழிகாட்டுதல் அல்லது தூண்டுதலுடன் முடித்தது"
+                                            Language.ODIA -> "ସଙ୍କେତ କିମ୍ବା ମାର୍ଗଦର୍ଶନରେ ସମ୍ପୂର୍ଣ୍ଣ କଲା"
+                                            Language.GUJARATI -> "સૂચના અથવા માર્ગદર્શનથી પૂર્ણ કર્યું"
+                                            Language.PUNJABI -> "ਸੰਕੇਤ ਜਾਂ ਮਾਰਗਦਰਸ਼ਨ ਨਾਲ ਪੂਰਾ ਕੀਤਾ"
+                                            Language.ENGLISH -> "Completed with prompt or adult guidance"
                                         }
                                     ),
                                     Triple(
                                         ActivityOutcome.COULD_NOT_DO,
-                                        "😟 Could Not Perform",
                                         when (language) {
-                                            Language.TELUGU -> "చేయలేకపోయాడు (తిరిగి సాధన అవసరం)"
-                                            Language.HINDI -> "नहीं कर पाया (पुनः अभ्यास की आवश्यकता)"
-                                            Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Could not accomplish the target milestone"
+                                            Language.TELUGU -> "చేయలేకపోయారు"
+                                            Language.HINDI -> "नहीं कर पाए"
+                                            Language.KANNADA -> "ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
+                                            Language.MARATHI -> "करू शकले नाही"
+                                            Language.TAMIL -> "செய்ய முடியவில்லை"
+                                            Language.ODIA -> "କରିପାରିଲା ନାହିଁ"
+                                            Language.GUJARATI -> "કરી શક્યું નહીં"
+                                            Language.PUNJABI -> "ਨਹੀਂ ਕਰ ਸਕਿਆ"
+                                            Language.ENGLISH -> "Could Not Perform"
+                                        },
+                                        when (language) {
+                                            Language.TELUGU -> "లక్ష్య మైలురాయిని పూర్తి చేయలేకపోయారు"
+                                            Language.HINDI -> "लक्ष्य मील का पत्थर पूरा नहीं कर सके"
+                                            Language.KANNADA -> "ನಿಗದಿತ ಮೈಲಿಗಲ್ಲನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
+                                            Language.MARATHI -> "ठरलेला टप्पा पूर्ण करता आला नाही"
+                                            Language.TAMIL -> "இலக்கு மைல்கல்லை முடிக்க முடியவில்லை"
+                                            Language.ODIA -> "ନିର୍ଦ୍ଧାରିତ ମାଇଲଖୁଣ୍ଟ ସମ୍ପୂର୍ଣ୍ଣ କରିପାରିଲା ନାହିଁ"
+                                            Language.GUJARATI -> "નક્કી કરેલ સીમાચિહ્ન પૂર્ણ થઈ શક્યું નહીં"
+                                            Language.PUNJABI -> "ਨਿਰਧਾਰਤ ਮੀਲ ਪੱਥਰ ਪੂਰਾ ਨਹੀਂ ਕਰ ਸਕਿਆ"
+                                            Language.ENGLISH -> "Could not accomplish the target milestone"
                                         }
                                     )
                                 ).forEach { (outcome, label, desc) ->
@@ -879,7 +1389,22 @@ fun CameraActivityVerifierDialog(
                                 ) {
                                     Icon(Icons.Default.Check, contentDescription = null, tint = DeepBlack, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("Save to Child Record", color = DeepBlack, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                    Text(
+                                        text = when (language) {
+                                            Language.TELUGU -> "రికార్డులో భద్రపరచండి"
+                                            Language.HINDI -> "रिकॉर्ड में सहेजें"
+                                            Language.KANNADA -> "ದಾಖಲೆಯಲ್ಲಿ ಉಳಿಸಿ"
+                                            Language.MARATHI -> "नोंदीत जतन करा"
+                                            Language.TAMIL -> "பதிவில் சேமிக்கவும்"
+                                            Language.ODIA -> "ରେକର୍ଡରେ ସଞ୍ଚୟ କରନ୍ତୁ"
+                                            Language.GUJARATI -> "રેકોર્ડમાં સાચવો"
+                                            Language.PUNJABI -> "ਰਿਕਾਰਡ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕਰੋ"
+                                            Language.ENGLISH -> "Save to Child Record"
+                                        },
+                                        color = DeepBlack,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 12.sp
+                                    )
                                 }
 
                                 OutlinedButton(
@@ -893,7 +1418,21 @@ fun CameraActivityVerifierDialog(
                                 ) {
                                     Icon(Icons.Default.Refresh, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("Retry", color = Color.White, fontSize = 12.sp)
+                                    Text(
+                                        text = when (language) {
+                                            Language.TELUGU -> "మళ్ళీ"
+                                            Language.HINDI -> "दोहराएं"
+                                            Language.KANNADA -> "ಮರುಪ್ರಯತ್ನ"
+                                            Language.MARATHI -> "पुन्हा"
+                                            Language.TAMIL -> "மீண்டும்"
+                                            Language.ODIA -> "ପୁଣି"
+                                            Language.GUJARATI -> "ફરી"
+                                            Language.PUNJABI -> "ਦੁਬਾਰਾ"
+                                            Language.ENGLISH -> "Retry"
+                                        },
+                                        color = Color.White,
+                                        fontSize = 12.sp
+                                    )
                                 }
                             }
                         }
@@ -913,6 +1452,7 @@ fun CameraActivityVerifierDialog(
 fun RealCameraPreview(
     modifier: Modifier = Modifier,
     hasCameraPermission: Boolean,
+    language: Language = Language.ENGLISH,
     onRequestPermission: () -> Unit,
     onTextureViewCreated: ((TextureView) -> Unit)? = null
 ) {
@@ -935,7 +1475,17 @@ fun RealCameraPreview(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Camera permission required for live activity verification",
+                    text = when (language) {
+                        Language.TELUGU -> "లైవ్ కార్యకలాప ధృవీకరణకు కెమెరా అనుమతి అవసరం"
+                        Language.HINDI -> "लाइव गतिविधि सत्यापन के लिए कैमरा अनुमति आवश्यक है"
+                        Language.KANNADA -> "ಲೈವ್ ಚಟುವಟಿಕೆ ಪರಿಶೀಲನೆಗೆ ಕ್ಯಾಮೆರಾ ಅನುಮತಿ ಅಗತ್ಯವಿದೆ"
+                        Language.MARATHI -> "थेट उपक्रम पडताळणीसाठी कॅमेरा परवानगी आवश्यक आहे"
+                        Language.TAMIL -> "நேரலை செயல்பாடு சரிபார்ப்புக்கு கேமரா அனுமதி தேவை"
+                        Language.ODIA -> "ଲାଇଭ୍ କାର୍ଯ୍ୟକଳାପ ଯାଞ୍ଚ ପାଇଁ କ୍ୟାମେରା ଅନୁମତି ଆବଶ୍ୟକ"
+                        Language.GUJARATI -> "લાઇવ પ્રવૃત્તિ ચકાસણી માટે કેમેરાની પરવાનગી જરૂરી છે"
+                        Language.PUNJABI -> "ਲਾਈਵ ਗਤੀਵਿਧੀ ਤਸਦੀਕ ਲਈ ਕੈਮਰੇ ਦੀ ਇਜਾਜ਼ਤ ਲੋੜੀਂਦੀ ਹੈ"
+                        Language.ENGLISH -> "Camera permission required for live activity verification"
+                    },
                     color = Color.White,
                     fontSize = 11.5.sp,
                     textAlign = TextAlign.Center
@@ -949,7 +1499,21 @@ fun RealCameraPreview(
                     ),
                     shape = RoundedCornerShape(8.dp)
                 ) {
-                    Text("Enable Camera", fontWeight = FontWeight.Bold, fontSize = 11.5.sp)
+                    Text(
+                        text = when (language) {
+                            Language.TELUGU -> "కెమెరా ప్రారంభించండి"
+                            Language.HINDI -> "कैमरा सक्षम करें"
+                            Language.KANNADA -> "ಕ್ಯಾಮೆರಾ ಸಕ್ರಿಯಗೊಳಿಸಿ"
+                            Language.MARATHI -> "कॅमेरा सुरू करा"
+                            Language.TAMIL -> "கேமராவை இயக்கு"
+                            Language.ODIA -> "କ୍ୟାମେରା ସକ୍ଷମ କରନ୍ତୁ"
+                            Language.GUJARATI -> "કેમેરા ચાલુ કરો"
+                            Language.PUNJABI -> "ਕੈਮਰਾ ਚਾਲੂ ਕਰੋ"
+                            Language.ENGLISH -> "Enable Camera"
+                        },
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 11.5.sp
+                    )
                 }
             }
         }

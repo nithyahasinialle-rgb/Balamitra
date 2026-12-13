@@ -16,361 +16,661 @@ object ActivityLocalization {
         return when (activityId) {
             "act_rattle_rhythm" -> when (language) {
                 Language.TELUGU -> LocalizedActivityContent(
-                    title = "కిలకిల శబ్దం & చప్పట్ల లయ (Rattle & Clap Rhythm)",
-                    requiredMaterials = listOf("కిలకిల బొమ్మ / గిలక", "చేతులు"),
-                    steps = listOf(
-                        "పిల్లల ఎడమ మరియు కుడి వైపు గిలకను నెమ్మదిగా ఊపండి",
-                        "పిల్లవాడు తల తిప్పి శబ్దాన్ని గమనిస్తున్నాడో చూడండి",
-                        "చేతులతో చప్పట్లు కొడుతూ పిల్లవాడిని కూడా చప్పట్లు కొట్టమని ప్రోత్సహించండి"
-                    ),
-                    whatToObserve = "పిల్లవాడు శబ్దం వైపు తల తిప్పుతున్నాడా మరియు రెండు చేతులతో చప్పట్లు కొట్టడానికి ప్రయత్నిస్తున్నాడా?",
-                    parentExplanation = "ఈరోజు శబ్దం వినడం, చప్పట్లు కొట్టడం ప్రాక్టీస్ చేశాము. ఇంట్లో కూడా పాట పాడుతూ చప్పట్లు కొట్టించండి."
+                    "కిలకిల శబ్దం & చప్పట్ల లయ",
+                    listOf("గిలక బొమ్మ", "చేతులు"),
+                    listOf("ఎడమ, కుడి వైపులా గిలకను నెమ్మదిగా ఊపండి", "శబ్దం వైపు తల తిప్పుతున్నాడో చూడండి", "చప్పట్లు కొడుతూ పిల్లవాడిని ప్రోత్సహించండి"),
+                    "శబ్దం వైపు తల తిప్పుతున్నాడా మరియు చప్పట్లు కొడుతున్నాడా?",
+                    "ఈరోజు శబ్దం వినడం, చప్పట్లు కొట్టడం సాధన చేశాము. ఇంట్లో పాటలతో చప్పట్లు కొట్టించండి."
                 )
                 Language.HINDI -> LocalizedActivityContent(
-                    title = "झुनझुना और ताली की लय (Rattle & Clap Rhythm)",
-                    requiredMaterials = listOf("झुनझुना", "हाथ"),
-                    steps = listOf(
-                        "बच्चे के बाएं और दाएं ओर झुनझुना धीरे से हिलाएं",
-                        "देखें कि क्या बच्चा आवाज़ की दिशा में सिर घुमाता है",
-                        "ताली बजाते हुए बच्चे को भी ताली बजाने के लिए प्रोत्साहित करें"
-                    ),
-                    whatToObserve = "क्या बच्चा आवाज़ की दिशा में सिर घुमाता है और दोनों हथेलियों से ताली बजाता है?",
-                    parentExplanation = "आज हमने ताली बजाने और आवाज़ सुनने का अभ्यास किया। घर पर भी ताली बजाकर गाने गाएं।"
+                    "झुनझुना और ताली की लय",
+                    listOf("झुनझुना", "हाथ"),
+                    listOf("बच्चे के बाएं-दाएं झुनझुना धीरे हिलाएं", "देखें कि बच्चा आवाज़ की ओर सिर घुमाता है", "ताली बजाते हुए बच्चे को भी प्रेरित करें"),
+                    "क्या बच्चा आवाज़ की दिशा में देखता है और ताली बजाता है?",
+                    "आज ताली और ध्वनि पहचान का अभ्यास किया। घर पर भी गाते हुए ताली बजाएं।"
                 )
-                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedActivityContent(
-                    title = "Rattle & Clap Rhythm",
-                    requiredMaterials = listOf("Rattle", "Hands"),
-                    steps = listOf(
-                        "Shake rattle gently to left and right",
-                        "Observe if child tracks with head and eyes",
-                        "Clap hands together and invite child to clap"
-                    ),
-                    whatToObserve = "Does the child turn head to track the sound and attempt to clap with both palms?",
-                    parentExplanation = "Today we practiced hearing and clapping to sounds. At home, clap your hands while singing to encourage hand coordination."
+                Language.KANNADA -> LocalizedActivityContent(
+                    "ಗಿಲಕಿ ಶಬ್ದ ಮತ್ತು ಚಪ್ಪಾಳೆ ಲಯ",
+                    listOf("ಗಿಲಕಿ ಆಟಿಕೆ", "ಕೈಗಳು"),
+                    listOf("ಎಡ ಮತ್ತು ಬಲಕ್ಕೆ ಗಿಲಕಿಯನ್ನು ನಿಧಾನವಾಗಿ ಅಲ್ಲಾಡಿಸಿ", "ಶಬ್ದದ ಕಡೆ ತಲೆ ತಿರುಗಿಸುತ್ತಾರೆಯೇ ಗಮನಿಸಿ", "ಚಪ್ಪಾಳೆ ತಟ್ಟಿ ಮಗುವನ್ನು ಪ್ರೋತ್ಸಾಹಿಸಿ"),
+                    "ಶಬ್ದದ ಕಡೆ ತಿರುಗಿ ಚಪ್ಪಾಳೆ ತಟ್ಟಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದೆಯೇ?",
+                    "ಇಂದು ಶಬ್ದ ಗ್ರಹಿಕೆ ಮತ್ತು ಚಪ್ಪಾಳೆ ಅಭ್ಯಾಸ ಮಾಡಿದ್ದೇವೆ. ಮನೆಯಲ್ಲಿಯೂ ಹಾಡಿನೊಂದಿಗೆ ಚಪ್ಪಾಳೆ ತಟ್ಟಿಸಿ."
+                )
+                Language.MARATHI -> LocalizedActivityContent(
+                    "खुळखुळा आणि टाळ्यांची लय",
+                    listOf("खुळखुळा", "हात"),
+                    listOf("मुलाच्या डावी-उजवीकडे खुळखुळा हळू हलवा", "आवाजाकडे मान वळवते का ते पहा", "टाळ्या वाजवून मुलाला प्रोत्साहन द्या"),
+                    "मूल आवाजाकडे पाहते व दोन्ही हातांनी टाळ्या वाजवते का?",
+                    "आज आवाज ओळख व टाळ्यांचा सराव केला. घरीही गाणे म्हणत टाळ्या वाजवा."
+                )
+                Language.TAMIL -> LocalizedActivityContent(
+                    "கிலுகிலுப்பை & கைதட்டல் தாளம்",
+                    listOf("கிலுகிலுப்பை", "கைகள்"),
+                    listOf("இடது மற்றும் வலது புறம் மெதுவாக ஆட்டவும்", "ஒலி வரும் திசையில் தலை திரும்புகிறதா எனப் பார்க்கவும்", "கைதட்டி குழந்தையையும் தட்ட ஊக்குவிக்கவும்"),
+                    "ஒலி திசையில் திரும்பி இரு கைகளாலும் தட்ட முயல்கிறதா?",
+                    "இன்று ஒலி கேட்டல் மற்றும் கைதட்டல் பயிற்சி செய்தோம். வீட்டில் பாடலுடன் கைதட்டவும்."
+                )
+                Language.ODIA -> LocalizedActivityContent(
+                    "ଝୁମକା ଶବ୍ଦ ଓ ତାଳି ତାଳ",
+                    listOf("ଝୁମକା ଖେଳଣା", "ହାତ"),
+                    listOf("ବାମ ଓ ଡାହାଣ ପଟେ ଧୀରେ ଝୁମକା ହଲାନ୍ତୁ", "ଶବ୍ଦ ଆଡ଼କୁ ମୁଣ୍ଡ ବୁଲାଉଛି କି ଦେଖନ୍ତୁ", "ତାଳି ମାରି ଶିଶୁକୁ ଉତ୍ସାହିତ କରନ୍ତୁ"),
+                    "ଶବ୍ଦ ଦିଗକୁ ଚାହିଁ ତାଳି ମାରିବାକୁ ଚେଷ୍ଟା କରୁଛି କି?",
+                    "ଆଜି ଶବ୍ଦ ଶୁଣିବା ଓ ତାଳି ଅଭ୍ୟାସ କରାଯାଇଛି। ଘରେ ଗୀତ ସହ ତାଳି ମାରନ୍ତୁ।"
+                )
+                Language.GUJARATI -> LocalizedActivityContent(
+                    "ઘૂઘરો અને તાળીની લય",
+                    listOf("ઘૂઘરો", "હાથ"),
+                    listOf("બાળકની ડાબે-જમણે ઘૂઘરો ધીમે હલાવો", "અવાજ તરફ માથું ફેરવે છે તે જુઓ", "તાળી પાડીને બાળકને પણ તાળી પાડવા કહો"),
+                    "શું બાળક અવાજ તરફ જુએ છે અને તાળી પાડે છે?",
+                    "આજે અવાજ સાંભળવા અને તાળીની પ્રેક્ટિસ કરી. ઘરે ગીત સાથે તાળી પડાવી શકો."
+                )
+                Language.PUNJABI -> LocalizedActivityContent(
+                    "ਛਣਕਣਾ ਅਤੇ ਤਾੜੀ ਦੀ ਲੈਅ",
+                    listOf("ਛਣਕਣਾ", "ਹੱਥ"),
+                    listOf("ਬੱਚੇ ਦੇ ਖੱਬੇ-ਸੱਜੇ ਛਣਕਣਾ ਹੌਲੀ-ਹੌਲੀ ਹਿਲਾਓ", "ਦੇਖੋ ਕਿ ਆਵਾਜ਼ ਵੱਲ ਸਿਰ ਘੁੰਮਾਉਂਦਾ ਹੈ", "ਤਾੜੀ ਮਾਰ ਕੇ ਬੱਚੇ ਨੂੰ ਵੀ ਤਾੜੀ ਮਾਰਨ ਲਈ ਕਹੋ"),
+                    "ਕੀ ਬੱਚਾ ਆਵਾਜ਼ ਵੱਲ ਦੇਖ ਕੇ ਦੋਵਾਂ ਹੱਥਾਂ ਨਾਲ ਤਾੜੀ ਮਾਰਦਾ ਹੈ?",
+                    "ਅੱਜ ਆਵਾਜ਼ ਸੁਣਨ ਅਤੇ ਤਾੜੀ ਮਾਰਨ ਦਾ ਅਭਿਆਸ ਕੀਤਾ। ਘਰ ਵਿੱਚ ਵੀ ਗਾ ਕੇ ਤਾੜੀ ਮਾਰੋ।"
+                )
+                Language.ENGLISH -> LocalizedActivityContent(
+                    "Rattle & Clap Rhythm",
+                    listOf("Rattle", "Hands"),
+                    listOf("Shake rattle gently to left and right", "Observe if child tracks with head and eyes", "Clap hands together and invite child to clap"),
+                    "Does the child turn head to track the sound and attempt to clap with both palms?",
+                    "Today we practiced hearing and clapping to sounds. At home, clap your hands while singing to encourage hand coordination."
                 )
             }
 
             "act_roll_soft_ball" -> when (language) {
                 Language.TELUGU -> LocalizedActivityContent(
-                    title = "మెత్తటి బంతి దొర్లించే ఆట (Gentle Rolling Ball)",
-                    requiredMaterials = listOf("మెత్తటి గుడ్డ బంతి లేదా స్పాంజ్ బంతి"),
-                    steps = listOf(
-                        "చాపపై పిల్లవాడికి ఎదురుగా కూర్చోండి",
-                        "బంతిని పిల్లవాడి చేతుల వైపు నెమ్మదిగా దొర్లించండి",
-                        "పిల్లవాడిని బంతిని తిరిగి ముందుకు తోయమని చెప్పండి"
-                    ),
-                    whatToObserve = "పిల్లవాడు చేతులతో బంతిని ఆపి మళ్లీ ముందుకు నెట్టగలుగుతున్నాడా?",
-                    parentExplanation = "బంతిని దొర్లించడం వల్ల బ్యాలెన్స్ మరియు చేతుల బలం పెరుగుతుంది. ఇంట్లో కూడా మెత్తటి వస్తువులతో ఈ ఆట ఆడించండి."
+                    "మెత్తటి బంతి దొర్లించే ఆట",
+                    listOf("మెత్తటి గుడ్డ బంతి"),
+                    listOf("చాపపై ఎదురుగా కూర్చోండి", "బంతిని నెమ్మదిగా పిల్లవాడి వైపు దొర్లించండి", "తిరిగి బంతిని మీ వైపు తోయమని ప్రోత్సహించండి"),
+                    "రెండు చేతులతో బంతిని ఆపి తిరిగి తోయగలుగుతున్నాడా?",
+                    "బంతి దొర్లించడం వల్ల చేతుల బలం, సమతుల్యత పెరుగుతాయి."
                 )
                 Language.HINDI -> LocalizedActivityContent(
-                    title = "नरम गेंद लुढ़काने का खेल (Gentle Rolling Ball)",
-                    requiredMaterials = listOf("नरम कपड़े की गेंद"),
-                    steps = listOf(
-                        "चटाई पर बच्चे के सामने बैठें",
-                        "गेंद को धीरे से बच्चे के हाथों की ओर लुढ़काएं",
-                        "बच्चे को गेंद वापस धकेलने के लिए कहें"
-                    ),
-                    whatToObserve = "क्या बच्चा दोनों हाथों से गेंद रोककर आगे धकेल पाता है?",
-                    parentExplanation = "गेंद लुढ़काने से बच्चे का संतुलन और हाथों की ताकत बढ़ती है।"
+                    "मुलायम गेंद लुढ़काने का खेल",
+                    listOf("कपड़े की मुलायम गेंद"),
+                    listOf("चटाई पर बच्चे के सामने बैठें", "गेंद धीरे से बच्चे के हाथों की ओर लुढ़काएं", "बच्चे को गेंद वापस धकेलने को कहें"),
+                    "क्या बच्चा दोनों हाथों से गेंद रोककर आगे धकेल पाता है?",
+                    "गेंद लुढ़काने से बच्चे का संतुलन और हाथों की ताकत बढ़ती है।"
                 )
-                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedActivityContent(
-                    title = "Gentle Rolling Ball",
-                    requiredMaterials = listOf("Soft cloth ball"),
-                    steps = listOf(
-                        "Sit on mat opposite to child",
-                        "Roll ball gently toward child's hands",
-                        "Encourage child to push or roll it back"
-                    ),
-                    whatToObserve = "Can the child stop the rolling ball with hands and push it back forward?",
-                    parentExplanation = "Rolling a ball develops balance and arm strength. Practice rolling soft toys at home."
+                Language.KANNADA -> LocalizedActivityContent(
+                    "ಮೃದು ಚೆಂಡು ಉರುಳಿಸುವ ಆಟ",
+                    listOf("ಮೃದು ಬಟ್ಟೆ ಚೆಂಡು"),
+                    listOf("ಚಾಪೆಯ ಮೇಲೆ ಎದುರಾಗಿ ಕುಳಿತುಕೊಳ್ಳಿ", "ಚೆಂಡನ್ನು ನಿಧಾನವಾಗಿ ಮಗುವಿನತ್ತ ಉರುಳಿಸಿ", "ಮಗುವು ಚೆಂಡನ್ನು ವಾಪಸ್ ತಳ್ಳಲು ಪ್ರೋತ್ಸಾಹಿಸಿ"),
+                    "ಎರಡು ಕೈಗಳಿಂದ ಚೆಂಡನ್ನು ತಡೆದು ವಾಪಸ್ ಉರುಳಿಸಬಲ್ಲುದೇ?",
+                    "ಚೆಂಡು ಉರುಳಿಸುವುದರಿಂದ ಸಮತೋಲನ ಮತ್ತು ಕೈಗಳ ಶಕ್ತಿ ಹೆಚ್ಚುತ್ತದೆ."
+                )
+                Language.MARATHI -> LocalizedActivityContent(
+                    "मऊ चेंडू घरंगळण्याचा खेळ",
+                    listOf("मऊ कापडी चेंडू"),
+                    listOf("चटईवर मुलासमोर बसा", "चेंडू हळुवार मुलाच्या हाताकडे घरंगळवा", "चेंडू परत ढकलण्यास प्रोत्साहन द्या"),
+                    "मूल दोन्ही हातांनी चेंडू अडवून परत ढकलू शकते का?",
+                    "चेंडू खेळल्याने संतुलन आणि हातांची ताकद वाढते."
+                )
+                Language.TAMIL -> LocalizedActivityContent(
+                    "மென் பந்து உருட்டும் விளையாட்டு",
+                    listOf("மென்மையான துணிப் பந்து"),
+                    listOf("பாயில் குழந்தைக்கு எதிரே அமரவும்", "பந்தை மெதுவாகக் குழந்தையை நோக்கி உருட்டவும்", "பந்தைத் திருப்பி உருட்ட ஊக்குவிக்கவும்"),
+                    "இரு கைகளாலும் பந்தைத் தடுத்துத் திருப்பித் தள்ள முடிகிறதா?",
+                    "பந்து உருட்டுவதால் உடல் சமநிலையும் கை வலிமையும் வளரும்."
+                )
+                Language.ODIA -> LocalizedActivityContent(
+                    "ନରମ ବଲ୍ ଗଡ଼ାଇବା ଖେଳ",
+                    listOf("ନରମ କପଡ଼ା ବଲ୍"),
+                    listOf("ମସିଣାରେ ଶିଶୁ ସାମ୍ନାରେ ବସନ୍ତୁ", "ଧୀରେ ବଲ୍‌ଟିକୁ ଶିଶୁ ହାତ ଆଡ଼କୁ ଗଡ଼ାନ୍ତୁ", "ଫେରାଇ ଠେଲିବାକୁ ଉତ୍ସାହିତ କରନ୍ତୁ"),
+                    "ଦୁଇ ହାତରେ ବଲ୍ ଅଟକାଇ ଫେରାଇ ପାରୁଛି କି?",
+                    "ବଲ୍ ଗଡ଼ାଇବା ଦ୍ୱାରା ସନ୍ତୁଳନ ଓ ହାତର ଶକ୍ତି ବଢ଼େ।"
+                )
+                Language.GUJARATI -> LocalizedActivityContent(
+                    "નરમ દડો ગબડાવવાની રમત",
+                    listOf("કપડાનો નરમ દડો"),
+                    listOf("ચાદરી પર બાળકની સામે બેસો", "દડાને ધીમેથી બાળકના હાથ તરફ ગબડાવો", "દડો પાછો ધકેલવા પ્રોત્સાહિત કરો"),
+                    "શું બાળક બંને હાથે દડો રોકીને પાછો ધકેલી શકે છે?",
+                    "દડો ગબડાવવાથી સંતુલન અને હાથની શક્તિ વધે છે."
+                )
+                Language.PUNJABI -> LocalizedActivityContent(
+                    "ਨਰਮ ਗੇਂਦ ਰੋਲਣ ਦੀ ਖੇਡ",
+                    listOf("ਕੱਪੜੇ ਦੀ ਨਰਮ ਗੇਂਦ"),
+                    listOf("ਚਟਾਈ 'ਤੇ ਬੱਚੇ ਦੇ ਸਾਹਮਣੇ ਬੈਠੋ", "ਗੇਂਦ ਹੌਲੀ-ਹੌਲੀ ਬੱਚੇ ਵੱਲ ਰੋਲੋ", "ਬੱਚੇ ਨੂੰ ਗੇਂਦ ਵਾਪਸ ਧੱਕਣ ਲਈ ਕਹੋ"),
+                    "ਕੀ ਬੱਚਾ ਦੋਵਾਂ ਹੱਥਾਂ ਨਾਲ ਗੇਂਦ ਰੋਕ ਕੇ ਵਾਪਸ ਭੇਜ ਸਕਦਾ ਹੈ?",
+                    "ਗੇਂਦ ਰੋਲਣ ਨਾਲ ਸੰਤੁਲਨ ਅਤੇ ਬਾਹਾਂ ਦੀ ਤਾਕਤ ਵਧਦੀ ਹੈ।"
+                )
+                Language.ENGLISH -> LocalizedActivityContent(
+                    "Gentle Rolling Ball",
+                    listOf("Soft cloth ball"),
+                    listOf("Sit on mat opposite to child", "Roll ball gently toward child's hands", "Encourage child to push or roll it back"),
+                    "Can the child stop the rolling ball with hands and push it back forward?",
+                    "Rolling a ball develops balance and arm strength. Practice rolling soft toys at home."
                 )
             }
 
             "act_color_cups" -> when (language) {
                 Language.TELUGU -> LocalizedActivityContent(
-                    title = "రంగుల కప్పుల ఆట (Colour Cup Challenge)",
-                    requiredMaterials = listOf("ప్లాస్టిక్ కప్పులు", "సీసా మూతలు"),
-                    steps = listOf(
-                        "చాపపై ఒక ఎరుపు కప్పు, ఒక నీలం కప్పు ఉంచండి",
-                        "పిల్లవాడిని అడగండి: 'ఎరుపు కప్పులో రెండు మూతలు వేసి, తరువాత నీలం కప్పును నా దగ్గరకు తీసుకురా'",
-                        "చిరునవ్వు చిందిస్తూ, రెండు పనులను క్రమంలో పూర్తి చేశాడో లేదో గమనించండి"
-                    ),
-                    whatToObserve = "పిల్లవాడు రెండు పనుల సూచనలను గుర్తుంచుకుని పూర్తి చేయగలిగాడా?",
-                    parentExplanation = "ఈరోజు $childName 5 నిమిషాల కప్పుల ఆట ఆడారు. రెండు పనులను క్రమంగా చేయడం నేర్చుకున్నారు. ఇంట్లో: 'స్పూన్ తీసి ప్లేటులో పెట్టు' అని చెప్పి ప్రాక్టీస్ చేయించండి."
+                    "రంగుల కప్పుల ఆట",
+                    listOf("కప్పులు", "సీసా మూతలు"),
+                    listOf("చాపపై ఎరుపు, నీలం కప్పులు ఉంచండి", "'ఎరుపు కప్పులో రెండు మూతలు వేసి, నీలం కప్పు తీసుకురా' అని చెప్పండి", "రెండు పనులను క్రమంగా చేశాడో చూడండి"),
+                    "పిల్లవాడు రెండు వరుస సూచనలను గుర్తుంచుకుని చేయగలిగాడా?",
+                    "ఈరోజు $childName రెండు పనుల కప్పుల ఆట ఆడారు. ఇంట్లో 'స్పూన్ తీసి ప్లేటులో పెట్టు' అని ప్రాక్టీస్ చేయించండి."
                 )
                 Language.HINDI -> LocalizedActivityContent(
-                    title = "रंग-बिरंगे कप चुनौती (Colour Cup Challenge)",
-                    requiredMaterials = listOf("प्लास्टिक कप", "बोतल के ढक्कन"),
-                    steps = listOf(
-                        "चटाई पर एक लाल और एक नीला कप रखें",
-                        "बच्चे से कहें: 'लाल कप में दो ढक्कन रखो, फिर नीला कप मेरे पास लाओ'",
-                        "मुस्कुराते हुए देखें कि क्या दोनों निर्देश क्रम से पूरे किए गए"
-                    ),
-                    whatToObserve = "क्या बच्चा दो निर्देशों को याद रखकर क्रम से पूरा कर पा रहा है?",
-                    parentExplanation = "आज $childName ने 5 मिनट का कप खेल खेला। घर पर कहें: 'चम्मच उठाओ और थाली में रखो'।"
+                    "रंग-बिरंगे कप चुनौती",
+                    listOf("कप", "बोतल के ढक्कन"),
+                    listOf("चटाई पर लाल और नीला कप रखें", "कहें: 'लाल कप में दो ढक्कन रखो, फिर नीला कप मेरे पास लाओ'", "देखें कि क्या दोनों निर्देश क्रम से पूरे हुए"),
+                    "क्या बच्चा दो निर्देशों को याद रखकर क्रम से पूरा कर पाया?",
+                    "आज $childName ने 5 मिनट का कप खेल खेला। घर पर कहें: 'चम्मच उठाओ और थाली में रखो'।"
                 )
-                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedActivityContent(
-                    title = "Colour Cup Challenge",
-                    requiredMaterials = listOf("Cups", "Bottle caps"),
-                    steps = listOf(
-                        "Place a red cup and a blue cup on the mat",
-                        "Ask the child: 'Put two caps in the red cup, then bring the blue cup to me'",
-                        "Smile and observe if both steps are done in order without repeating"
-                    ),
-                    whatToObserve = "Can the child hold two sequential instructions in memory and execute them with physical objects?",
-                    parentExplanation = "Today $childName played a 5-minute cup game where he practiced following two small actions in order. You can ask him at home: 'Pick up your spoon and put it on the plate'."
+                Language.KANNADA -> LocalizedActivityContent(
+                    "ಬಣ್ಣದ ಕಪ್ ಸವಾಲು",
+                    listOf("ಕಪ್‌ಗಳು", "ಬಾಟಲಿ ಮುಚ್ಚಳಗಳು"),
+                    listOf("ಚಾಪೆಯ ಮೇಲೆ ಕೆಂಪು ಮತ್ತು ನೀಲಿ ಕಪ್ ಇಡಿ", "'ಕೆಂಪು ಕಪ್‌ನಲ್ಲಿ ಎರಡು ಮುಚ್ಚಳ ಹಾಕಿ, ನೀಲಿ ಕಪ್ ತಂದುಕೊಡು' ಎಂದು ಕೇಳಿ", "ಎರಡೂ ಸೂಚನೆಗಳನ್ನು ಕ್ರಮವಾಗಿ ಮಾಡುತ್ತಾರೆಯೇ ನೋಡಿ"),
+                    "ಎರಡು ಹಂತದ ಸೂಚನೆಗಳನ್ನು ನೆನಪಿನಲ್ಲಿಟ್ಟುಕೊಂಡು ಮಾಡಬಲ್ಲುದೇ?",
+                    "ಇಂದು $childName ಕಪ್ ಆಟ ಆಡಿದ್ದಾರೆ. ಮನೆಯಲ್ಲಿ 'ಚಮಚ ಎತ್ತಿ ತಟ್ಟೆಯಲ್ಲಿ ಇಡು' ಎಂದು ಅಭ್ಯಾಸ ಮಾಡಿಸಿ."
+                )
+                Language.MARATHI -> LocalizedActivityContent(
+                    "रंगीत कप आव्हान",
+                    listOf("कप", "बाटलीची झाकणे"),
+                    listOf("चटईवर लाल व निळा कप ठेवा", "सांगा: 'लाल कपात दोन झाकणे टाक आणि निळा कप मला दे'", "दोन्ही कृती क्रमाने करतो का पहा"),
+                    "मूल दोन क्रमवार सूचना लक्षात ठेवून पूर्ण करू शकते का?",
+                    "आज $childName ने कपांचा खेळ खेळला. घरी सांगा: 'चमचा उचल आणि ताटात ठेव'."
+                )
+                Language.TAMIL -> LocalizedActivityContent(
+                    "வண்ணக் கோப்பை சவால்",
+                    listOf("கோப்பைகள்", "பாட்டில் மூடிகள்"),
+                    listOf("பாயில் சிவப்பு மற்றும் நீலக் கோப்பையை வைக்கவும்", "'சிவப்புக் கோப்பையில் இரண்டு மூடி போட்டு, நீலக் கோப்பையை எடுத்து வா' எனக் கூறவும்", "இரு செயல்களையும் வரிசையாகச் செய்கிறாரா எனப் பார்க்கவும்"),
+                    "குழந்தை இரண்டு தொடர் கட்டளைகளை நினைவில் வைத்துச் செய்ததா?",
+                    "இன்று $childName கோப்பை விளையாட்டு விளையாடினார். வீட்டில்: 'கரண்டியை எடுத்து தட்டில் வை' எனக் கூறுங்கள்."
+                )
+                Language.ODIA -> LocalizedActivityContent(
+                    "ରଙ୍ଗୀନ୍ କପ୍ ଖେଳ",
+                    listOf("କପ୍", "ବୋତଲ ଢାଙ୍କୁଣୀ"),
+                    listOf("ମସିଣାରେ ନାଲି ଓ ନୀଳ କପ୍ ରଖନ୍ତୁ", "କୁହନ୍ତୁ: 'ନାଲି କପ୍‌ରେ ଦୁଇଟି ଢାଙ୍କୁଣୀ ରଖି ନୀଳ କପ୍ ମୋତେ ଦିଅ'", "ଦୁଇଟି ନିର୍ଦ୍ଦେଶ କ୍ରମରେ କରୁଛି କି ଦେଖନ୍ତୁ"),
+                    "ଦୁଇଟି କ୍ରମିକ ନିର୍ଦ୍ଦେଶ ମନେରଖି ପୂରଣ କରିପାରୁଛି କି?",
+                    "ଆଜି $childName କପ୍ ଖେଳ ଖେଳିଛନ୍ତି। ଘରେ କୁହନ୍ତୁ: 'ଚାମଚ ଉଠାଇ ଥାଳିରେ ରଖ'।"
+                )
+                Language.GUJARATI -> LocalizedActivityContent(
+                    "રંગીન કપ પડકાર",
+                    listOf("કપ", "બોટલના ઢાંકણા"),
+                    listOf("ચાદરી પર લાલ અને ભૂરો કપ મૂકો", "કહો: 'લાલ કપમાં બે ઢાંકણા મૂકી, ભૂરો કપ મારી પાસે લાવ'", "બંને સૂચના ક્રમમાં પૂરી કરે છે તે જુઓ"),
+                    "શું બાળક બે ક્રમિક સૂચનાઓ યાદ રાખીને કરી શકે છે?",
+                    "આજે $childName એ કપની રમત રમી. ઘરે કહો: 'ચમચી ઉપાડી થાળીમાં મૂક'."
+                )
+                Language.PUNJABI -> LocalizedActivityContent(
+                    "ਰੰਗਦਾਰ ਕੱਪ ਚੁਣੌਤੀ",
+                    listOf("ਕੱਪ", "ਬੋਤਲ ਦੇ ਢੱਕਣ"),
+                    listOf("ਚਟਾਈ 'ਤੇ ਲਾਲ ਅਤੇ ਨੀਲਾ ਕੱਪ ਰੱਖੋ", "ਕਹੋ: 'ਲਾਲ ਕੱਪ ਵਿੱਚ ਦੋ ਢੱਕਣ ਪਾਓ, ਫਿਰ ਨੀਲਾ ਕੱਪ ਲਿਆਓ'", "ਦੇਖੋ ਕਿ ਦੋਵੇਂ ਕੰਮ ਕ੍ਰਮ ਵਿੱਚ ਹੁੰਦੇ ਹਨ ਜਾਂ ਨਹੀਂ"),
+                    "ਕੀ ਬੱਚਾ ਦੋ ਲਗਾਤਾਰ ਹਦਾਇਤਾਂ ਯਾਦ ਰੱਖ ਕੇ ਪੂਰੀਆਂ ਕਰ ਸਕਦਾ ਹੈ?",
+                    "ਅੱਜ $childName ਨੇ ਕੱਪ ਵਾਲੀ ਖੇਡ ਖੇਡੀ। ਘਰ ਕਹੋ: 'ਚਮਚਾ ਚੁੱਕ ਕੇ ਥਾਲੀ ਵਿੱਚ ਰੱਖੋ'।"
+                )
+                Language.ENGLISH -> LocalizedActivityContent(
+                    "Colour Cup Challenge",
+                    listOf("Cups", "Bottle caps"),
+                    listOf("Place a red cup and a blue cup on the mat", "Ask the child: 'Put two caps in the red cup, then bring the blue cup to me'", "Smile and observe if both steps are done in order without repeating"),
+                    "Can the child hold two sequential instructions in memory and execute them with physical objects?",
+                    "Today $childName played a 5-minute cup game where they practiced following two small actions in order. Ask at home: 'Pick up your spoon and put it on the plate'."
                 )
             }
 
             "act_object_sorting" -> when (language) {
                 Language.TELUGU -> LocalizedActivityContent(
-                    title = "పెద్ద & చిన్న ఆకుల వర్గీకరణ (Big & Small Leaf Matching)",
-                    requiredMaterials = listOf("ఆకులు", "కాగితం"),
-                    steps = listOf(
-                        "3 పెద్ద ఆకులు, 3 చిన్న ఆకులు సేకరించండి",
-                        "కాగితంపై రెండు వృత్తాలు (ఒకటి పెద్దది, ఒకటి చిన్నది) గీయండి",
-                        "ఆకులను సరైన వృత్తంలో వేరు చేసి పెట్టమని పిల్లవాడిని అడగండి"
-                    ),
-                    whatToObserve = "పరిమాణ భేదాన్ని గుర్తించి సొంతంగా వేరు చేయగలిగాడా?",
-                    parentExplanation = "ఈరోజు పెద్ద మరియు చిన్న ఆకులను వేరు చేయడం ప్రాక్టీస్ చేశాము. ఇంట్లో పెద్ద ఉల్లిపాయలు, చిన్న ఉల్లిపాయలు వేరు చేయించండి."
+                    "పెద్ద & చిన్న ఆకుల వర్గీకరణ",
+                    listOf("ఆకులు", "కాగితం"),
+                    listOf("3 పెద్ద ఆకులు, 3 చిన్న ఆకులు సేకరించండి", "కాగితంపై పెద్ద, చిన్న వృత్తాలు గీయండి", "ఆకులను సరైన వృత్తంలో పెట్టమనండి"),
+                    "పరిమాణ భేదాన్ని గుర్తించి స్వయంగా వేరు చేయగలిగాడా?",
+                    "ఇంట్లో పెద్ద మరియు చిన్న ఉల్లిపాయలు లేదా చెంచాలను వేరు చేయమని అడగండి."
                 )
                 Language.HINDI -> LocalizedActivityContent(
-                    title = "पत्तियों की पहचान और छंटाई (Big & Small Leaf Matching)",
-                    requiredMaterials = listOf("पत्तियां", "कागज"),
-                    steps = listOf(
-                        "3 बड़ी और 3 छोटी पत्तियां इकट्ठा करें",
-                        "कागज पर दो घेरे (बड़ा और छोटा) बनाएं",
-                        "बच्चे से पत्तियों को सही घेरे में रखने को कहें"
-                    ),
-                    whatToObserve = "क्या बच्चा आकार पहचानकर अलग कर पाता है?",
-                    parentExplanation = "आज हमने बड़े और छोटे पत्तों को अलग करना सीखा। घर पर भी बड़े और छोटे चम्मच अलग करवाएं।"
+                    "बड़े व छोटे पत्तों की छंटाई",
+                    listOf("पत्तियां", "कागज"),
+                    listOf("3 बड़ी और 3 छोटी पत्तियां लें", "कागज पर बड़ा और छोटा घेरा बनाएं", "बच्चे से पत्तियों को सही घेरे में रखने को कहें"),
+                    "क्या बच्चा आकार पहचानकर अलग कर पाता है?",
+                    "घर पर भी बड़े और छोटे चम्मच अलग करवाएं।"
                 )
-                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedActivityContent(
-                    title = "Big & Small Leaf Matching",
-                    requiredMaterials = listOf("Leaves", "Paper"),
-                    steps = listOf(
-                        "Collect 3 large leaves and 3 small leaves",
-                        "Draw two circles on paper (one big, one small)",
-                        "Ask child to sort the leaves into their matching circle"
-                    ),
-                    whatToObserve = "Does the child differentiate relative size and sort independently?",
-                    parentExplanation = "Today we practiced sorting leaves by size. At home, ask the child to help separate big and small onions or spoons."
+                Language.KANNADA -> LocalizedActivityContent(
+                    "ದೊಡ್ಡ ಮತ್ತು ಚಿಕ್ಕ ಎಲೆಗಳ ವಿಂಗಡಣೆ",
+                    listOf("ಎಲೆಗಳು", "ಕಾಗದ"),
+                    listOf("3 ದೊಡ್ಡ ಮತ್ತು 3 ಚಿಕ್ಕ ಎಲೆಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ", "ಕಾಗದದಲ್ಲಿ ದೊಡ್ಡ ಮತ್ತು ಚಿಕ್ಕ ವೃತ್ತ ಬರೆಯಿರಿ", "ಎಲೆಗಳನ್ನು ಸರಿಯಾದ ವೃತ್ತಕ್ಕೆ ಹಾಕಲು ಹೇಳಿ"),
+                    "ಗಾತ್ರದ ವ್ಯತ್ಯಾಸ ಗುರುತಿಸಿ ಸ್ವತಂತ್ರವಾಗಿ ಬೇರ್ಪಡಿಸುತ್ತದೆಯೇ?",
+                    "ಮನೆಯಲ್ಲಿ ದೊಡ್ಡ ಮತ್ತು ಚಿಕ್ಕ ಚಮಚಗಳನ್ನು ಬೇರ್ಪಡಿಸಲು ಹೇಳಿ."
+                )
+                Language.MARATHI -> LocalizedActivityContent(
+                    "मोठी व छोटी पाने वर्गीकरण",
+                    listOf("पाने", "कागद"),
+                    listOf("3 मोठी व 3 छोटी पाने गोळा करा", "कागदावर मोठे व लहान वर्तुळ काढा", "पाने योग्य वर्तुळात ठेवायला सांगा"),
+                    "आकारातील फरक ओळखून स्वतः वेगळे करता येते का?",
+                    "घरी मोठे व लहान चमचे वेगळे करायला सांगा."
+                )
+                Language.TAMIL -> LocalizedActivityContent(
+                    "பெரிய & சிறிய இலை பிரித்தல்",
+                    listOf("இலைகள்", "காகிதம்"),
+                    listOf("3 பெரிய, 3 சிறிய இலைகளை சேகரிக்கவும்", "காகிதத்தில் பெரிய, சிறிய வட்டம் வரையவும்", "இலைகளைப் பொருத்தமான வட்டத்தில் வைக்கச் சொல்லவும்"),
+                    "அளவு வேறுபாட்டை உணர்ந்து தானாகப் பிரிக்கிறதா?",
+                    "வீட்டில் பெரிய மற்றும் சிறிய கரண்டிகளைப் பிரிக்க உதவக் கேளுங்கள்."
+                )
+                Language.ODIA -> LocalizedActivityContent(
+                    "ବଡ଼ ଓ ଛୋଟ ପତ୍ର ବାଛିବା ଖେଳ",
+                    listOf("ପତ୍ର", "କାଗଜ"),
+                    listOf("୩ଟି ବଡ଼ ଓ ୩ଟି ଛୋଟ ପତ୍ର ସଂଗ୍ରହ କରନ୍ତୁ", "କାଗଜରେ ବଡ଼ ଓ ଛୋଟ ଗୋଲ ଆଙ୍କନ୍ତୁ", "ପତ୍ରକୁ ସଠିକ୍ ଗୋଲରେ ରଖିବାକୁ କୁହନ୍ତୁ"),
+                    "ଆକାରର ପାର୍ଥକ୍ୟ ବୁଝି ଅଲଗା କରିପାରୁଛି କି?",
+                    "ଘରେ ବଡ଼ ଓ ଛୋଟ ଚାମଚ ଅଲଗା କରିବାକୁ କୁହନ୍ତୁ।"
+                )
+                Language.GUJARATI -> LocalizedActivityContent(
+                    "નાના-મોટા પાંદડાની છંટણી",
+                    listOf("પાંદડા", "કાગળ"),
+                    listOf("3 મોટા અને 3 નાના પાંદડા લો", "કાગળ પર મોટું અને નાનું વર્તુળ દોરો", "પાંદડા યોગ્ય વર્તુળમાં મૂકવા કહો"),
+                    "શું બાળક કદ ઓળખીને અલગ કરી શકે છે?",
+                    "ઘરે મોટી અને નાની ચમચી અલગ કરવા કહો."
+                )
+                Language.PUNJABI -> LocalizedActivityContent(
+                    "ਵੱਡੇ ਤੇ ਛੋਟੇ ਪੱਤਿਆਂ ਦੀ ਛਾਂਟੀ",
+                    listOf("ਪੱਤੇ", "ਕਾਗਜ਼"),
+                    listOf("3 ਵੱਡੇ ਅਤੇ 3 ਛੋਟੇ ਪੱਤੇ ਇਕੱਠੇ ਕਰੋ", "ਕਾਗਜ਼ 'ਤੇ ਵੱਡਾ ਤੇ ਛੋਟਾ ਚੱਕਰ ਬਣਾਓ", "ਪੱਤਿਆਂ ਨੂੰ ਸਹੀ ਚੱਕਰ ਵਿੱਚ ਰੱਖਣ ਲਈ ਕਹੋ"),
+                    "ਕੀ ਬੱਚਾ ਆਕਾਰ ਪਛਾਣ ਕੇ ਖੁਦ ਵੱਖ ਕਰ ਸਕਦਾ ਹੈ?",
+                    "ਘਰ ਵਿੱਚ ਵੱਡੇ ਤੇ ਛੋਟੇ ਚਮਚੇ ਵੱਖ ਕਰਨ ਲਈ ਕਹੋ।"
+                )
+                Language.ENGLISH -> LocalizedActivityContent(
+                    "Big & Small Leaf Matching",
+                    listOf("Leaves", "Paper"),
+                    listOf("Collect 3 large leaves and 3 small leaves", "Draw two circles on paper (one big, one small)", "Ask child to sort the leaves into their matching circle"),
+                    "Does the child differentiate relative size and sort independently?",
+                    "Today we practiced sorting leaves by size. At home, ask the child to help separate big and small spoons."
                 )
             }
 
             "act_animal_sounds" -> when (language) {
                 Language.TELUGU -> LocalizedActivityContent(
-                    title = "జంతువుల శబ్దాల ఆట (Animal Sound Safari)",
-                    requiredMaterials = listOf("జంతువుల బొమ్మలు లేదా చిత్రాలు"),
-                    steps = listOf(
-                        "ఆవు శబ్దం ('అంబా') చేస్తూ పిల్లవాడికి చూపించండి",
-                        "'కుక్క ఎలా మొరుగుతుంది?' అని అడగండి",
-                        "పిల్లవాడు పలికే ప్రతి శబ్దాన్ని మెచ్చుకోండి"
-                    ),
-                    whatToObserve = "పిల్లవాడు శబ్దాలను అనుకరిస్తూ జంతువులతో కనెక్ట్ చేయగలుగుతున్నాడా?",
-                    parentExplanation = "జంతువుల శబ్దాలు పలకడం వల్ల పిల్లల భాషా పరిజ్ఞానం పెరుగుతుంది. ఇంట్లో ఆవు, పిల్లి శబ్దాలు పలికించండి."
+                    "జంతువుల శబ్దాల ఆట",
+                    listOf("జంతువుల చిత్ర కార్డులు"),
+                    listOf("ఆవు శబ్దం ('అంబా') చేయండి", "'కుక్క ఎలా మొరుగుతుంది?' అని అడగండి", "ప్రతి శబ్దాన్ని ప్రోత్సహించండి"),
+                    "జంతువుల శబ్దాలను అనుకరిస్తున్నాడా?",
+                    "జంతువుల శబ్దాలు పలకడం వల్ల మాటలు, వినికిడి నైపుణ్యం పెరుగుతాయి."
                 )
                 Language.HINDI -> LocalizedActivityContent(
-                    title = "जानवरों की आवाज़ें (Animal Sound Safari)",
-                    requiredMaterials = listOf("जानवरों के चित्र"),
-                    steps = listOf(
-                        "गाय की आवाज़ ('अंबा') निकालें",
-                        "पूछें: 'कुत्ता कैसे भौंकता है?'",
-                        "हर आवाज़ पर बच्चे की प्रशंसा करें"
-                    ),
-                    whatToObserve = "क्या बच्चा आवाज़ों की नकल कर पाता है?",
-                    parentExplanation = "जानवरों की आवाज़ें निकालने से बच्चे की बोलने की क्षमता बढ़ती है।"
+                    "जानवरों की आवाज़ें",
+                    listOf("जानवरों के चित्र"),
+                    listOf("गाय की आवाज़ ('अंबा') निकालें", "पूछें: 'कुत्ता कैसे भौंकता है?'", "हर आवाज़ पर बच्चे की प्रशंसा करें"),
+                    "क्या बच्चा आवाज़ों की नकल कर पाता है?",
+                    "जानवरों की आवाज़ें निकालने से बोलने की क्षमता बढ़ती है।"
                 )
-                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedActivityContent(
-                    title = "Animal Sound Safari",
-                    requiredMaterials = listOf("Animal picture cards"),
-                    steps = listOf(
-                        "Make a cow sound ('Ambaa') and show action",
-                        "Ask child: 'How does the puppy bark?'",
-                        "Celebrate each sound the child repeats"
-                    ),
-                    whatToObserve = "Does the child mimic sounds and connect them with familiar animals?",
-                    parentExplanation = "Making animal sounds expands speech vocabulary and listening skills."
+                Language.KANNADA -> LocalizedActivityContent(
+                    "ಪ್ರಾಣಿಗಳ ಶಬ್ದಗಳ ಆಟ",
+                    listOf("ಪ್ರಾಣಿಗಳ ಚಿತ್ರ ಕಾರ್ಡ್"),
+                    listOf("ಹಸುವಿನ ಶಬ್ದ ('ಅಂಬಾ') ಮಾಡಿ ತೋರಿಸಿ", "'ನಾಯಿ ಹೇಗೆ ಬೊಗಳುತ್ತದೆ?' ಎಂದು ಕೇಳಿ", "ಪ್ರತಿ ಶಬ್ದಕ್ಕೂ ಮೆಚ್ಚುಗೆ ನೀಡಿ"),
+                    "ಶಬ್ದಗಳನ್ನು ಅನುಕರಿಸಿ ಪ್ರಾಣಿಗಳೊಂದಿಗೆ ಗುರುತಿಸುತ್ತದೆಯೇ?",
+                    "ಪ್ರಾಣಿಗಳ ಶಬ್ದ ಅನುಕರಿಸುವುದರಿಂದ ಮಾತು ಮತ್ತು ಶಬ್ದಕೋಶ ಬೆಳೆಯುತ್ತದೆ."
+                )
+                Language.MARATHI -> LocalizedActivityContent(
+                    "प्राण्यांचे आवाज ओळखणे",
+                    listOf("प्राण्यांची चित्रे"),
+                    listOf("गाईचा आवाज ('हंम्मा') काढून दाखवा", "'कुत्रा कसा भुंकतो?' असे विचारा", "प्रत्येक आवाजाचे कौतुक करा"),
+                    "मूल आवाजांची नक्कल करून प्राणी ओळखते का?",
+                    "प्राण्यांचे आवाज काढल्याने भाषिक विकास होतो."
+                )
+                Language.TAMIL -> LocalizedActivityContent(
+                    "விலங்குகளின் ஒலி விளையாட்டு",
+                    listOf("விலங்கு பட அட்டைகள்"),
+                    listOf("மாட்டின் ஒலி ('அம்மா') எழுப்பவும்", "'நாய் எப்படி குரைக்கும்?' எனக் கேட்கவும்", "ஒவ்வொரு ஒலிக்கும் பாராட்டவும்"),
+                    "குழந்தை ஒலிகளைப் பின்பற்றி விலங்குகளுடன் இணைக்கிறதா?",
+                    "விலங்கு ஒலிகளைப் பேசுவது பேச்சுத் திறனை மேம்படுத்தும்."
+                )
+                Language.ODIA -> LocalizedActivityContent(
+                    "ପଶୁଙ୍କ ଶବ୍ଦ ଖେଳ",
+                    listOf("ପଶୁ ଚିତ୍ର କାର୍ଡ"),
+                    listOf("ଗାଈର ଶବ୍ଦ ('ଆମ୍ବା') କରନ୍ତୁ", "'କୁକୁର କିପରି ଭୋକେ?' ପଚାରନ୍ତୁ", "ପ୍ରତିଟି ଶବ୍ଦରେ ପ୍ରଶଂସା କରନ୍ତୁ"),
+                    "ଶବ୍ଦ ନକଲ କରି ପଶୁ ସହ ଯୋଡ଼ିପାରୁଛି କି?",
+                    "ପଶୁ ଶବ୍ଦ ଅଭ୍ୟାସ କଲେ କଥା କହିବା ଶକ୍ତି ବଢ଼େ।"
+                )
+                Language.GUJARATI -> LocalizedActivityContent(
+                    "પ્રાણીઓના અવાજની સફર",
+                    listOf("પ્રાણીઓના ચિત્ર કાર્ડ"),
+                    listOf("ગાયનો અવાજ ('ભાંભરવું') કાઢી બતાવો", "'કૂતરો કેવી રીતે ભસે?' પૂછો", "દરેક અવાજ પર શાબાશી આપો"),
+                    "શું બાળક અવાજની નકલ કરીને પ્રાણીને ઓળખે છે?",
+                    "પ્રાણીઓના અવાજ બોલવાથી શબ્દભંડોળ અને બોલવાની કુશળતા વધે છે."
+                )
+                Language.PUNJABI -> LocalizedActivityContent(
+                    "ਜਾਨਵਰਾਂ ਦੀਆਂ ਆਵਾਜ਼ਾਂ ਦੀ ਖੇਡ",
+                    listOf("ਜਾਨਵਰਾਂ ਦੇ ਤਸਵੀਰ ਕਾਰਡ"),
+                    listOf("ਗਾਂ ਦੀ ਆਵਾਜ਼ ਕੱਢ ਕੇ ਦਿਖਾਓ", "ਪੁੱਛੋ: 'ਕੁੱਤਾ ਕਿਵੇਂ ਭੌਂਕਦਾ ਹੈ?'", "ਹਰ ਆਵਾਜ਼ 'ਤੇ ਸ਼ਾਬਾਸ਼ੀ ਦਿਓ"),
+                    "ਕੀ ਬੱਚਾ ਆਵਾਜ਼ਾਂ ਦੀ ਨਕਲ ਕਰਕੇ ਜਾਨਵਰਾਂ ਨੂੰ ਪਛਾਣਦਾ ਹੈ?",
+                    "ਜਾਨਵਰਾਂ ਦੀਆਂ ਆਵਾਜ਼ਾਂ ਕੱਢਣ ਨਾਲ ਬੋਲਣ ਅਤੇ ਸੁਣਨ ਦੀ ਸਮਰੱਥਾ ਵਧਦੀ ਹੈ।"
+                )
+                Language.ENGLISH -> LocalizedActivityContent(
+                    "Animal Sound Safari",
+                    listOf("Animal picture cards"),
+                    listOf("Make a cow sound ('Ambaa') and show action", "Ask child: 'How does the puppy bark?'", "Celebrate each sound the child repeats"),
+                    "Does the child mimic sounds and connect them with familiar animals?",
+                    "Making animal sounds expands speech vocabulary and listening skills."
                 )
             }
 
             "act_letter_tracing" -> when (language) {
                 Language.TELUGU -> LocalizedActivityContent(
-                    title = "పలకపై అక్షరాల దిద్దుడు (Slate Letter Tracing)",
-                    requiredMaterials = listOf("పలక", "సుద్దబలపం"),
-                    steps = listOf(
-                        "పలకపై పిల్లవాడి పేరు మొదటి అక్షరం పెద్దగా రాయండి",
-                        "అక్షరం శబ్దం చెబుతూ పిల్లవాడి వేలితో దానిపై దిద్దించండి",
-                        "బలపంతో 3 సార్లు దిద్దమని ప్రోత్సహించండి"
-                    ),
-                    whatToObserve = "పిల్లవాడు బలపం సరైన పద్ధతిలో పట్టుకుని అక్షరాన్ని దిద్దగలుగుతున్నాడా?",
-                    parentExplanation = "పలకపై అక్షరాల దిద్దుడు పిల్లలను 1వ తరగతి చదువుకు సిద్ధం చేస్తుంది. ఇంట్లో కూడా బలపంతో రాయిస్తూ ఉండండి."
+                    "పలకపై అక్షరాల దిద్దుడు",
+                    listOf("పలక", "సుద్దబలపం"),
+                    listOf("పలకపై పేరు మొదటి అక్షరం పెద్దగా రాయండి", "శబ్దం చెబుతూ వేలితో దిద్దించండి", "బలపంతో 3 సార్లు దిద్దమని చెప్పండి"),
+                    "బలపం సరిగ్గా పట్టుకుని అక్షరాన్ని దిద్దగలుగుతున్నాడా?",
+                    "పలకపై దిద్దడం 1వ తరగతి చదువుకు పునాది అవుతుంది."
                 )
                 Language.HINDI -> LocalizedActivityContent(
-                    title = "स्लेट पर अक्षर अभ्यास (Slate Letter Tracing)",
-                    requiredMaterials = listOf("स्लेट", "चॉक"),
-                    steps = listOf(
-                        "स्लेट पर बच्चे के नाम का पहला अक्षर बड़ा लिखें",
-                        "अक्षर की ध्वनि बोलें और बच्चे की उंगली उसपर फिराएं",
-                        "चॉक से 3 बार दोहराने को कहें"
-                    ),
-                    whatToObserve = "क्या बच्चा सही मुद्रा में चॉक पकड़कर अक्षर बना पाता है?",
-                    parentExplanation = "स्लेट पर अक्षरों का अभ्यास बच्चे को पहली कक्षा के लिए तैयार करता है।"
+                    "स्लेट पर अक्षर अभ्यास",
+                    listOf("स्लेट", "चॉक"),
+                    listOf("स्लेट पर नाम का पहला अक्षर बड़ा लिखें", "ध्वनि बोलकर उंगली फिरवाएं", "चॉक से 3 बार लिखने को कहें"),
+                    "क्या बच्चा सही ढंग से चॉक पकड़कर अक्षर बना पाता है?",
+                    "स्लेट पर अभ्यास बच्चे को पहली कक्षा के लिए तैयार करता है।"
                 )
-                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedActivityContent(
-                    title = "Slate Letter Tracing & Sounds",
-                    requiredMaterials = listOf("Slate", "Chalk"),
-                    steps = listOf(
-                        "Write first letter of child's name in large font on slate",
-                        "Say the sound clearly and guide child's finger over it",
-                        "Ask child to trace with chalk 3 times"
-                    ),
-                    whatToObserve = "Can the child maintain correct finger posture and trace without lifting chalk abruptly?",
-                    parentExplanation = "Tracing letters on slate prepares children for primary school writing and phonics."
+                Language.KANNADA -> LocalizedActivityContent(
+                    "ಸ್ಲೇಟ್ ಮೇಲೆ ಅಕ್ಷರ ಬರೆಯುವಿಕೆ",
+                    listOf("ಸ್ಲೇಟ್", "ಬಳಪ"),
+                    listOf("ಮಗುವಿನ ಹೆಸರಿನ ಮೊದಲ ಅಕ್ಷರ ದೊಡ್ಡದಾಗಿ ಬರೆಯಿರಿ", "ಶಬ್ದ ಹೇಳುತ್ತಾ ಬೆರಳಿನಿಂದ ತಿದ್ದಿಸಿ", "ಬಳಪದಿಂದ 3 ಬಾರಿ ಬರೆಯಲು ಹೇಳಿ"),
+                    "ಬಳಪವನ್ನು ಸರಿಯಾಗಿ ಹಿಡಿದು ಅಕ್ಷರ ಬರೆಯಬಲ್ಲುದೇ?",
+                    "ಸ್ಲೇಟ್ ಅಭ್ಯಾಸ ಶಾಲಾ ಸಿದ್ಧತೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ."
+                )
+                Language.MARATHI -> LocalizedActivityContent(
+                    "पाटीवर अक्षर गिरवणे",
+                    listOf("पाटी", "खडू"),
+                    listOf("पाटीवर नावाचे पहिले अक्षर मोठे लिहा", "आवाज सांगून बोटाने गिरवायला लावा", "खडूने 3 वेळा गिरवायला सांगा"),
+                    "खडू नीट धरून अक्षर काढता येते का?",
+                    "पाटीवर अक्षरांचा सराव पहिल्या इयत्तेसाठी तयार करतो."
+                )
+                Language.TAMIL -> LocalizedActivityContent(
+                    "பலகையில் எழுத்துப் பயிற்சி",
+                    listOf("சிலேட்", "சுண்ணாம்பு"),
+                    listOf("பெயரின் முதல் எழுத்தைப் பெரிதாக எழுதவும்", "ஒலியைச் சொல்லி விரலால் தடவச் செய்யவும்", "சுண்ணாம்பால் 3 முறை எழுதக் கூறவும்"),
+                    "சுண்ணாம்பைச் சரியாகப் பிடித்து எழுதுகிறதா?",
+                    "சிலேட் பயிற்சி பள்ளி எழுத்துத் திறனுக்கு அடித்தளம் அமைக்கும்."
+                )
+                Language.ODIA -> LocalizedActivityContent(
+                    "ସିଲଟରେ ଅକ୍ଷର ମଡ଼ାଇବା",
+                    listOf("ସିଲଟ", "ଖଡ଼ି"),
+                    listOf("ନାମର ପ୍ରଥମ ଅକ୍ଷର ବଡ଼ କରି ଲେଖନ୍ତୁ", "ଶବ୍ଦ କହି ଆଙ୍ଗୁଠି ବୁଲାନ୍ତୁ", "ଖଡ଼ିରେ ୩ ଥର ଲେଖିବାକୁ କୁହନ୍ତୁ"),
+                    "ଖଡ଼ି ଠିକ୍ ଭାବରେ ଧରି ଅକ୍ଷର ଲେଖିପାରୁଛି କି?",
+                    "ସିଲଟ ଅଭ୍ୟାସ ପ୍ରଥମ ଶ୍ରେଣୀ ପାଇଁ ପ୍ରସ୍ତୁତ କରେ।"
+                )
+                Language.GUJARATI -> LocalizedActivityContent(
+                    "પાટી પર અક્ષર ઘૂંટવા",
+                    listOf("પાટી", "પેન/ચોક"),
+                    listOf("નામનો પહેલો અક્ષર મોટો લખો", "અવાજ બોલીને આંગળી ફેરવાવો", "3 વાર ઘૂંટવા કહો"),
+                    "શું બાળક યોગ્ય રીતે ચોક પકડી અક્ષર લખી શકે છે?",
+                    "પાટી પર અક્ષર ઘૂંટવાથી શાળા માટેની તૈયારી થાય છે."
+                )
+                Language.PUNJABI -> LocalizedActivityContent(
+                    "ਸਲੇਟ ਉੱਤੇ ਅੱਖਰ ਅਭਿਆਸ",
+                    listOf("ਸਲੇਟ", "ਚਾਕ"),
+                    listOf("ਨਾਂ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ਵੱਡਾ ਲਿਖੋ", "ਆਵਾਜ਼ ਬੋਲ ਕੇ ਉਂਗਲ ਫੇਰਨ ਲਈ ਕਹੋ", "ਚਾਕ ਨਾਲ 3 ਵਾਰ ਲਿਖਣ ਲਈ ਕਹੋ"),
+                    "ਕੀ ਬੱਚਾ ਸਹੀ ਢੰਗ ਨਾਲ ਚਾਕ ਫੜ ਕੇ ਅੱਖਰ ਲਿਖ ਸਕਦਾ ਹੈ?",
+                    "ਸਲੇਟ 'ਤੇ ਅਭਿਆਸ ਪਹਿਲੀ ਜਮਾਤ ਲਈ ਤਿਆਰ ਕਰਦਾ ਹੈ।"
+                )
+                Language.ENGLISH -> LocalizedActivityContent(
+                    "Slate Letter Tracing & Sounds",
+                    listOf("Slate", "Chalk"),
+                    listOf("Write first letter of child's name in large font on slate", "Say the sound clearly and guide child's finger over it", "Ask child to trace with chalk 3 times"),
+                    "Can the child maintain correct finger posture and trace without lifting chalk abruptly?",
+                    "Tracing letters on slate prepares children for primary school writing and phonics."
                 )
             }
 
             "act_visual_gesture_cards" -> when (language) {
                 Language.TELUGU -> LocalizedActivityContent(
-                    title = "చిత్రపటాలు & సంజ్ఞల ఆట (Visual Flashcards & Gestures)",
-                    requiredMaterials = listOf("బొమ్మల కార్డులు (నీరు, అన్నం, బంతి)", "చేతులు"),
-                    steps = listOf(
-                        "కార్డును పిల్లల కంటి చూపు ఎత్తులో చూపించి సంబంధిత సంజ్ఞ చేయండి",
-                        "కార్డును చూపిస్తూ నెమ్మదిగా శబ్దాన్ని పలకండి ('పా-లు', 'అ-న్నం')",
-                        "పిల్లవాడు కంటితో లేదా చేతితో చూపించినప్పుడు మెచ్చుకోండి; మాట్లాడాలని బలవంతం చేయవద్దు"
-                    ),
-                    whatToObserve = "పిల్లవాడు కంటి చూపు, వేలితో చూపించడం లేదా సంజ్ఞల ద్వారా ప్రతిస్పందిస్తున్నాడా?",
-                    parentExplanation = "చిత్రపటాలు, సంజ్ఞల ద్వారా నేర్పించడం మాటలు ఆలస్యమైన పిల్లల్లో కమ్యూనికేషన్‌ను పెంచుతుంది. ఇంట్లో వస్తువులను చేత్తో చూపిస్తూ పేరు చెప్పండి."
+                    "చిత్రపటాలు & సంజ్ఞల ఆట",
+                    listOf("బొమ్మల కార్డులు (నీరు, అన్నం, బంతి)", "చేతులు"),
+                    listOf("కార్డు చూపి సంజ్ఞ చేయండి", "నెమ్మదిగా శబ్దం పలకండి ('పా-లు', 'అ-న్నం')", "వేలితో లేదా కంటితో చూపినప్పుడు మెచ్చుకోండి"),
+                    "పిల్లవాడు కంటి చూపు లేదా సంజ్ఞల ద్వారా స్పందిస్తున్నాడా?",
+                    "చిత్రపటాలు, సంజ్ఞలు మాటలు ఆలస్యమైన పిల్లల్లో కమ్యూనికేషన్‌ను పెంచుతాయి."
                 )
                 Language.HINDI -> LocalizedActivityContent(
-                    title = "चित्र कार्ड और सांकेतिक संवाद (Visual Gesture Cards)",
-                    requiredMaterials = listOf("चित्र कार्ड (पानी, रोटी, गेंद)", "हाथ"),
-                    steps = listOf(
-                        "कार्ड को बच्चे की आंखों के सामने रखें और इशारा करें",
-                        "कार्ड दिखाते हुए धीरे से शब्द बोलें ('दू-ध', 'पा-नी')",
-                        "इशारे या नज़र से बताने पर बच्चे की प्रशंसा करें; बोलने का दबाव न डालें"
-                    ),
-                    whatToObserve = "क्या बच्चा आंखों या उंगली के इशारे से अपनी बात व्यक्त करता है?",
-                    parentExplanation = "चित्रों और इशारों से बोलने में देरी वाले बच्चों का आत्मविश्वास बढ़ता है।"
+                    "चित्र कार्ड और सांकेतिक संवाद",
+                    listOf("चित्र कार्ड (पानी, रोटी, गेंद)", "हाथ"),
+                    listOf("कार्ड दिखाकर इशारा करें", "धीरे से शब्द बोलें ('दू-ध', 'पा-नी')", "इशारे से बताने पर प्रशंसा करें"),
+                    "क्या बच्चा आंखों या उंगली के इशारे से बात व्यक्त करता है?",
+                    "चित्रों और इशारों से बोलने में देरी वाले बच्चों का आत्मविश्वास बढ़ता है।"
                 )
-                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedActivityContent(
-                    title = "Visual Flashcards & Gestural Naming",
-                    requiredMaterials = listOf("Picture cards (water, milk, ball)", "Hands"),
-                    steps = listOf(
-                        "Hold card at eye level and demonstrate the action gesture",
-                        "Point to card and vocalize sound slowly ('Waa-ter', 'M-ilk')",
-                        "Praise gesture or eye point without pressuring verbal speech"
-                    ),
-                    whatToObserve = "Does the child initiate communication using eye contact, pointing, or gestural signing?",
-                    parentExplanation = "Visual card pairing bridges speech delay by connecting real objects with gestures before full verbal fluency."
+                Language.KANNADA -> LocalizedActivityContent(
+                    "ಚಿತ್ರ ಕಾರ್ಡ್ ಮತ್ತು ಸನ್ನೆ ಸಂವಹನ",
+                    listOf("ಚಿತ್ರ ಕಾರ್ಡ್ (ನೀರು, ಹಾಲು, ಚೆಂಡು)", "ಕೈಗಳು"),
+                    listOf("ಕಣ್ಣಿನ ಮಟ್ಟದಲ್ಲಿ ಕಾರ್ಡ್ ಹಿಡಿದು ಸನ್ನೆ ತೋರಿಸಿ", "ನಿಧಾನವಾಗಿ ಪದ ಉಚ್ಚರಿಸಿ", "ಸನ್ನೆ ಅಥವಾ ನೋಟದಿಂದ ತೋರಿಸಿದಾಗ ಪ್ರೋತ್ಸಾಹಿಸಿ"),
+                    "ಕಣ್ಣಿನ ಸಂಪರ್ಕ ಅಥವಾ ಬೆರಳಿನ ತೋರಿಸುವಿಕೆಯಿಂದ ಸಂವಹನ ನಡೆಸುತ್ತದೆಯೇ?",
+                    "ಚಿತ್ರ ಕಾರ್ಡ್‌ಗಳು ಮಾತು ತಡವಾದ ಮಕ್ಕಳ ಸಂವಹನಕ್ಕೆ ಸೇತುವೆಯಾಗುತ್ತವೆ."
+                )
+                Language.MARATHI -> LocalizedActivityContent(
+                    "चित्र कार्ड व हातवारे संवाद",
+                    listOf("चित्र कार्ड (पाणी, दूध, चेंडू)", "हात"),
+                    listOf("डोळ्यांच्या पातळीवर कार्ड धरून खूण दाखवा", "हळू शब्द उच्चारा", "हाताच्या खुणेला किंवा नजरेला दाद द्या"),
+                    "नजर किंवा बोट दाखवून संवाद साधते का?",
+                    "चित्र कार्ड व हातवारे बोलण्यास उशीर झालेल्या मुलांना संवादात मदत करतात."
+                )
+                Language.TAMIL -> LocalizedActivityContent(
+                    "பட அட்டை & சைகை விளையாட்டு",
+                    listOf("பட அட்டைகள் (தண்ணீர், பால், பந்து)", "கைகள்"),
+                    listOf("அட்டையைக் கண் மட்டத்தில் பிடித்து சைகை காட்டவும்", "மெதுவாகச் சொல் உச்சரிக்கவும்", "கண் அல்லது கை சைகையைப் பாராட்டவும்"),
+                    "கண் தொடர்பு அல்லது சுட்டிக்காட்டுதல் மூலம் தொடர்பு கொள்கிறதா?",
+                    "பட அட்டைகள் பேச்சுத் தாமதமுள்ள குழந்தைகளுக்குத் தொடர்பை எளிதாக்குகின்றன."
+                )
+                Language.ODIA -> LocalizedActivityContent(
+                    "ଚିତ୍ର କାର୍ଡ ଓ ଇସାରା ଖେଳ",
+                    listOf("ଚିତ୍ର କାର୍ଡ (ପାଣି, କ୍ଷୀର, ବଲ୍)", "ହାତ"),
+                    listOf("କାର୍ଡ ଦେଖାଇ ଇସାରା କରନ୍ତୁ", "ଧୀରେ ଶବ୍ଦ ଉଚ୍ଚାରଣ କରନ୍ତୁ", "ଆଖି ବା ହାତ ଇସାରାରେ ପ୍ରଶଂସା କରନ୍ତୁ"),
+                    "ଆଖି ବା ଆଙ୍ଗୁଠି ଇସାରାରେ ପ୍ରତିକ୍ରିୟା ଦେଉଛି କି?",
+                    "ଚିତ୍ର କାର୍ଡ କଥା କହିବାରେ ବିଳମ୍ବ ହେଉଥିବା ଶିଶୁଙ୍କୁ ସାହାଯ୍ୟ କରେ।"
+                )
+                Language.GUJARATI -> LocalizedActivityContent(
+                    "ચિત્ર કાર્ડ અને સંકેત સંવાદ",
+                    listOf("ચિત્ર કાર્ડ (પાણી, દૂધ, દડો)", "હાથ"),
+                    listOf("આંખના સ્તરે કાર્ડ રાખી સંકેત બતાવો", "ધીમેથી શબ્દ બોલો", "આંખ કે આંગળીના સંકેતને બિરદાવો"),
+                    "શું બાળક આંખના સંપર્ક કે ઈશારાથી વાત કરે છે?",
+                    "ચિત્ર કાર્ડ વાણીમાં વિલંબ ધરાવતા બાળકો માટે સંવાદનો સેતુ બને છે."
+                )
+                Language.PUNJABI -> LocalizedActivityContent(
+                    "ਤਸਵੀਰ ਕਾਰਡ ਅਤੇ ਇਸ਼ਾਰਾ ਖੇਡ",
+                    listOf("ਤਸਵੀਰ ਕਾਰਡ (ਪਾਣੀ, ਦੁੱਧ, ਗੇਂਦ)", "ਹੱਥ"),
+                    listOf("ਅੱਖਾਂ ਦੇ ਸਾਹਮਣੇ ਕਾਰਡ ਰੱਖ ਕੇ ਇਸ਼ਾਰਾ ਕਰੋ", "ਹੌਲੀ-ਹੌਲੀ ਸ਼ਬਦ ਬੋਲੋ", "ਉਂਗਲ ਜਾਂ ਅੱਖ ਦੇ ਇਸ਼ਾਰੇ 'ਤੇ ਸ਼ਾਬਾਸ਼ੀ ਦਿਓ"),
+                    "ਕੀ ਬੱਚਾ ਅੱਖਾਂ ਮਿਲਾ ਕੇ ਜਾਂ ਇਸ਼ਾਰੇ ਨਾਲ ਗੱਲ ਕਰਦਾ ਹੈ?",
+                    "ਤਸਵੀਰ ਕਾਰਡ ਬੋਲਣ ਵਿੱਚ ਦੇਰੀ ਵਾਲੇ ਬੱਚਿਆਂ ਲਈ ਗੱਲਬਾਤ ਸੌਖੀ ਬਣਾਉਂਦੇ ਹਨ।"
+                )
+                Language.ENGLISH -> LocalizedActivityContent(
+                    "Visual Flashcards & Gestural Naming",
+                    listOf("Picture cards (water, milk, ball)", "Hands"),
+                    listOf("Hold card at eye level and demonstrate the action gesture", "Point to card and vocalize sound slowly ('Waa-ter', 'M-ilk')", "Praise gesture or eye point without pressuring verbal speech"),
+                    "Does the child initiate communication using eye contact, pointing, or gestural signing?",
+                    "Visual card pairing bridges speech delay by connecting real objects with gestures before full verbal fluency."
                 )
             }
 
             "act_seated_clay_press" -> when (language) {
                 Language.TELUGU -> LocalizedActivityContent(
-                    title = "కూర్చుని పిండిని ఒత్తే ఆట (Seated Clay Press)",
-                    requiredMaterials = listOf("గోధుమ పిండి ముద్ద / మెత్తటి మట్టి", "చాప"),
-                    steps = listOf(
-                        "పిల్లవాడిని చాపపై సౌకర్యంగా కూర్చోబెట్టండి",
-                        "పిండి ముద్దను చేతికి అందుబాటులో ఉంచండి",
-                        "వేళ్లతో పిండిని ఒత్తడం, చిన్న చిన్న ఉండలు చేయడం చూపించండి"
-                    ),
-                    whatToObserve = "పిల్లవాడు నిలబడకుండా కూర్చునే అరచేతి పట్టు మరియు వేళ్ల కదలికలను ఉపయోగించగలుగుతున్నాడా?",
-                    parentExplanation = "కూర్చుని పిండిని ఒత్తడం వల్ల నడకలో సమస్యలున్న పిల్లలకు శారీరక శ్రమ లేకుండా చేతుల పట్టు బలపడుతుంది."
+                    "కూర్చుని పిండిని ఒత్తే ఆట",
+                    listOf("గోధుమ పిండి ముద్ద", "చాప"),
+                    listOf("చాపపై సౌకర్యంగా కూర్చోబెట్టండి", "పిండి ముద్ద చేతిలో ఉంచండి", "వేళ్లతో ఒత్తి చిన్న ఉండలు చేయించండి"),
+                    "కూర్చుని అరచేతి పట్టు, వేళ్ల కదలికలను ఉపయోగిస్తున్నాడా?",
+                    "నడక కష్టాలున్న పిల్లలకు శ్రమ లేకుండా చేతుల బలం పెరుగుతుంది."
                 )
                 Language.HINDI -> LocalizedActivityContent(
-                    title = "बैठकर मिट्टी/आटा दबाने का खेल (Seated Clay Press)",
-                    requiredMaterials = listOf("मुलायम आटा या चिकनी मिट्टी", "चटाई"),
-                    steps = listOf(
-                        "बच्चे को आरामदायक मुद्रा में बैठाएं",
-                        "आटे की लोई को हाथों की पहुंच में रखें",
-                        "उंगलियों से दबाने और छोटी गोलियां बनाने के लिए प्रेरित करें"
-                    ),
-                    whatToObserve = "क्या बच्चा बिना खड़े हुए हाथों की पकड़ और उंगलियों का सही उपयोग कर पाता है?",
-                    parentExplanation = "बैठकर आटा दबाने से चलने में असमर्थ बच्चों के हाथों की ताकत सुरक्षित रूप से बढ़ती है।"
+                    "बैठकर आटा/मिट्टी दबाने का खेल",
+                    listOf("मुलायम आटा या मिट्टी", "चटाई"),
+                    listOf("आरामदायक मुद्रा में बैठाएं", "आटे की लोई हाथ के पास रखें", "उंगलियों से दबाकर गोलियां बनवाएं"),
+                    "क्या बच्चा हाथों की पकड़ और उंगलियों का उपयोग कर पाता है?",
+                    "इससे चलने में कठिनाई वाले बच्चों के हाथों की ताकत बढ़ती है।"
                 )
-                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedActivityContent(
-                    title = "Seated Clay Press & Finger Rolling",
-                    requiredMaterials = listOf("Soft wheat dough or natural clay", "Mat"),
-                    steps = listOf(
-                        "Seat child comfortably on supported mat",
-                        "Place soft dough ball within arm's reach",
-                        "Guide fingers to press, pinch, and roll small beads"
-                    ),
-                    whatToObserve = "Palmar grip pressure and hand dexterity without requiring standing balance.",
-                    parentExplanation = "Seated dough pressing builds hand strength for children with mobility challenges without physical strain."
+                Language.KANNADA -> LocalizedActivityContent(
+                    "ಕುಳಿತು ಹಿಟ್ಟು ಒತ್ತುವ ಆಟ",
+                    listOf("ಮೃದು ಹಿಟ್ಟು / ಜೇಡಿಮಣ್ಣು", "ಚಾಪೆ"),
+                    listOf("ಚಾಪೆಯ ಮೇಲೆ ಆರಾಮವಾಗಿ ಕೂರಿಸಿ", "ಹಿಟ್ಟಿನ ಉಂಡೆ ಕೈಗೆ ನೀಡಿ", "ಬೆರಳುಗಳಿಂದ ಒತ್ತಿ ಸಣ್ಣ ಉಂಡೆ ಮಾಡಲು ಮಾರ್ಗದರ್ಶನ ನೀಡಿ"),
+                    "ನಿಂತುಕೊಳ್ಳದೆ ಕೈ ಹಿಡಿತ ಮತ್ತು ಬೆರಳಿನ ಚಲನೆ ಬಳಸುತ್ತಿದೆಯೇ?",
+                    "ಚಲನಶೀಲತೆ ತೊಂದರೆಯಿರುವ ಮಕ್ಕಳಿಗೆ ಕೈ ಬಲಪಡಿಸಲು ಇದು ಸುರಕ್ಷಿತ ಆಟ."
+                )
+                Language.MARATHI -> LocalizedActivityContent(
+                    "बसून पीठ दाबण्याचा खेळ",
+                    listOf("मऊ कणीक किंवा माती", "चटई"),
+                    listOf("चटईवर आरामात बसवा", "कणकेचा गोळा हाताजवळ ठेवा", "बोटांनी दाबून छोटे गोळे बनवायला शिकवा"),
+                    "उभे न राहता हाताची पकड आणि बोटांची हालचाल करते का?",
+                    "चालण्यास अडचण असलेल्या मुलांच्या हातांची ताकद याने वाढते."
+                )
+                Language.TAMIL -> LocalizedActivityContent(
+                    "அமர்ந்து மாவு பிசையும் விளையாட்டு",
+                    listOf("மென்மையான மாவு / களிமண்", "பாய்"),
+                    listOf("பாயில் வசதியாக அமர வைக்கவும்", "மாவு உருண்டையைக் கைக்கெட்டும் தூரத்தில் வைக்கவும்", "விரல்களால் அழுத்தி சிறு உருண்டை செய்ய வழிகாட்டவும்"),
+                    "நிற்காமல் கைப் பிடிப்பும் விரல் அசைவும் சீராக உள்ளதா?",
+                    "நடக்க சிரமப்படும் குழந்தைகளுக்கு உடல் சிரமமின்றி கை வலிமை தரும்."
+                )
+                Language.ODIA -> LocalizedActivityContent(
+                    "ବସି ଅଟା ଦଳିବା ଖେଳ",
+                    listOf("ନରମ ଅଟା ବା ମାଟି", "ମସିଣା"),
+                    listOf("ଆରାମରେ ବସାନ୍ତୁ", "ଅଟା ଗୋଳା ହାତ ପାଖରେ ରଖନ୍ତୁ", "ଆଙ୍ଗୁଠିରେ ଦବାଇ ଛୋଟ ଗୁଳା କରାନ୍ତୁ"),
+                    "ନ ଠିଆ ହୋଇ ହାତ ଧରିବା ଓ ଆଙ୍ଗୁଠି ଚଳନ କରୁଛି କି?",
+                    "ଚାଲିବାରେ କଷ୍ଟ ଥିବା ଶିଶୁଙ୍କ ହାତ ଶକ୍ତି ବଢ଼ାଇବା ପାଇଁ ଏହା ଉତ୍ତମ।"
+                )
+                Language.GUJARATI -> LocalizedActivityContent(
+                    "બેસીને લોટ દબાવવાની રમત",
+                    listOf("નરમ લોટ કે માટી", "ચાદરી"),
+                    listOf("ચાદરી પર આરામથી બેસાડો", "લોટનો લૂઓ હાથ પાસે મૂકો", "આંગળીઓથી દબાવી નાની ગોળી બનાવડાવો"),
+                    "શું બાળક બેસીને હાથની પકડ અને આંગળીઓનો ઉપયોગ કરે છે?",
+                    "હલનચલનમાં મુશ્કેલી ધરાવતા બાળકો માટે હાથની શક્તિ વધારવાની સારી રમત છે."
+                )
+                Language.PUNJABI -> LocalizedActivityContent(
+                    "ਬੈਠ ਕੇ ਆਟਾ ਗੁੰਨ੍ਹਣ ਦੀ ਖੇਡ",
+                    listOf("ਨਰਮ ਆਟਾ ਜਾਂ ਮਿੱਟੀ", "ਚਟਾਈ"),
+                    listOf("ਆਰਾਮ ਨਾਲ ਚਟਾਈ 'ਤੇ ਬਿਠਾਓ", "ਆਟੇ ਦਾ ਪੇੜਾ ਹੱਥ ਕੋਲ ਰੱਖੋ", "ਉਂਗਲਾਂ ਨਾਲ ਦਬਾ ਕੇ ਛੋਟੀਆਂ ਗੋਲੀਆਂ ਬਣਵਾਓ"),
+                    "ਕੀ ਬੱਚਾ ਬੈਠ ਕੇ ਹੱਥਾਂ ਦੀ ਪਕੜ ਅਤੇ ਉਂਗਲਾਂ ਵਰਤਦਾ ਹੈ?",
+                    "ਤੁਰਨ ਵਿੱਚ ਮੁਸ਼ਕਲ ਵਾਲੇ ਬੱਚਿਆਂ ਲਈ ਹੱਥਾਂ ਦੀ ਤਾਕਤ ਵਧਾਉਣ ਦਾ ਵਧੀਆ ਤਰੀਕਾ ਹੈ।"
+                )
+                Language.ENGLISH -> LocalizedActivityContent(
+                    "Seated Clay Press & Finger Rolling",
+                    listOf("Soft wheat dough or natural clay", "Mat"),
+                    listOf("Seat child comfortably on supported mat", "Place soft dough ball within arm's reach", "Guide fingers to press, pinch, and roll small beads"),
+                    "Palmar grip pressure and hand dexterity without requiring standing balance.",
+                    "Seated dough pressing builds hand strength for children with mobility challenges without physical strain."
                 )
             }
 
             "act_tactile_texture_mat" -> when (language) {
                 Language.TELUGU -> LocalizedActivityContent(
-                    title = "ప్రశాంత స్పర్శ మార్గం (Calming Tactile Texture Path)",
-                    requiredMaterials = listOf("మెత్తటి గుడ్డ, గోనె సంచి ముక్క, మృదువైన రాళ్లు, నిశ్శబ్ద మూల"),
-                    steps = listOf(
-                        "ఎక్కువ శబ్దాలు లేని నిశ్శబ్ద మూలలో కూర్చోబెట్టండి",
-                        "మృదువైన గుడ్డ, గరుకైన గోనె, చల్లని రాళ్లను బిడ్డ తన ఇష్టానుసారం తాకనివ్వండి",
-                        "ఎలాంటి తొందరపాటు లేకుండా ప్రశాంత వాతావరణం కల్పించండి"
-                    ),
-                    whatToObserve = "బిడ్డ ఆందోళన తగ్గి ప్రశాంతంగా స్పర్శను అనుభవిస్తున్నాడా?",
-                    parentExplanation = "వివిధ ఉపరితలాలను తాకడం ఎక్కువ శబ్దాలు, రద్దీకి సున్నితంగా ఉండే పిల్లలను ప్రశాంతపరుస్తుంది."
+                    "ప్రశాంత స్పర్శ మార్గం",
+                    listOf("మెత్తటి గుడ్డ, గోనె సంచి, మృదువైన రాళ్లు, చాప"),
+                    listOf("నిశ్శబ్ద మూలలో కూర్చోబెట్టండి", "రకరకాల వస్తువులను తాకనివ్వండి", "ప్రశాంతంగా పక్కనే ఉండండి"),
+                    "స్పర్శ అన్వేషణ ద్వారా ప్రశాంతత పెరిగిందా?",
+                    "శబ్దాలకు సున్నితంగా స్పందించే పిల్లలకు ఇది ప్రశాంతతనిస్తుంది."
                 )
                 Language.HINDI -> LocalizedActivityContent(
-                    title = "शांत संवेदी स्पर्श मार्ग (Calming Tactile Texture Path)",
-                    requiredMaterials = listOf("मखमली कपड़ा, जूट, चिकने पत्थर, शांत कोना"),
-                    steps = listOf(
-                        "बच्चे को कक्षा के शांत कोने में बैठाएं",
-                        "बच्चे को अलग-अलग सतहों (मुलायम, खुरदरी, ठंडी) को अपनी गति से छूने दें",
-                        "शांत और धीमे स्वर में बात करें"
-                    ),
-                    whatToObserve = "क्या बच्चे का संवेदी तनाव कम होकर एकाग्रता बढ़ती है?",
-                    parentExplanation = "अलग-अलग सतहों को छूने से संवेदी रूप से संवेदनशील बच्चे शांत और सुरक्षित महसूस करते हैं।"
+                    "शांत संवेदी स्पर्श मार्ग",
+                    listOf("मखमली कपड़ा, जूट, चिकने पत्थर, शांत कोना"),
+                    listOf("शांत कोने में बैठाएं", "अलग-अलग सतहों को अपनी गति से छूने दें", "धीमे स्वर में बात करें"),
+                    "क्या संवेदी तनाव कम होकर एकाग्रता बढ़ती है?",
+                    "अलग-अलग सतहों को छूने से संवेदनशील बच्चे शांत महसूस करते हैं।"
                 )
-                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedActivityContent(
-                    title = "Calming Tactile Texture Path",
-                    requiredMaterials = listOf("Cloth pieces, dry pulses, smooth stones, quiet corner mat"),
-                    steps = listOf(
-                        "Guide child to quiet corner with low ambient noise",
-                        "Let child touch smooth velvet, rough jute, cool stones at own pace",
-                        "Provide unhurried reassuring presence"
-                    ),
-                    whatToObserve = "Reduction in sensory agitation and steady tactile exploration.",
-                    parentExplanation = "Texture exploration calms sensory-sensitive and neurodivergent children who feel overwhelmed by loud classroom noises."
+                Language.KANNADA -> LocalizedActivityContent(
+                    "ಶಾಂತ ಸ್ಪರ್ಶ ಸಂವೇದನಾ ಮಾರ್ಗ",
+                    listOf("ಮೃದು ಬಟ್ಟೆ, ಗೋಣಿಚೀಲ, ನುಣುಪು ಕಲ್ಲು, ಚಾಪೆ"),
+                    listOf("ಕಡಿಮೆ ಶಬ್ದವಿರುವ ಶಾಂತ ಮೂಲೆಯಲ್ಲಿ ಕೂರಿಸಿ", "ಬೇರೆ ಬೇರೆ ಮೇಲ್ಮೈಗಳನ್ನು ಸ್ವತಃ ಮುಟ್ಟಲು ಬಿಡಿ", "ಶಾಂತವಾಗಿ ಜೊತೆಗಿರಿ"),
+                    "ಒತ್ತಡ ಕಡಿಮೆಯಾಗಿ ಸ್ಥಿರ ಗಮನ ಕಂಡುಬರುತ್ತದೆಯೇ?",
+                    "ವಿಭಿನ್ನ ಸ್ಪರ್ಶ ಅನುಭವವು ಸಂವೇದನಾಶೀಲ ಮಕ್ಕಳನ್ನು ಶಾಂತಗೊಳಿಸುತ್ತದೆ."
+                )
+                Language.MARATHI -> LocalizedActivityContent(
+                    "शांत स्पर्श मार्ग उपक्रम",
+                    listOf("मऊ कापड, गोणपाट, गुळगुळीत दगड, चटई"),
+                    listOf("कमी आवाजाच्या शांत कोपऱ्यात बसवा", "विविध स्पर्श स्वतः अनुभवू द्या", "धीर व शांत सोबत द्या"),
+                    "संवेदी अस्वस्थता कमी होऊन एकाग्रता वाढते का?",
+                    "वेगवेगळ्या स्पर्शांमुळे संवेदनशील मुले शांत व सुरक्षित राहतात."
+                )
+                Language.TAMIL -> LocalizedActivityContent(
+                    "அமைதித் தொடு உணர்வுப் பாதை",
+                    listOf("மென் துணி, சாக்கு, வழவழப்பான கற்கள், பாய்"),
+                    listOf("சத்தமில்லாத அமைதி மூலையில் அமர்த்தவும்", "பல்வேறு பொருட்களைத் தன் வேகத்தில் தொட விடவும்", "அமைதியான ஆறுதல் அளிக்கவும்"),
+                    "பதற்றம் குறைந்து அமைதியாகத் தொட்டுப் பார்க்கிறதா?",
+                    "தொடு உணர்வுப் பயிற்சி ஒலி உணர்திறன் கொண்ட குழந்தைகளை அமைதிப்படுத்தும்."
+                )
+                Language.ODIA -> LocalizedActivityContent(
+                    "ଶାନ୍ତ ସ୍ପର୍ଶ ଅନୁଭୂତି ପଥ",
+                    listOf("ନରମ କପଡ଼ା, ଅଖା, ଚିକ୍କଣ ପଥର, ମସିଣା"),
+                    listOf("ଶାନ୍ତ କୋଣରେ ବସାନ୍ତୁ", "ବିଭିନ୍ନ ସ୍ତରକୁ ନିଜ ଗତିରେ ଛୁଇଁବାକୁ ଦିଅନ୍ତୁ", "ଶାନ୍ତ ଭାବେ ପାଖରେ ରୁହନ୍ତୁ"),
+                    "ଚାପ କମି ସ୍ଥିର ଭାବେ ସ୍ପର୍ଶ ଅନୁସନ୍ଧାନ କରୁଛି କି?",
+                    "ସ୍ପର୍ଶ ଅଭ୍ୟାସ ସମ୍ବେଦନଶୀଳ ଶିଶୁଙ୍କୁ ଶାନ୍ତ ଓ ସୁରକ୍ଷିତ ରଖେ।"
+                )
+                Language.GUJARATI -> LocalizedActivityContent(
+                    "શાંત સ્પર્શ સંવેદના માર્ગ",
+                    listOf("નરમ કાપડ, કોથળો, લીસા પથ્થર, ચાદરી"),
+                    listOf("ઓછા અવાજવાળા શાંત ખૂણામાં બેસાડો", "અલગ અલગ સપાટીઓને પોતાની ગતિએ સ્પર્શવા દો", "શાંત અને હૂંફાળો સાથ આપો"),
+                    "શું ઉશ્કેરાટ ઘટીને સ્થિર એકાગ્રતા વધે છે?",
+                    "સ્પર્શનો અનુભવ સંવેદનશીલ બાળકોને શાંત અને સુરક્ષિત રાખે છે."
+                )
+                Language.PUNJABI -> LocalizedActivityContent(
+                    "ਸ਼ਾਂਤ ਛੋਹ ਸੰਵੇਦੀ ਰਸਤਾ",
+                    listOf("ਨਰਮ ਕੱਪੜਾ, ਬੋਰੀ, ਮੁਲਾਇਮ ਪੱਥਰ, ਚਟਾਈ"),
+                    listOf("ਘੱਟ ਸ਼ੋਰ ਵਾਲੇ ਸ਼ਾਂਤ ਕੋਨੇ ਵਿੱਚ ਬਿਠਾਓ", "ਵੱਖ-ਵੱਖ ਸਤਹਾਂ ਨੂੰ ਆਪਣੀ ਰਫ਼ਤਾਰ ਨਾਲ ਛੂਹਣ ਦਿਓ", "ਸ਼ਾਂਤ ਅਤੇ ਭਰੋਸੇਮੰਦ ਸਾਥ ਦਿਓ"),
+                    "ਕੀ ਬੇਚੈਨੀ ਘਟ ਕੇ ਧਿਆਨ ਵਧ ਰਿਹਾ ਹੈ?",
+                    "ਵੱਖ-ਵੱਖ ਚੀਜ਼ਾਂ ਨੂੰ ਛੂਹਣ ਨਾਲ ਸੰਵੇਦਨਸ਼ੀਲ ਬੱਚੇ ਸ਼ਾਂਤ ਮਹਿਸੂਸ ਕਰਦੇ ਹਨ।"
+                )
+                Language.ENGLISH -> LocalizedActivityContent(
+                    "Calming Tactile Texture Path",
+                    listOf("Cloth pieces, dry pulses, smooth stones, quiet corner mat"),
+                    listOf("Guide child to quiet corner with low ambient noise", "Let child touch smooth velvet, rough jute, cool stones at own pace", "Provide unhurried reassuring presence"),
+                    "Reduction in sensory agitation and steady tactile exploration.",
+                    "Texture exploration calms sensory-sensitive children who feel overwhelmed by loud noises."
                 )
             }
 
             else -> when (language) {
                 Language.TELUGU -> LocalizedActivityContent(
-                    title = "వికాస ఆట (Developmental Activity)",
-                    requiredMaterials = listOf("కేంద్రంలో లభించే వస్తువులు"),
-                    steps = listOf(
-                        "పిల్లవాడిని చాపపై కూర్చోబెట్టి సరదాగా మాట్లాడండి",
-                        "చేతులతో వస్తువులను పట్టుకోవడం సాధన చేయించండి",
-                        "ప్రతి విజయానికి చప్పట్లతో ప్రోత్సహించండి"
-                    ),
-                    whatToObserve = "పిల్లవాడి ఆసక్తి మరియు చురుకుదనం గమనించండి.",
-                    parentExplanation = "ఈరోజు పిల్లవాడితో ఆనందదాయకమైన వికాస ఆట ఆడించాము."
+                    "వికాస ఆట",
+                    listOf("కేంద్రంలోని వస్తువులు"),
+                    listOf("చాపపై కూర్చోబెట్టి మాట్లాడండి", "వస్తువులను పట్టుకోవడం సాధన చేయించండి", "ప్రతి ప్రయత్నానికి చప్పట్లు కొట్టండి"),
+                    "పిల్లవాడి ఆసక్తి మరియు చురుకుదనం గమనించండి.",
+                    "ఈరోజు సరదాగా వికాస ఆట ఆడించాము."
                 )
                 Language.HINDI -> LocalizedActivityContent(
-                    title = "बाल विकास गतिविधि (Developmental Activity)",
-                    requiredMaterials = listOf("केंद्र में उपलब्ध सामग्री"),
-                    steps = listOf(
-                        "बच्चे को चटाई पर बैठाकर प्यार से बात करें",
-                        "हाथों से वस्तुओं को पकड़ने का अभ्यास कराएं",
-                        "बच्चे की हर छोटी सफलता पर ताली बजाएं"
-                    ),
-                    whatToObserve = "बच्चे की एकाग्रता और रुचि देखें।",
-                    parentExplanation = "आज बच्चे के साथ विकास गतिविधि की गई।"
+                    "बाल विकास गतिविधि",
+                    listOf("केंद्र में उपलब्ध सामग्री"),
+                    listOf("चटाई पर बैठाकर प्यार से बात करें", "वस्तुओं को पकड़ने का अभ्यास कराएं", "हर प्रयास पर ताली बजाएं"),
+                    "बच्चे की एकाग्रता और रुचि देखें।",
+                    "आज बच्चे के साथ विकास गतिविधि की गई।"
                 )
-                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedActivityContent(
-                    title = "Developmental Activity",
-                    requiredMaterials = listOf("Center materials"),
-                    steps = listOf(
-                        "Sit comfortably on mat with the child",
-                        "Practice holding and placing physical items",
-                        "Praise the child with smiles and claps"
-                    ),
-                    whatToObserve = "Observe engagement, focus, and hand movement.",
-                    parentExplanation = "Today we practiced an engaging developmental learning activity."
+                Language.KANNADA -> LocalizedActivityContent(
+                    "ಬೆಳವಣಿಗೆ ಚಟುವಟಿಕೆ",
+                    listOf("ಕೇಂದ್ರದ ವಸ್ತುಗಳು"),
+                    listOf("ಚಾಪೆಯಲ್ಲಿ ಕುಳಿತು ಆತ್ಮೀಯವಾಗಿ ಮಾತನಾಡಿ", "ವಸ್ತುಗಳನ್ನು ಹಿಡಿಯುವ ಅಭ್ಯಾಸ ಮಾಡಿಸಿ", "ನಗು ಮತ್ತು ಚಪ್ಪಾಳೆಯಿಂದ ಪ್ರೋತ್ಸಾಹಿಸಿ"),
+                    "ಆಸಕ್ತಿ, ಗಮನ ಮತ್ತು ಕೈ ಚಲನೆಯನ್ನು ಗಮನಿಸಿ.",
+                    "ಇಂದು ಆನಂದದಾಯಕ ಕಲಿಕಾ ಚಟುವಟಿಕೆ ಅಭ್ಯಾಸ ಮಾಡಲಾಯಿತು."
+                )
+                Language.MARATHI -> LocalizedActivityContent(
+                    "विकासात्मक उपक्रम",
+                    listOf("केंद्रातील साहित्य"),
+                    listOf("चटईवर बसून मुलाशी गप्पा मारा", "वस्तू धरण्याचा व ठेवण्याचा सराव घ्या", "टाळ्या वाजवून कौतुक करा"),
+                    "मुलाचा उत्साह, एकाग्रता आणि हाताची हालचाल पहा.",
+                    "आज मुलासोबत आनंददायी शिकण्याचा उपक्रम घेतला."
+                )
+                Language.TAMIL -> LocalizedActivityContent(
+                    "வளர்ச்சி விளையாட்டு",
+                    listOf("மையப் பொருட்கள்"),
+                    listOf("பாயில் வசதியாக அமர்ந்து பேசவும்", "பொருட்களைப் பிடித்து வைக்கப் பயிற்சி அளிக்கவும்", "புன்னகை மற்றும் கைதட்டலுடன் பாராட்டவும்"),
+                    "ஆர்வம், கவனம் மற்றும் கை அசைவுகளைக் கவனிக்கவும்.",
+                    "இன்று மகிழ்ச்சியான கற்றல் செயல்பாட்டைப் பயிற்சி செய்தோம்."
+                )
+                Language.ODIA -> LocalizedActivityContent(
+                    "ବିକାଶମୂଳକ କାର୍ଯ୍ୟକଳାପ",
+                    listOf("କେନ୍ଦ୍ରର ସାମଗ୍ରୀ"),
+                    listOf("ମସିଣାରେ ଆରାମରେ ବସି କଥା ହୁଅନ୍ତୁ", "ବସ୍ତୁ ଧରିବା ଓ ରଖିବା ଅଭ୍ୟାସ କରାନ୍ତୁ", "ହସ ଓ ତାଳି ସହ ପ୍ରଶଂସା କରନ୍ତୁ"),
+                    "ଆଗ୍ରହ, ଧ୍ୟାନ ଓ ହାତ ଚଳନ ଦେଖନ୍ତୁ।",
+                    "ଆଜି ଶିଶୁ ସହ ଏକ ଆନନ୍ଦଦାୟକ ଶିକ୍ଷଣ କାର୍ଯ୍ୟକଳାପ କରାଗଲା।"
+                )
+                Language.GUJARATI -> LocalizedActivityContent(
+                    "વિકાસલક્ષી પ્રવૃત્તિ",
+                    listOf("કેન્દ્રની સામગ્રી"),
+                    listOf("ચાદરી પર આરામથી બેસી વાત કરો", "વસ્તુઓ પકડવા અને મૂકવાની પ્રેક્ટિસ કરાવો", "હસીને અને તાળી પાડીને બિરદાવો"),
+                    "રસ, ધ્યાન અને હાથની હલનચલનનું નિરીક્ષણ કરો.",
+                    "આજે આનંદદાયક વિકાસલક્ષી પ્રવૃત્તિનો અભ્યાસ કર્યો."
+                )
+                Language.PUNJABI -> LocalizedActivityContent(
+                    "ਵਿਕਾਸ ਗਤੀਵਿਧੀ",
+                    listOf("ਕੇਂਦਰ ਦੀ ਸਮੱਗਰੀ"),
+                    listOf("ਚਟਾਈ 'ਤੇ ਆਰਾਮ ਨਾਲ ਬੈਠ ਕੇ ਗੱਲ ਕਰੋ", "ਚੀਜ਼ਾਂ ਫੜਨ ਤੇ ਰੱਖਣ ਦਾ ਅਭਿਆਸ ਕਰਵਾਓ", "ਮੁਸਕਾਨ ਅਤੇ ਤਾੜੀਆਂ ਨਾਲ ਹੌਸਲਾ ਵਧਾਓ"),
+                    "ਦਿਲਚਸਪੀ, ਧਿਆਨ ਅਤੇ ਹੱਥਾਂ ਦੀ ਹਰਕਤ ਦੇਖੋ।",
+                    "ਅੱਜ ਅਸੀਂ ਦਿਲਚਸਪ ਵਿਕਾਸ ਗਤੀਵਿਧੀ ਦਾ ਅਭਿਆਸ ਕੀਤਾ।"
+                )
+                Language.ENGLISH -> LocalizedActivityContent(
+                    "Developmental Activity",
+                    listOf("Center materials"),
+                    listOf("Sit comfortably on mat with the child", "Practice holding and placing physical items", "Praise the child with smiles and claps"),
+                    "Observe engagement, focus, and hand movement.",
+                    "Today we practiced an engaging developmental learning activity."
                 )
             }
         }

@@ -123,7 +123,13 @@ fun AttendanceDialog(
                                 text = "$presentCount " + when (state.currentLanguage) {
                                     Language.TELUGU -> "హాజరు"
                                     Language.HINDI -> "उपस्थित"
-                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Present"
+                                    Language.KANNADA -> "ಹಾಜರು"
+                                    Language.MARATHI -> "हजर"
+                                    Language.TAMIL -> "வருகை"
+                                    Language.ODIA -> "ଉପସ୍ଥିତ"
+                                    Language.GUJARATI -> "હાજર"
+                                    Language.PUNJABI -> "ਹਾਜ਼ਰ"
+                                    Language.ENGLISH -> "Present"
                                 },
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
@@ -143,7 +149,13 @@ fun AttendanceDialog(
                                 text = "$absentCount " + when (state.currentLanguage) {
                                     Language.TELUGU -> "గైర్హాజరు"
                                     Language.HINDI -> "अनुपस्थित"
-                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Absent"
+                                    Language.KANNADA -> "ಗೈರು"
+                                    Language.MARATHI -> "गैरहजर"
+                                    Language.TAMIL -> "இல்லை"
+                                    Language.ODIA -> "ଅନୁପସ୍ଥିତ"
+                                    Language.GUJARATI -> "ગેરહાજર"
+                                    Language.PUNJABI -> "ਗੈਰਹਾਜ਼ਰ"
+                                    Language.ENGLISH -> "Absent"
                                 },
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
@@ -270,7 +282,7 @@ fun AttendanceDialog(
         },
         confirmButton = {
             Button(
-                onClick = { viewModel.setAttendanceDialogOpen(false) },
+                onClick = { viewModel.saveBulkAttendanceFromDialog() },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary

@@ -37,6 +37,13 @@ data class ChildEntity(
         if (dobEpochMs > 0L) return dobEpochMs
         return nowMs - (ageYears.coerceAtLeast(0) * 365L * 86_400_000L) - (60L * 86_400_000L)
     }
+
+    val ageMonths: Int
+        get() = if (dobEpochMs > 0L) {
+            (((System.currentTimeMillis() - dobEpochMs).coerceAtLeast(0L)) / (30L * 86_400_000L)).toInt()
+        } else {
+            ageYears.coerceAtLeast(0) * 12
+        }
 }
 
 @Entity(

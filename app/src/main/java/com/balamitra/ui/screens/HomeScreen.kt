@@ -154,12 +154,6 @@ fun HomeScreen(
                     onClick = { viewModel.setAttendanceDialogOpen(true) },
                     primary = true
                 )
-                ActionKeyButton(
-                    text = s.observeTitle,
-                    icon = Icons.Default.Mic,
-                    onClick = { viewModel.setUniversalVoiceOpen(true) },
-                    primary = false
-                )
                 Text(
                     "${s.mealDistributed} · ${s.mealMenuLabel}: ${status.mealMenu}",
                     fontSize = 13.5.sp,

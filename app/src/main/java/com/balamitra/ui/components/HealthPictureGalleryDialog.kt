@@ -147,7 +147,7 @@ fun HealthPictureGalleryDialog(
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                         ) {
                             Text(
-                                selectedChild?.let { "${it.name} (${it.ageYears}y)" } ?: HealthGalleryStrings.selectChildLabel(lang),
+                                selectedChild?.let { "${it.name} (${com.balamitra.core.localization.ExtendedStrings.ageLabel(lang, it.ageMonths, it.ageYears)})" } ?: HealthGalleryStrings.selectChildLabel(lang),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -158,7 +158,7 @@ fun HealthPictureGalleryDialog(
                         ) {
                             state.children.forEach { c ->
                                 DropdownMenuItem(
-                                    text = { Text("${c.name} (${c.ageYears}y)", fontSize = 12.5.sp) },
+                                    text = { Text("${c.name} (${com.balamitra.core.localization.ExtendedStrings.ageLabel(lang, c.ageMonths, c.ageYears)})", fontSize = 12.5.sp) },
                                     onClick = {
                                         selectedChild = c
                                         childMenuExpanded = false

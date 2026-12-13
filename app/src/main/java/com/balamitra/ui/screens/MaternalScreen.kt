@@ -373,9 +373,31 @@ private fun PregnantDetailView(
                     OutlinedTextField(value = weightText, onValueChange = { weightText = it }, label = { Text(MaternalStrings.weightKgLabel(lang)) }, modifier = Modifier.weight(1f))
                     OutlinedTextField(value = hbText, onValueChange = { hbText = it }, label = { Text("Hb (g/dL)") }, modifier = Modifier.weight(1f))
                 }
+                val bpSysLabel = when (lang) {
+                    Language.TELUGU -> "పై BP (Sys)"
+                    Language.HINDI -> "ऊपरी बीपी (Sys)"
+                    Language.KANNADA -> "ಮೇಲಿನ ಬಿಪಿ (Sys)"
+                    Language.MARATHI -> "वरचा बीपी (Sys)"
+                    Language.TAMIL -> "மேல் அழுத்தம் (BP)"
+                    Language.ODIA -> "ଉପର ବିପି (Sys)"
+                    Language.GUJARATI -> "ઉપરનું બીપી (Sys)"
+                    Language.PUNJABI -> "ਉੱਪਰਲਾ ਬੀਪੀ (Sys)"
+                    Language.ENGLISH -> "BP Sys"
+                }
+                val bpDiaLabel = when (lang) {
+                    Language.TELUGU -> "కింది BP (Dia)"
+                    Language.HINDI -> "निचला बीपी (Dia)"
+                    Language.KANNADA -> "ಕೆಳಗಿನ ಬಿಪಿ (Dia)"
+                    Language.MARATHI -> "खालचा बीपी (Dia)"
+                    Language.TAMIL -> "கீழ் அழுத்தம் (BP)"
+                    Language.ODIA -> "ତଳ ବିପି (Dia)"
+                    Language.GUJARATI -> "નીચેનું બીપી (Dia)"
+                    Language.PUNJABI -> "ਹੇਠਲਾ ਬੀਪੀ (Dia)"
+                    Language.ENGLISH -> "BP Dia"
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(value = bpSysText, onValueChange = { bpSysText = it }, label = { Text("BP Sys") }, modifier = Modifier.weight(1f))
-                    OutlinedTextField(value = bpDiaText, onValueChange = { bpDiaText = it }, label = { Text("BP Dia") }, modifier = Modifier.weight(1f))
+                    OutlinedTextField(value = bpSysText, onValueChange = { bpSysText = it }, label = { Text(bpSysLabel) }, modifier = Modifier.weight(1f))
+                    OutlinedTextField(value = bpDiaText, onValueChange = { bpDiaText = it }, label = { Text(bpDiaLabel) }, modifier = Modifier.weight(1f))
                 }
                 OutlinedTextField(value = nutritionNote, onValueChange = { nutritionNote = it }, label = { Text(MaternalStrings.nutritionNotesLabel(lang)) }, modifier = Modifier.fillMaxWidth())
 
