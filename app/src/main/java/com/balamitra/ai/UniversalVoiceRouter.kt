@@ -60,21 +60,21 @@ object UniversalVoiceRouter {
         val lower = clean.lowercase()
 
         // 1. Daily Summary Command
-        if (containsAny(lower, "summary", "సారాంశం", "सारांश", "ಸಾರಾಂಶ", "daily work", "today report")) {
+        if (containsAny(lower, "summary", "saramsam", "saaransh", "సారాంశం", "सारांश", "ಸಾರಾಂಶ", "सुरी", "सुमरी", "சுருக்கம்", "ସାରାଂଶ", "સારાંશ", "ਸਾਰ", "daily work", "today report")) {
             return VoiceCommandResult.DailySummary(
                 reply(lang, "Generating today's Anganwadi daily summary.", "నేటి అంగన్‌వాడీ సారాంశాన్ని చూపుతున్నాను.", "आज का आंगनवाड़ी सारांश दिखा रही हूँ।", "ಇಂದಿನ ಅಂಗನವಾಡಿ ಸಾರಾಂಶ ತೋರಿಸಲಾಗುತ್ತಿದೆ.", "आजचा अंगणवाडी सारांश दाखवत आहे.")
             )
         }
 
         // 2. Export / Report Command
-        if (containsAny(lower, "export", "csv", "poshan", "report", "నివేదిక", "रिपोर्ट", "ವರದಿ", "अहवाल")) {
+        if (containsAny(lower, "export", "csv", "poshan", "report", "nivedika", "ahval", "varadi", "నివేదిక", "रिपोर्ट", "ವರದಿ", "अहवाल", "அறிக்கை", "ରିପୋର୍ଟ", "અહેવાલ", "ਰਿਪੋਰਟ")) {
             return VoiceCommandResult.ExportPoshanReport(
                 reply(lang, "Opening Poshan Tracker & Monthly Reports.", "పోషణ్ ట్రాకర్ మరియు నెలవారీ నివేదికను తెరుస్తున్నాను.", "पोषण ट्रैकर और मासिक रिपोर्ट खोल रही हूँ।", "ಪೋಷಣ್ ಟ್ರ್ಯಾಕರ್ ವರದಿ ತೆರೆಯಲಾಗುತ್ತಿದೆ.", "पोषण ट्रॅकर अहवाल उघडत आहे.")
             )
         }
 
         // 3. Disease & Health Picture Gallery Command
-        if (containsAny(lower, "gallery", "picture", "disease", "cataract", "bow leg", "knock knee", "గ్యాలరీ", "చిత్ర", "వ్యాధి", "गैलरी", "चित्र", "रोग", "ಗ್ಯಾಲರಿ", "ಚಿತ್ರ", "गॅलरी", "आजार")) {
+        if (containsAny(lower, "gallery", "picture", "disease", "cataract", "suklam", "motiabind", "bow leg", "knock knee", "chitra", "tasveer", "bomma", "గ్యాలరీ", "చిత్ర", "వ్యాధి", "गैलरी", "चित्र", "रोग", "ಗ್ಯಾಲರಿ", "ಚಿತ್ರ", "गॅलरी", "आजार", "படம்", "நோய்", "ଚିତ୍ର", "ଗ୍ୟାଲେରୀ", "ગેલેરી", "તસવીર", "ਤਸਵੀਰ", "ਗੈਲਰੀ")) {
             val matchedChild = matchChild(lower, children)
             return VoiceCommandResult.OpenHealthGallery(
                 matchedChild,
@@ -83,7 +83,7 @@ object UniversalVoiceRouter {
         }
 
         // 4. Health Checklist Command
-        if (containsAny(lower, "health check", "checklist", "ఆరోగ్య", "स्वास्थ्य जांच", "ಆರೋಗ್ಯ", "आरोग्य तपासणी", "referral", "రిఫరల్")) {
+        if (containsAny(lower, "health check", "checklist", "arogya", "aarogya", "swasthya", "tapaasani", "ఆరోగ్య", "स्वास्थ्य जांच", "ಆರೋಗ್ಯ", "आरोग्य तपासणी", "ஆரோக்கியம்", "ସ୍ୱାସ୍ଥ୍ୟ", "આરોગ્ય", "ਸਿਹਤ", "referral", "రిఫరల్")) {
             val matchedChild = matchChild(lower, children)
             return VoiceCommandResult.OpenHealthChecklist(
                 matchedChild,
@@ -91,11 +91,11 @@ object UniversalVoiceRouter {
             )
         }
 
-        // 4. Mark Attendance Command
-        if (containsAny(lower, "attendance", "present", "absent", "హాజరు", "ఉపస్థితి", "उपस्थिति", "ಹಾಜರಾತಿ", "हजेरी")) {
+        // 4b. Mark Attendance Command (includes Romanized regional: haazaru, hajar, haazri, upasthit, gairhaazaru, gairhajar, raaledu, vachadu)
+        if (containsAny(lower, "attendance", "present", "absent", "haazaru", "hajar", "haajar", "haazri", "hazri", "haziri", "hajir", "upasthit", "upasthiti", "gairhaazaru", "gairhajar", "gairhaazri", "gair", "anupasthit", "raaledu", "raledu", "vachadu", "vachindi", "ochadu", "ochindi", "హాజరు", "ఉపస్థితి", "గైరు", "उपस्थिति", "हाजिर", "गैरहाजिर", "अनुपस्थित", "ಹಾಜರಾತಿ", "ಗೈರು", "हजेरी", "गैरहजर", "வருகை", "உள்ளே", "ଉପସ୍ଥିତି", "ଅନୁପସ୍ଥିତ", "હાજરી", "ગેરહાજર", "ਹਾਜ਼ਰੀ", "ਗੈਰਹਾਜ਼ਰ")) {
             val matchedChild = matchChild(lower, children)
             if (matchedChild != null) {
-                val isAbsent = containsAny(lower, "absent", "గైరు", "अनुपस्थित", "ಗೈರು", "गैरहजर")
+                val isAbsent = containsAny(lower, "absent", "gairhaazaru", "gairhajar", "gairhaazri", "gair", "anupasthit", "raaledu", "raledu", "nahi aaya", "nahi aayi", "గైరు", "రాలేదు", "अनुपस्थित", "गैरहाजिर", "ಗೈರು", "गैरहजर", "இல்லை", "ଅନୁପସ୍ଥିତ", "ગેરહાજર", "ਗੈਰਹਾਜ਼ਰ")
                 return VoiceCommandResult.MarkAttendanceConfirm(
                     matchedChild,
                     !isAbsent,
@@ -108,15 +108,24 @@ object UniversalVoiceRouter {
             )
         }
 
-        // 5. Data Entry Check (weight, height, meals, or developmental milestones -> route to structured extraction + confirmation)
+        // 5. Data Entry Check (weight, height, meals, milestones in native OR Romanized regional scripts -> direct Save/Don't Save popup)
         if (Regex("(?<![a-z])ate(?![a-z])").containsMatchIn(lower) || containsAny(
                 lower,
-                "kg", "kilo", "weight", "cm", "height", "rice", "dal", "egg", "milk", "banana", "khichdi", "meal", "food",
+                "kg", "kilo", "kilolu", "weight", "baruvu", "vajan", "wajan", "bhar", "edai", "ojon",
+                "cm", "height", "ettu", "unchai",
+                "rice", "dal", "egg", "milk", "banana", "khichdi", "roti", "meal", "food",
+                "annam", "pappu", "guddu", "guttu", "gudlu", "paalu", "arati", "tinnadu", "tinnadi", "maatalu", "rangulu",
+                "chawal", "daal", "anda", "doodh", "kela", "khaya", "khayi", "khadha",
+                "saadam", "sadam", "paruppu", "muttai", "saapittan", "bhat", "dimba",
                 "colour", "color", "instruction", "spoke", "walked", "milestone", "observation",
                 "బరువు", "కిలో", "కేజీ", "ఎత్తు", "అన్నం", "పప్పు", "గుడ్డు", "గుట్టు", "పాలు", "తిన్నాడు", "తిన్నది", "మాటలు", "రంగులు",
                 "वजन", "किलो", "चावल", "दाल", "अंडा", "दूध", "खाया", "खाई", "तिला",
                 "ತೂಕ", "ಕೆಜಿ", "ಅನ್ನ", "ಬೇಳೆ", "ಮೊಟ್ಟೆ", "ಹಾಲು", "ತಿಂದ",
-                "वजन", "किलो", "भात", "डाळ", "अंडे", "दूध", "खाल्ले"
+                "वजन", "किलो", "भात", "डाळ", "अंडे", "दूध", "खाल्ले",
+                "எடை", "கிலோ", "சாதம்", "முட்டை", "பால்",
+                "ଓଜନ", "କିଲୋ", "ଭାତ", "ଡାଲି", "ଅଣ୍ଡା",
+                "વજન", "કિલો", "ભાત", "દાળ", "ઈંડું",
+                "ਵਜ਼ਨ", "ਕਿਲੋ", "ਚੌਲ", "ਦਾਲ", "ਆਂਡਾ"
             )
         ) {
             return VoiceCommandResult.VoiceDataEntryDraft(
@@ -148,38 +157,32 @@ object UniversalVoiceRouter {
             )
         }
 
-        // 7. Navigation Commands
-        if (containsAny(lower, "pregnant", "postnatal", "maternal", "గర్భిణి", "గర్భవతి", "मातृ", "ಗರ್ಭಿಣಿ", "गरोदर")) {
+        // 7. Navigation Commands (includes Romanized regional words)
+        if (containsAny(lower, "pregnant", "postnatal", "maternal", "garbhini", "garbhavati", "garodar", "balinta", "prasuta", "anc", "pnc", "గర్భిణి", "గర్భవతి", "బాలింత", "मातृ", "गर्भवती", "ಗರ್ಭಿಣಿ", "गरोदर", "கர்ப்பிணி", "ଗର୍ଭବତୀ", "ગર્ભવતી", "ਗਰਭਵਤੀ")) {
             return VoiceCommandResult.Navigate(
                 "MATERNAL",
                 reply(lang, "Opening Maternal & Postnatal Care.", "మాతృ సంరక్షణ విభాగాన్ని తెరుస్తున్నాను.", "मातृ एवं शिशु देखभाल खोल रही हूँ।", "ತಾಯಿ ಆರೈಕೆ ವಿಭಾಗ ತೆರೆಯಲಾಗುತ್ತಿದೆ.", "मातृ सेवा विभाग उघडत आहे.")
             )
         }
-        if (containsAny(lower, "classroom", "teacher", "face", "ముఖ", "फेस", "ಮುಖ", "चेहरा")) {
+        if (containsAny(lower, "classroom", "teacher", "face", "taragati", "kaksha", "ముఖ", "फेस", "ಮುಖ", "चेहरा", "வகுப்பு", "ଶ୍ରେଣୀ", "વર્ગ", "ਕਲਾਸ")) {
             return VoiceCommandResult.Navigate(
                 "CLASSROOM",
                 reply(lang, "Opening Pre-Primary Classroom & Face Attendance.", "ప్రీ-ప్రైమరీ తరగతి విభాగాన్ని తెరుస్తున్నాను.", "प्री-प्राइमरी कक्षा खोल रही हूँ।", "ತರಗತಿ ವಿಭಾಗ ತೆರೆಯಲಾಗುತ್ತಿದೆ.", "पूर्व-प्राथमिक वर्ग उघडत आहे.")
             )
         }
-        if (containsAny(lower, "children", "kids", "register", "పిల్లలు", "बच्चे", "ಮಕ್ಕಳು", "मुले")) {
+        if (containsAny(lower, "children", "kids", "register", "pillalu", "bacche", "bachche", "makkalu", "mule", "పిల్లలు", "बच्चे", "ಮಕ್ಕಳು", "मुले", "குழந்தைகள்", "ପିଲାମାନେ", "બાળકો", "ਬੱਚੇ")) {
             return VoiceCommandResult.Navigate(
                 "CHILDREN",
                 reply(lang, "Opening Children Directory.", "పిల్లల జాబితాను తెరుస్తున్నాను.", "बच्चों की सूची खोल रही हूँ।", "ಮಕ್ಕಳ ನೋಂದಣಿ ತೆರೆಯಲಾಗುತ್ತಿದೆ.", "बाल नोंदणी उघडत आहे.")
             )
         }
-        if (containsAny(lower, "observe", "update", "entry", "నమోదు", "अपडेट", "ದಾಖಲಿಸಿ", "नोंदवा")) {
-            return VoiceCommandResult.Navigate(
-                "OBSERVE",
-                reply(lang, "Opening Observation & Update screen.", "పరిశీలన & అప్‌డేట్ స్క్రీన్ తెరుస్తున్నాను.", "अवलोकन और अपडेट स्क्रीन खोल रही हूँ।", "ವೀಕ್ಷಣೆ ಪರದೆ ತೆರೆಯಲಾಗುತ್ತಿದೆ.", "नोंद व अद्यतन स्क्रीन उघडत आहे.")
-            )
-        }
-        if (containsAny(lower, "insight", "dashboard", "analytics", "విశ్లేషణ", "विश्लेषण", "ವಿಶ್ಲೇಷಣೆ")) {
+        if (containsAny(lower, "insight", "dashboard", "analytics", "visleshana", "విశ్లేషణ", "विश्लेषण", "ವಿಶ್ಲೇಷಣೆ", "தகவல்கள்", "ତଥ୍ୟ", "વિશ્લેષણ", "ਵਿਸ਼ਲੇਸ਼ਣ")) {
             return VoiceCommandResult.Navigate(
                 "INSIGHTS",
                 reply(lang, "Opening Centre Insights.", "కేంద్రం విశ్లేషణ తెరుస్తున్నాను.", "केंद्र विश्लेषण खोल रही हूँ।", "ಕೇಂದ್ರ ವಿಶ್ಲೇಷಣೆ ತೆರೆಯಲಾಗುತ್ತಿದೆ.", "केंद्र विश्लेषण उघडत आहे.")
             )
         }
-        if (containsAny(lower, "today", "home", "నేడు", "आज", "ಇಂದು")) {
+        if (containsAny(lower, "today", "home", "nedu", "aaj", "indru", "నేడు", "आज", "ಇಂದು", "இன்று", "ଆଜି", "આજ", "ਅੱਜ")) {
             return VoiceCommandResult.Navigate(
                 "TODAY",
                 reply(lang, "Opening Today's Priorities.", "నేటి ప్రాధాన్యతలను తెరుస్తున్నాను.", "आज की प्राथमिकताएं खोल रही हूँ।", "ಇಂದಿನ ಆದ್ಯತೆ ತೆರೆಯಲಾಗುತ್ತಿದೆ.", "आजचे प्राधान्य उघडत आहे.")
@@ -236,5 +239,6 @@ object UniversalVoiceRouter {
             Language.HINDI -> hi
             Language.KANNADA -> kn
             Language.MARATHI -> mr
+            Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> en
         }
 }

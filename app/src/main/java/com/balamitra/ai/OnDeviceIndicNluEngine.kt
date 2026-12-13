@@ -133,7 +133,7 @@ class OnDeviceIndicNluEngine : LLMEngine {
 
             // Pattern 1: Explicit unit after number (most reliable: "12.8 కిలోలు", "12.8 kg", "12.8 కేజీలు")
             val unitAfterRegex = Regex(
-                """(?<!\d)(\d{1,2}(?:\.\d{1,2})?)(?!\d)\s*(?:kilos?|kgs?|kilo|కిలోలు|కిలోల|కిలోగ్రాములు|కిలోగ్రామ్|కిలో|కేజీలు|కేజీల|కేజీ|కేజి|కెజి|కెజీలు|కే\.జీ|किलोग्राम|किलो|ಕೆಜಿ|ಕಿಲೋ)""",
+                """(?<!\d)(\d{1,2}(?:\.\d{1,2})?)(?!\d)\s*(?:kilos?|kgs?|kilo|kilolu|కిలోలు|కిలోల|కిలోగ్రాములు|కిలోగ్రామ్|కిలో|కేజీలు|కేజీల|కేజీ|కేజి|కెజి|కెజీలు|కే\.జీ|किलोग्राम|किलो|ಕೆಜಿ|ಕಿಲೋ|கிலோ|କିଲୋ|કિલો|ਕਿਲੋ)""",
                 RegexOption.IGNORE_CASE
             )
             unitAfterRegex.find(normalized)?.let { m ->
@@ -143,7 +143,7 @@ class OnDeviceIndicNluEngine : LLMEngine {
 
             // Pattern 2: Weight keyword before number ("బరువు 12.8", "బరువు సుమారు 12.8", "weight is 12.8", "తೂಕ 12.8")
             val keywordBeforeRegex = Regex(
-                """(?:weight|wt|బరువు|వజన్|वजन|ತೂಕ)\s*(?:is|was|around|about|సుమారు|దాదాపు|ఉంది|ఉన్నది|గా|అయింది|వచ్చింది|है|आहे|ಇದೆ|:|=|-)?\s*(\d{1,2}(?:\.\d{1,2})?)(?!\d)""",
+                """(?:weight|wt|baruvu|vajan|wajan|bhar|edai|ojon|బరువు|వజన్|वजन|ತೂಕ|எடை|ଓଜନ|વજન|ਵਜ਼ਨ)\s*(?:is|was|around|about|hai|undi|ahe|ide|సుమారు|దాదాపు|ఉంది|ఉన్నది|గా|అయింది|వచ్చింది|है|आहे|ಇದೆ|:|=|-)?\s*(\d{1,2}(?:\.\d{1,2})?)(?!\d)""",
                 RegexOption.IGNORE_CASE
             )
             keywordBeforeRegex.find(normalized)?.let { m ->
@@ -191,19 +191,19 @@ class OnDeviceIndicNluEngine : LLMEngine {
             ?.takeIf { it in 0..12 }
             ?: contextChild?.ageYears ?: 4
 
-        // 5. Extract nutrition items (5 languages)
+        // 5. Extract nutrition items (9 languages + Romanized regional ASR)
         val foods = mutableListOf<String>()
-        if (lower.contains("rice") || text.contains("चावल") || text.contains("भात") || text.contains("అన్నం") || text.contains("బియ్యం") || text.contains("ಅನ್ನ")) foods.add("Rice")
-        if (lower.contains("dal") || lower.contains("daal") || text.contains("दाल") || text.contains("डाळ") || text.contains("పప్పు") || text.contains("ಬೇಳೆ")) foods.add("Dal")
-        if (lower.contains("banana") || text.contains("केला") || text.contains("केळे") || text.contains("అరటిపండు") || text.contains("అరటి") || text.contains("ಬಾಳೆಹಣ್ಣು")) foods.add("Banana")
-        if (lower.contains("egg") || lower.contains("guddu") || lower.contains("guttu") || lower.contains("gudlu") || text.contains("अंडा") || text.contains("अंडी") || text.contains("గుడ్డు") || text.contains("గుట్టు") || text.contains("గుడ్లు") || text.contains("కోడిగుడ్డు") || text.contains("ಮೊಟ್ಟೆ")) foods.add("Egg")
-        if (lower.contains("milk") || text.contains("दूध") || text.contains("పాలు") || text.contains("ಹಾಲು")) foods.add("Milk")
+        if (lower.contains("rice") || lower.contains("annam") || lower.contains("chawal") || lower.contains("bhat") || lower.contains("saadam") || lower.contains("sadam") || text.contains("चावल") || text.contains("भात") || text.contains("అన్నం") || text.contains("బియ్యం") || text.contains("ಅನ್ನ") || text.contains("சாதம்") || text.contains("ଭାତ") || text.contains("ભાત") || text.contains("ਚੌਲ")) foods.add("Rice")
+        if (lower.contains("dal") || lower.contains("daal") || lower.contains("pappu") || lower.contains("paruppu") || text.contains("दाल") || text.contains("डाळ") || text.contains("పప్పు") || text.contains("ಬೇಳೆ") || text.contains("பருப்பு") || text.contains("ଡାଲି") || text.contains("દાળ") || text.contains("ਦਾਲ")) foods.add("Dal")
+        if (lower.contains("banana") || lower.contains("arati") || lower.contains("kela") || text.contains("केला") || text.contains("केळे") || text.contains("అరటిపండు") || text.contains("అరటి") || text.contains("ಬಾಳೆಹಣ್ಣು") || text.contains("வாழைப்பழம்") || text.contains("କଦଳୀ") || text.contains("કેળું") || text.contains("ਕੇਲਾ")) foods.add("Banana")
+        if (lower.contains("egg") || lower.contains("guddu") || lower.contains("guttu") || lower.contains("gudlu") || lower.contains("anda") || lower.contains("muttai") || lower.contains("dimba") || text.contains("अंडा") || text.contains("अंडी") || text.contains("గుడ్డు") || text.contains("గుట్టు") || text.contains("గుడ్లు") || text.contains("కోడిగుడ్డు") || text.contains("ಮೊಟ್ಟೆ") || text.contains("முட்டை") || text.contains("ଅଣ୍ଡା") || text.contains("ઈંડું") || text.contains("ਆਂਡਾ")) foods.add("Egg")
+        if (lower.contains("milk") || lower.contains("paalu") || lower.contains("doodh") || lower.contains("paal") || text.contains("दूध") || text.contains("పాలు") || text.contains("ಹಾಲು") || text.contains("பால்") || text.contains("କ୍ଷୀର") || text.contains("દૂધ") || text.contains("ਦੁੱਧ")) foods.add("Milk")
         if (lower.contains("khichdi") || text.contains("खिचड़ी") || text.contains("కిచిడీ") || text.contains("ఖిచ్డీ") || text.contains("ಕಿಚಡಿ")) foods.add("Khichdi")
         if (lower.contains("roti") || lower.contains("chapati") || text.contains("रोटी") || text.contains("पोळी") || text.contains("రొట్టె") || text.contains("చపాతీ")) foods.add("Roti")
         if (lower.contains("upma") || text.contains("उपमा") || text.contains("ఉప్మా")) foods.add("Upma")
         if (lower.contains("ragi") || text.contains("రాగి") || text.contains("नाचणी") || text.contains("ರಾಗಿ")) foods.add("Ragi")
         if (lower.contains("fruit") || text.contains("फल") || text.contains("పండ్లు") || text.contains("పండు")) foods.add("Fruits")
-        if (lower.contains("vegetable") || text.contains("सब्जी") || text.contains("కూరగాయలు") || text.contains("కూర")) foods.add("Vegetables")
+        if (lower.contains("vegetable") || lower.contains("sabzi") || lower.contains("koora") || text.contains("सब्जी") || text.contains("కూరగాయలు") || text.contains("కూర")) foods.add("Vegetables")
 
         // 6. Extract development observations & identify domain
         val devObservations = mutableListOf<String>()

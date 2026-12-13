@@ -246,6 +246,10 @@ fun DirectVoiceSaveDialog(
         Language.HINDI -> "क्या विवरण सहेजें?"
         Language.KANNADA -> "ವಿವರಗಳನ್ನು ಉಳಿಸಬೇಕೇ?"
         Language.MARATHI -> "तपशील जतन करायचा का?"
+        Language.TAMIL -> "விவரங்களைச் சேமிக்கவா?"
+        Language.ODIA -> "ବିବରଣୀ ସଞ୍ଚୟ କରିବେ କି?"
+        Language.GUJARATI -> "વિગતો સાચવવી છે?"
+        Language.PUNJABI -> "ਕੀ ਵੇਰਵੇ ਸੇਵ ਕਰਨੇ ਹਨ?"
         Language.ENGLISH -> "Save Updated Details?"
     }
     val saveLabel = when (lang) {
@@ -253,6 +257,10 @@ fun DirectVoiceSaveDialog(
         Language.HINDI -> "सहेजें"
         Language.KANNADA -> "ಉಳಿಸಿ"
         Language.MARATHI -> "जतन करा"
+        Language.TAMIL -> "சேமி"
+        Language.ODIA -> "ସଞ୍ଚୟ କରନ୍ତୁ"
+        Language.GUJARATI -> "સાચવો"
+        Language.PUNJABI -> "ਸੇਵ ਕਰੋ"
         Language.ENGLISH -> "Save"
     }
     val cancelLabel = when (lang) {
@@ -260,6 +268,10 @@ fun DirectVoiceSaveDialog(
         Language.HINDI -> "रद्द करें"
         Language.KANNADA -> "ಬೇಡ / ರದ್ದು"
         Language.MARATHI -> "नको / रद्द"
+        Language.TAMIL -> "வேண்டாம் / ரத்து"
+        Language.ODIA -> "ବାତିଲ୍"
+        Language.GUJARATI -> "રદ કરો"
+        Language.PUNJABI -> "ਰੱਦ ਕਰੋ"
         Language.ENGLISH -> "Don't Save"
     }
 

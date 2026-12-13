@@ -156,8 +156,8 @@ fun HomeScreen(
                 )
                 ActionKeyButton(
                     text = s.observeTitle,
-                    icon = Icons.Default.EditNote,
-                    onClick = { viewModel.setActiveTab(AppTab.OBSERVE) },
+                    icon = Icons.Default.Mic,
+                    onClick = { viewModel.setUniversalVoiceOpen(true) },
                     primary = false
                 )
                 Text(

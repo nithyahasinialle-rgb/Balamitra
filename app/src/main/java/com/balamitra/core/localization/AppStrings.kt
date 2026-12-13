@@ -555,6 +555,10 @@ fun getStrings(language: Language): Strings {
         Language.HINDI -> HindiStrings
         Language.KANNADA -> KannadaStrings
         Language.MARATHI -> MarathiStrings
+        Language.TAMIL -> TamilStrings
+        Language.ODIA -> OdiaStrings
+        Language.GUJARATI -> GujaratiStrings
+        Language.PUNJABI -> PunjabiStrings
         Language.ENGLISH -> EnglishStrings
     }
 }
@@ -569,6 +573,10 @@ fun getDayOfWeekLocalized(calendarDay: Int, lang: Language): String {
             Language.HINDI -> "सोमवार"
             Language.KANNADA -> "ಸೋಮವಾರ"
             Language.MARATHI -> "सोमवार"
+            Language.TAMIL -> "திங்கள்"
+            Language.ODIA -> "ସୋମବାର"
+            Language.GUJARATI -> "સોમવાર"
+            Language.PUNJABI -> "ਸੋਮਵਾਰ"
             Language.ENGLISH -> "Monday"
         }
         Calendar.TUESDAY -> when (lang) {
@@ -576,6 +584,10 @@ fun getDayOfWeekLocalized(calendarDay: Int, lang: Language): String {
             Language.HINDI -> "मंगलवार"
             Language.KANNADA -> "ಮಂಗಳವಾರ"
             Language.MARATHI -> "मंगळवार"
+            Language.TAMIL -> "செவ்வாய்"
+            Language.ODIA -> "ମଙ୍ଗଳବାର"
+            Language.GUJARATI -> "મંગળવાર"
+            Language.PUNJABI -> "ਮੰਗਲਵਾਰ"
             Language.ENGLISH -> "Tuesday"
         }
         Calendar.WEDNESDAY -> when (lang) {
@@ -583,6 +595,10 @@ fun getDayOfWeekLocalized(calendarDay: Int, lang: Language): String {
             Language.HINDI -> "बुधवार"
             Language.KANNADA -> "ಬುಧವಾರ"
             Language.MARATHI -> "बुधवार"
+            Language.TAMIL -> "புதன்"
+            Language.ODIA -> "ବୁଧବାର"
+            Language.GUJARATI -> "બુધવાર"
+            Language.PUNJABI -> "ਬੁੱਧਵਾਰ"
             Language.ENGLISH -> "Wednesday"
         }
         Calendar.THURSDAY -> when (lang) {
@@ -590,6 +606,10 @@ fun getDayOfWeekLocalized(calendarDay: Int, lang: Language): String {
             Language.HINDI -> "गुरुवार"
             Language.KANNADA -> "ಗುರುವಾರ"
             Language.MARATHI -> "गुरुवार"
+            Language.TAMIL -> "வியாழன்"
+            Language.ODIA -> "ଗୁରୁବାର"
+            Language.GUJARATI -> "ગુરુવાર"
+            Language.PUNJABI -> "ਵੀਰਵਾਰ"
             Language.ENGLISH -> "Thursday"
         }
         Calendar.FRIDAY -> when (lang) {
@@ -597,6 +617,10 @@ fun getDayOfWeekLocalized(calendarDay: Int, lang: Language): String {
             Language.HINDI -> "शुक्रवार"
             Language.KANNADA -> "ಶುಕ್ರವಾರ"
             Language.MARATHI -> "शुक्रवार"
+            Language.TAMIL -> "வெள்ளி"
+            Language.ODIA -> "ଶುକ୍ରବାର"
+            Language.GUJARATI -> "શુક્રવાર"
+            Language.PUNJABI -> "ਸ਼ੁੱਕਰਵਾਰ"
             Language.ENGLISH -> "Friday"
         }
         Calendar.SATURDAY -> when (lang) {
@@ -604,6 +628,10 @@ fun getDayOfWeekLocalized(calendarDay: Int, lang: Language): String {
             Language.HINDI -> "शनिवार"
             Language.KANNADA -> "ಶನಿವಾರ"
             Language.MARATHI -> "शनिवार"
+            Language.TAMIL -> "சனி"
+            Language.ODIA -> "ଶନିବାର"
+            Language.GUJARATI -> "શનિવાર"
+            Language.PUNJABI -> "ਸ਼ਨਿੱਚਰਵਾਰ"
             Language.ENGLISH -> "Saturday"
         }
         else -> when (lang) {
@@ -611,6 +639,10 @@ fun getDayOfWeekLocalized(calendarDay: Int, lang: Language): String {
             Language.HINDI -> "रविवार"
             Language.KANNADA -> "ಭಾನುವಾರ"
             Language.MARATHI -> "रविवार"
+            Language.TAMIL -> "ஞாயிறு"
+            Language.ODIA -> "ରବିବାର"
+            Language.GUJARATI -> "રવિવાર"
+            Language.PUNJABI -> "ਐਤਵਾਰ"
             Language.ENGLISH -> "Sunday"
         }
     }

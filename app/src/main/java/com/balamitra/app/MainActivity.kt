@@ -158,9 +158,9 @@ fun BalamitraApp(
         containerColor = com.balamitra.ui.theme.WarmSandBackground,
         bottomBar = {
             val allowedTabs = when (state.userRole) {
-                UserRole.ANGANWADI_WORKER -> listOf(AppTab.TODAY, AppTab.CHILDREN, AppTab.MATERNAL, AppTab.OBSERVE, AppTab.INSIGHTS)
-                UserRole.PRE_PRIMARY_TEACHER -> listOf(AppTab.CHILDREN, AppTab.CLASSROOM, AppTab.OBSERVE, AppTab.INSIGHTS)
-                UserRole.COMBINED -> listOf(AppTab.TODAY, AppTab.CHILDREN, AppTab.MATERNAL, AppTab.CLASSROOM, AppTab.OBSERVE, AppTab.INSIGHTS)
+                UserRole.ANGANWADI_WORKER -> listOf(AppTab.TODAY, AppTab.CHILDREN, AppTab.MATERNAL, AppTab.INSIGHTS)
+                UserRole.PRE_PRIMARY_TEACHER -> listOf(AppTab.CHILDREN, AppTab.CLASSROOM, AppTab.INSIGHTS)
+                UserRole.COMBINED -> listOf(AppTab.TODAY, AppTab.CHILDREN, AppTab.MATERNAL, AppTab.CLASSROOM, AppTab.INSIGHTS)
             }
             val tabs = allowedTabs.map { tab ->
                 when (tab) {
@@ -168,7 +168,6 @@ fun BalamitraApp(
                     AppTab.CHILDREN -> com.balamitra.ui.components.BarTab(tab, s.navChildren, Icons.Outlined.SentimentSatisfied)
                     AppTab.MATERNAL -> com.balamitra.ui.components.BarTab(tab, ExtendedStrings.navMaternal(state.currentLanguage), Icons.Outlined.PregnantWoman)
                     AppTab.CLASSROOM -> com.balamitra.ui.components.BarTab(tab, ExtendedStrings.navClassroom(state.currentLanguage), Icons.Outlined.MenuBook)
-                    AppTab.OBSERVE -> com.balamitra.ui.components.BarTab(tab, s.navObserve, Icons.Outlined.EditNote)
                     AppTab.INSIGHTS -> com.balamitra.ui.components.BarTab(tab, s.navInsights, Icons.Outlined.Assignment)
                 }
             }
@@ -200,7 +199,6 @@ fun BalamitraApp(
                     AppTab.CHILDREN -> ChildrenScreen(state = state, viewModel = viewModel)
                     AppTab.MATERNAL -> MaternalScreen(state = state, viewModel = viewModel)
                     AppTab.CLASSROOM -> TeacherAttendanceScreen(state = state, viewModel = viewModel)
-                    AppTab.OBSERVE -> ObserveScreen(state = state, viewModel = viewModel)
                     AppTab.INSIGHTS -> InsightsScreen(state = state, viewModel = viewModel)
                 }
             }

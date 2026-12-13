@@ -206,7 +206,7 @@ fun InsightsScreen(
                             text = when (state.currentLanguage) {
                                 com.balamitra.core.model.Language.TELUGU -> "వివరాలు"
                                 com.balamitra.core.model.Language.HINDI -> "जांचें"
-                                com.balamitra.core.model.Language.ENGLISH, com.balamitra.core.model.Language.KANNADA, com.balamitra.core.model.Language.MARATHI -> "Inspect"
+                                com.balamitra.core.model.Language.ENGLISH, com.balamitra.core.model.Language.KANNADA, com.balamitra.core.model.Language.MARATHI, com.balamitra.core.model.Language.TAMIL, com.balamitra.core.model.Language.ODIA, com.balamitra.core.model.Language.GUJARATI, com.balamitra.core.model.Language.PUNJABI -> "Inspect"
                             },
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -292,7 +292,7 @@ fun InsightsScreen(
                                 text = when (state.currentLanguage) {
                                     com.balamitra.core.model.Language.TELUGU -> "వారపు హాజరు గణాంకాలు"
                                     com.balamitra.core.model.Language.HINDI -> "साप्ताहिक उपस्थिति रुझान"
-                                    com.balamitra.core.model.Language.ENGLISH, com.balamitra.core.model.Language.KANNADA, com.balamitra.core.model.Language.MARATHI -> "Weekly Attendance Trend"
+                                    com.balamitra.core.model.Language.ENGLISH, com.balamitra.core.model.Language.KANNADA, com.balamitra.core.model.Language.MARATHI, com.balamitra.core.model.Language.TAMIL, com.balamitra.core.model.Language.ODIA, com.balamitra.core.model.Language.GUJARATI, com.balamitra.core.model.Language.PUNJABI -> "Weekly Attendance Trend"
                                 },
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
@@ -407,7 +407,7 @@ fun InsightsScreen(
                                 text = when (state.currentLanguage) {
                                     com.balamitra.core.model.Language.TELUGU -> "పిల్లల పోషణ స్థితి వర్గీకరణ"
                                     com.balamitra.core.model.Language.HINDI -> "पोषण स्थिति वर्गीकरण (WHO)"
-                                    com.balamitra.core.model.Language.ENGLISH, com.balamitra.core.model.Language.KANNADA, com.balamitra.core.model.Language.MARATHI -> "Nutritional Status (WHO Standards)"
+                                    com.balamitra.core.model.Language.ENGLISH, com.balamitra.core.model.Language.KANNADA, com.balamitra.core.model.Language.MARATHI, com.balamitra.core.model.Language.TAMIL, com.balamitra.core.model.Language.ODIA, com.balamitra.core.model.Language.GUJARATI, com.balamitra.core.model.Language.PUNJABI -> "Nutritional Status (WHO Standards)"
                                 },
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold

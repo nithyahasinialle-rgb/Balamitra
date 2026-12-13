@@ -12,7 +12,11 @@ enum class Language(
     HINDI("hi", "Hindi", "हिन्दी", "hi-IN"),
     TELUGU("te", "Telugu", "తెలుగు", "te-IN"),
     KANNADA("kn", "Kannada", "ಕನ್ನಡ", "kn-IN"),
-    MARATHI("mr", "Marathi", "मराठी", "mr-IN")
+    MARATHI("mr", "Marathi", "मराठी", "mr-IN"),
+    TAMIL("ta", "Tamil", "தமிழ்", "ta-IN"),
+    ODIA("or", "Odia", "ଓଡ଼ିଆ", "or-IN"),
+    GUJARATI("gu", "Gujarati", "ગુજરાતી", "gu-IN"),
+    PUNJABI("pa", "Punjabi", "ਪੰਜਾਬੀ", "pa-IN")
 }
 
 enum class UserRole(val id: String) {

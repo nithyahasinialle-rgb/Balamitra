@@ -52,7 +52,6 @@ enum class AppTab {
     CHILDREN,
     MATERNAL,
     CLASSROOM,
-    OBSERVE,
     INSIGHTS
 }
 
@@ -919,13 +918,17 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
         val maternalTarget = result is VoiceCommandResult.OpenPregnant || result is VoiceCommandResult.OpenPostnatal ||
             (result is VoiceCommandResult.Navigate && result.destination == "MATERNAL")
         if (s.userRole == UserRole.PRE_PRIMARY_TEACHER && maternalTarget) {
-            val msg = when (s.currentLanguage) {
-                Language.TELUGU -> "గర్భిణీ, బాలింతల రికార్డులు అంగన్‌వాడీ కార్యకర్తకు మాత్రమే."
-                Language.HINDI -> "गर्भवती और धात्री महिलाओं के रिकॉर्ड केवल आंगनवाड़ी कार्यकर्ता के लिए हैं।"
-                Language.KANNADA -> "ಗರ್ಭಿಣಿ ಮತ್ತು ಬಾಣಂತಿಯರ ದಾಖಲೆಗಳು ಅಂಗನವಾಡಿ ಕಾರ್ಯಕರ್ತೆಗೆ ಮಾತ್ರ."
-                Language.MARATHI -> "गरोदर व स्तनदा मातांच्या नोंदी फक्त अंगणवाडी सेविकेसाठी आहेत."
-                else -> "Pregnancy and mother records are only for the Anganwadi worker."
-            }
+                val msg = when (s.currentLanguage) {
+                    Language.TELUGU -> "గర్భిణీ, బాలింతల రికార్డులు అంగన్‌వాడీ కార్యకర్తకు మాత్రమే."
+                    Language.HINDI -> "गर्भवती और धात्री महिलाओं के रिकॉर्ड केवल आंगनवाड़ी कार्यकर्ता के लिए हैं।"
+                    Language.KANNADA -> "ಗರ್ಭಿಣಿ ಮತ್ತು ಬಾಣಂತಿಯರ ದಾಖಲೆಗಳು ಅಂಗನವಾಡಿ ಕಾರ್ಯಕರ್ತೆಗೆ ಮಾತ್ರ."
+                    Language.MARATHI -> "गरोदर व स्तनदा मातांच्या नोंदी फक्त अंगणवाडी सेविकेसाठी आहेत."
+                    Language.TAMIL -> "கர்ப்பிணி மற்றும் தாய்மார்களின் பதிவுகள் அங்கன்வாடி பணியாளருக்கு மட்டுமே."
+                    Language.ODIA -> "ଗର୍ଭବତୀ ଓ ପ୍ରସୂତାଙ୍କ ରେକର୍ଡ କେବଳ ଅଙ୍ଗନୱାଡି କର୍ମୀଙ୍କ ପାଇଁ।"
+                    Language.GUJARATI -> "ગર્ભવતી અને પ્રસૂતા મહિલાઓના રેકોર્ડ માત્ર આંગણવાડી કાર્યકર માટે છે."
+                    Language.PUNJABI -> "ਗਰਭਵਤੀ ਅਤੇ ਦੁੱਧ ਪਿਲਾਉਣ ਵਾਲੀਆਂ ਮਾਵਾਂ ਦੇ ਰਿਕਾਰਡ ਸਿਰਫ਼ ਆਂਗਣਵਾੜੀ ਵਰਕਰ ਲਈ ਹਨ।"
+                    Language.ENGLISH -> "Pregnancy and mother records are only for the Anganwadi worker."
+                }
             _uiState.update { it.copy(universalVoiceReply = msg, toastMessage = msg) }
             return
         }
@@ -965,7 +968,6 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
                     "MATERNAL" -> AppTab.MATERNAL
                     "CLASSROOM" -> AppTab.CLASSROOM
                     "CHILDREN" -> AppTab.CHILDREN
-                    "OBSERVE" -> AppTab.OBSERVE
                     "INSIGHTS" -> AppTab.INSIGHTS
                     else -> AppTab.TODAY
                 }

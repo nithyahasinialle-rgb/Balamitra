@@ -109,6 +109,10 @@ fun ChildrenScreen(
                             Language.HINDI -> "आंगनवाड़ी विद्यार्थी प्रोफ़ाइल"
                             Language.KANNADA -> "ಅಂಗನವಾಡಿ ವಿದ್ಯಾರ್ಥಿ ಪ್ರೊಫೈಲ್"
                             Language.MARATHI -> "अंगणवाडी विद्यार्थी प्रोफाइल"
+                            Language.TAMIL -> "அங்கன்வாடி மாணவர் சுயவிவரம்"
+                            Language.ODIA -> "ଅଙ୍ଗନୱାଡି ଛାତ୍ର ପ୍ରୋଫାଇଲ୍"
+                            Language.GUJARATI -> "આંગણવાડી વિદ્યાર્થી પ્રોફાઇલ"
+                            Language.PUNJABI -> "ਆਂਗਣਵਾੜੀ ਵਿਦਿਆਰਥੀ ਪ੍ਰੋਫਾਈਲ"
                             Language.ENGLISH -> "Anganwadi Student Profile"
                         },
                         style = MaterialTheme.typography.titleMedium,
@@ -120,6 +124,10 @@ fun ChildrenScreen(
                             Language.HINDI -> "प्रवेश रजिस्टर 1 एवं पोषण ट्रैकर रिकॉर्ड"
                             Language.KANNADA -> "ದಾಖಲಾತಿ ರಿಜಿಸ್ಟರ್ 1 ಮತ್ತು ಪೋಷಣ್ ಟ್ರ್ಯಾಕರ್ ದಾಖಲೆ"
                             Language.MARATHI -> "नोंदणी रजिस्टर 1 व पोषण ट्रॅकर नोंद"
+                            Language.TAMIL -> "சேர்க்கை பதிவேடு 1 & போஷண் டிராக்கர்"
+                            Language.ODIA -> "ପଞ୍ଜୀକରଣ ରେଜିଷ୍ଟର 1 ଓ ପୋଷଣ ଟ୍ରାକର୍"
+                            Language.GUJARATI -> "નોંધણી રજિસ્ટર 1 અને પોષણ ટ્રેકર"
+                            Language.PUNJABI -> "ਦਾਖ਼ਲਾ ਰਜਿਸਟਰ 1 ਅਤੇ ਪੋਸ਼ਣ ਟਰੈਕਰ"
                             Language.ENGLISH -> "ICDS Register 1 & Poshan Tracker Record"
                         },
                         fontSize = 11.sp,
@@ -181,7 +189,7 @@ fun ChildrenScreen(
                             text = when (lang) {
                                 Language.TELUGU -> "అంగన్‌వాడీ పిల్లల రిజిస్టర్"
                                 Language.HINDI -> "आंगनवाड़ी बाल पंजीयन रजिस्टर"
-                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Anganwadi Master Register"
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Anganwadi Master Register"
                             },
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
@@ -191,7 +199,7 @@ fun ChildrenScreen(
                             text = when (lang) {
                                 Language.TELUGU -> "ఐసీడీఎస్ రిజిస్టర్ 1 & 4 (కుటుంబ సర్వే & హాజరు)"
                                 Language.HINDI -> "ICDS रजिस्टर 1 व 4 (पारिवारिक सर्वेक्षण व उपस्थिति)"
-                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "ICDS Register 1 & 4 (Family Survey & Enrollment)"
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "ICDS Register 1 & 4 (Family Survey & Enrollment)"
                             },
                             style = MaterialTheme.typography.bodyMedium,
                             fontSize = 11.5.sp,
@@ -221,7 +229,7 @@ fun ChildrenScreen(
                             text = when (lang) {
                                 Language.TELUGU -> "+ కొత్త నమోదు"
                                 Language.HINDI -> "+ नया पंजीयन"
-                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "+ Add Child"
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "+ Add Child"
                             },
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
@@ -262,7 +270,7 @@ fun ChildrenScreen(
                                 text = when (lang) {
                                     Language.TELUGU -> "బాచుపల్లి-1 అంగన్‌వాడీ కేంద్రం (కోడ్: 3601050201)"
                                     Language.HINDI -> "बाचुपल्ली-1 आंगनवाड़ी केंद्र (कोड: 3601050201)"
-                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Bachupally-1 AWC Centre (Code: 3601050201)"
+                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Bachupally-1 AWC Centre (Code: 3601050201)"
                                 },
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
@@ -272,7 +280,7 @@ fun ChildrenScreen(
                                 text = when (lang) {
                                     Language.TELUGU -> "మేడ్చల్ సెక్టార్ • కుత్బుల్లాపూర్ ప్రాజెక్ట్ • మొత్తం నమోదు: ${state.children.size} మంది"
                                     Language.HINDI -> "मेडचल सेक्टर • कुथबुल्लापुर प्रोजेक्ट • कुल पंजीकृत: ${state.children.size} बच्चे"
-                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Medchal Sector • Quthbullapur Project • Enrolled: ${state.children.size} children"
+                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Medchal Sector • Quthbullapur Project • Enrolled: ${state.children.size} children"
                                 },
                                 fontSize = 10.5.sp,
                                 color = Color(0xFF2C3E50)
@@ -314,7 +322,7 @@ fun ChildrenScreen(
                             text = when (lang) {
                                 Language.TELUGU -> "పేరు, ఐడీ, తల్లిదండ్రులు, వార్డ్ ద్వారా వెతకండి..."
                                 Language.HINDI -> "नाम, आईडी, माता-पिता या वार्ड से खोजें..."
-                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Search by name, ID, parents, ward..."
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Search by name, ID, parents, ward..."
                             },
                             fontSize = 12.sp,
                             color = Color(0xFF95A5A6)
@@ -349,7 +357,7 @@ fun ChildrenScreen(
                                     text = when (lang) {
                                         Language.TELUGU -> "మొత్తం (${state.children.size})"
                                         Language.HINDI -> "सभी (${state.children.size})"
-                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "All (${state.children.size})"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "All (${state.children.size})"
                                     },
                                     fontSize = 11.sp,
                                     fontWeight = if (activeFilter == ChildRegisterFilter.ALL) FontWeight.Bold else FontWeight.Normal
@@ -371,7 +379,7 @@ fun ChildrenScreen(
                                     text = when (lang) {
                                         Language.TELUGU -> "📦 6నెలలు-3సం: రేషన్ ($thrCount)"
                                         Language.HINDI -> "📦 6माह-3वर्ष: राशन ($thrCount)"
-                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "📦 6m-3y: THR ($thrCount)"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "📦 6m-3y: THR ($thrCount)"
                                     },
                                     fontSize = 11.sp,
                                     fontWeight = if (activeFilter == ChildRegisterFilter.THR_6M_3Y) FontWeight.Bold else FontWeight.Normal
@@ -393,7 +401,7 @@ fun ChildrenScreen(
                                     text = when (lang) {
                                         Language.TELUGU -> "🍲 3-6సం: భోజనం & పూర్వ విద్య ($hcmCount)"
                                         Language.HINDI -> "🍲 3-6वर्ष: भोजन व शिक्षा ($hcmCount)"
-                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "🍲 3-6y: HCM ($hcmCount)"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "🍲 3-6y: HCM ($hcmCount)"
                                     },
                                     fontSize = 11.sp,
                                     fontWeight = if (activeFilter == ChildRegisterFilter.HCM_3Y_6Y) FontWeight.Bold else FontWeight.Normal
@@ -415,7 +423,7 @@ fun ChildrenScreen(
                                     text = when (lang) {
                                         Language.TELUGU -> "🌟 ప్రత్యేక శ్రద్ధ ($specialCount)"
                                         Language.HINDI -> "🌟 विशेष आवश्यकता ($specialCount)"
-                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "🌟 Special Care ($specialCount)"
+                                        Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "🌟 Special Care ($specialCount)"
                                     },
                                     fontSize = 11.sp,
                                     fontWeight = if (activeFilter == ChildRegisterFilter.SPECIAL_NEEDS) FontWeight.Bold else FontWeight.Normal
@@ -466,7 +474,7 @@ fun ChildrenScreen(
                         text = when (lang) {
                             Language.TELUGU -> "రిజిస్టర్ రికార్డులు: ${filteredChildren.size} పిల్లలు"
                             Language.HINDI -> "पंजीकृत रिकॉर्ड: ${filteredChildren.size} बच्चे"
-                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Active Records: ${filteredChildren.size} children"
+                            Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Active Records: ${filteredChildren.size} children"
                         },
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -478,7 +486,7 @@ fun ChildrenScreen(
                             text = when (lang) {
                                 Language.TELUGU -> "ఫిల్టర్లు క్లియర్ చేయి"
                                 Language.HINDI -> "फ़िल्टर हटाएं"
-                                Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "Clear Filters"
+                                Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Clear Filters"
                             },
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -514,7 +522,7 @@ fun ChildrenScreen(
                                 text = when (lang) {
                                     Language.TELUGU -> "శోధన ఫలితాలు లేవు"
                                     Language.HINDI -> "कोई परिणाम नहीं मिला"
-                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "No Records Found"
+                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "No Records Found"
                                 },
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp
@@ -524,7 +532,7 @@ fun ChildrenScreen(
                                 text = when (lang) {
                                     Language.TELUGU -> "\"$searchQuery\" సరిపోయే రికార్డు లేదు. వేరే పేరుతో వెతకండి."
                                     Language.HINDI -> "\"$searchQuery\" से मेल खाता कोई रिकॉर्ड नहीं मिला।"
-                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "No child matched \"$searchQuery\". Try checking the spelling."
+                                    Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "No child matched \"$searchQuery\". Try checking the spelling."
                                 },
                                 fontSize = 11.5.sp,
                                 color = Color(0xFF7F8C8D)
@@ -677,7 +685,7 @@ fun ChildrenScreen(
                                         text = when (lang) {
                                             Language.TELUGU -> "📅 చేరిన తేదీ: $enrolledDateFormatted"
                                             Language.HINDI -> "📅 प्रवेश तिथि: $enrolledDateFormatted"
-                                            Language.ENGLISH, Language.KANNADA, Language.MARATHI -> "📅 Enrolled: $enrolledDateFormatted"
+                                            Language.ENGLISH, Language.KANNADA, Language.MARATHI, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "📅 Enrolled: $enrolledDateFormatted"
                                         },
                                         fontSize = 10.5.sp,
                                         fontWeight = FontWeight.Medium,

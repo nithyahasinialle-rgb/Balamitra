@@ -21,7 +21,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "रोग एवं स्वास्थ्य चित्र गैलरी"
         Language.KANNADA -> "ರೋಗ ಮತ್ತು ಆರೋಗ್ಯ ಚಿತ್ರ ಗ್ಯಾಲರಿ"
         Language.MARATHI -> "आजार व आरोग्य चित्र गॅलरी"
-        Language.ENGLISH -> "Disease & Health Picture Gallery"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Disease & Health Picture Gallery"
     }
 
     fun gallerySubtitle(lang: Language) = when (lang) {
@@ -29,7 +29,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "सामान्य बनाम रेफर गाइड • केवल प्रारंभिक जांच"
         Language.KANNADA -> "ಸಾಮಾನ್ಯ vs ರೆಫರ್ ಮಾರ್ಗದರ್ಶಿ • ಪ್ರಾಥಮಿಕ ತಪಾಸಣೆ ಮಾತ್ರ"
         Language.MARATHI -> "सामान्य विरुद्ध संदर्भ मार्गदर्शक • प्राथमिक तपासणी"
-        Language.ENGLISH -> "Visual Normal vs Refer Guide • Early Screening Only"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Visual Normal vs Refer Guide • Early Screening Only"
     }
 
     fun checkingChildLabel(lang: Language) = when (lang) {
@@ -37,7 +37,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "जांच किए जा रहे बच्चे:"
         Language.KANNADA -> "ಪರಿಶೀಲಿಸುತ್ತಿರುವ ಮಗು:"
         Language.MARATHI -> "तपासणी करत असलेले मूल:"
-        Language.ENGLISH -> "Checking Child:"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Checking Child:"
     }
 
     fun selectChildLabel(lang: Language) = when (lang) {
@@ -45,7 +45,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "बच्चा चुनें"
         Language.KANNADA -> "ಮಗುವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
         Language.MARATHI -> "मूल निवडा"
-        Language.ENGLISH -> "Select Child"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Select Child"
     }
 
     fun allCategoriesChip(lang: Language) = when (lang) {
@@ -53,7 +53,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "सभी (9)"
         Language.KANNADA -> "ಎಲ್ಲಾ (9)"
         Language.MARATHI -> "सर्व (9)"
-        Language.ENGLISH -> "All (9)"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "All (9)"
     }
 
     fun zoomLabel(lang: Language) = when (lang) {
@@ -61,7 +61,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "ज़ूम करें"
         Language.KANNADA -> "ಜೂಮ್"
         Language.MARATHI -> "झूम करा"
-        Language.ENGLISH -> "Zoom"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Zoom"
     }
 
     fun tapToEnlarge(lang: Language) = when (lang) {
@@ -69,7 +69,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "बड़ा देखने के लिए टैप करें"
         Language.KANNADA -> "ದೊಡ್ಡದಾಗಿ ನೋಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ"
         Language.MARATHI -> "मोठे पाहण्यासाठी टॅप करा"
-        Language.ENGLISH -> "Tap to enlarge"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Tap to enlarge"
     }
 
     fun signsToWatchLabel(lang: Language) = when (lang) {
@@ -77,7 +77,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "ध्यान देने योग्य लक्षण:"
         Language.KANNADA -> "ಗಮನಿಸಬೇಕಾದ ಲಕ್ಷಣಗಳು:"
         Language.MARATHI -> "लक्ष देण्यासारखी लक्षणे:"
-        Language.ENGLISH -> "Signs to Watch For:"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Signs to Watch For:"
     }
 
     fun foundSuggestDoctorBtn(childName: String?, lang: Language) = when (lang) {
@@ -85,7 +85,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "${childName ?: "बच्चे"} में दिखा? → डॉक्टर को दिखाएं"
         Language.KANNADA -> "${childName ?: "ಮಗು"}ನಲ್ಲಿ ಕಂಡುಬಂದಿದೆಯೇ? → ವೈದ್ಯರಿಗೆ ತೋರಿಸಿ"
         Language.MARATHI -> "${childName ?: "मुला"}मध्ये आढळले? → डॉक्टरांना दाखवा"
-        Language.ENGLISH -> "Found in ${childName ?: "Child"}? → Suggest Doctor Visit"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Found in ${childName ?: "Child"}? → Suggest Doctor Visit"
     }
 
     fun doctorSuggestedFor(childName: String, lang: Language) = when (lang) {
@@ -93,7 +93,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "$childName के लिए डॉक्टर के पास जाने की सलाह"
         Language.KANNADA -> "$childName ಅವರಿಗೆ ವೈದ್ಯರ ಭೇಟಿ ಸೂಚಿಸಲಾಗಿದೆ"
         Language.MARATHI -> "$childName साठी डॉक्टरांचा सल्ला सुचवला आहे"
-        Language.ENGLISH -> "Doctor Visit Suggested for $childName"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Doctor Visit Suggested for $childName"
     }
 
     fun doctorVisitSuggestedTitle(lang: Language) = when (lang) {
@@ -101,7 +101,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "डॉक्टर से मिलने की सलाह (PHC / RBSK)"
         Language.KANNADA -> "ವೈದ್ಯರ ಭೇಟಿ ಸೂಚಿಸಲಾಗಿದೆ (PHC / RBSK)"
         Language.MARATHI -> "डॉक्टरांना दाखवण्याचा सल्ला (PHC / RBSK)"
-        Language.ENGLISH -> "Doctor Visit Suggested (PHC / RBSK)"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Doctor Visit Suggested (PHC / RBSK)"
     }
 
     fun doctorVisitAlertBody(childName: String, lang: Language) = when (lang) {
@@ -109,7 +109,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "$childName में दिखे लक्षणों के लिए माता-पिता को PHC / RBSK / बाल रोग विशेषज्ञ को दिखाने की सलाह दें।"
         Language.KANNADA -> "$childName ಅವರಲ್ಲಿ ಕಂಡುಬಂದ ಲಕ್ಷಣಗಳಿಗಾಗಿ ಪೋಷಕರಿಗೆ PHC / RBSK ವೈದ್ಯರನ್ನು ಭೇಟಿ ಮಾಡಲು ತಿಳಿಸಿ."
         Language.MARATHI -> "$childName मध्ये आढळलेल्या लक्षणांसाठी पालकांना PHC / RBSK / बालरोगतज्ज्ञांना दाखवण्यास सांगा."
-        Language.ENGLISH -> "Concerning sign(s) observed in $childName. Please advise parents to consult a Doctor at PHC / RBSK / Pediatric clinic."
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Concerning sign(s) observed in $childName. Please advise parents to consult a Doctor at PHC / RBSK / Pediatric clinic."
     }
 
     fun shareWithParent(lang: Language) = when (lang) {
@@ -117,7 +117,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "माता-पिता को भेजें"
         Language.KANNADA -> "ಪೋಷಕರಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ"
         Language.MARATHI -> "पालकांना पाठवा"
-        Language.ENGLISH -> "Share with Parent"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Share with Parent"
     }
 
     fun openFullChecklist(lang: Language) = when (lang) {
@@ -125,7 +125,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "पूरी जांच सूची खोलें"
         Language.KANNADA -> "ಪೂರ್ಣ ಪಟ್ಟಿ ತೆರೆಯಿರಿ"
         Language.MARATHI -> "संपूर्ण तपासणी यादी उघडा"
-        Language.ENGLISH -> "Open Full Checklist"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Open Full Checklist"
     }
 
     fun screeningNotesLabel(lang: Language) = when (lang) {
@@ -133,7 +133,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "अतिरिक्त लिखित / वॉइस नोट्स"
         Language.KANNADA -> "ಹೆಚ್ಚುವರಿ ಲಿಖಿತ / ಧ್ವನಿ ಟಿಪ್ಪಣಿಗಳು"
         Language.MARATHI -> "अतिरिक्त लेखी / आवाज नोंदी"
-        Language.ENGLISH -> "Additional Written / Voice Notes"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Additional Written / Voice Notes"
     }
 
     fun guardianConsentPhoto(lang: Language) = when (lang) {
@@ -141,7 +141,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "फोटो के लिए अभिभावक की सहमति ली गई"
         Language.KANNADA -> "ಫೋಟೋಗೆ ಪೋಷಕರ ಅನುಮತಿ ಪಡೆಯಲಾಗಿದೆ"
         Language.MARATHI -> "फोटोसाठी पालकांची संमती घेतली आहे"
-        Language.ENGLISH -> "Guardian consent obtained for reference photo"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Guardian consent obtained for reference photo"
     }
 
     fun capturePhoto(hasPhoto: Boolean, lang: Language) = when (lang) {
@@ -149,7 +149,7 @@ object HealthGalleryStrings {
         Language.HINDI -> if (hasPhoto) "फोटो दोबारा लें ✓" else "फोटो खींचें"
         Language.KANNADA -> if (hasPhoto) "ಮತ್ತೆ ಫೋಟೋ ತೆಗೆಯಿರಿ ✓" else "ಫೋಟೋ ತೆಗೆಯಿರಿ"
         Language.MARATHI -> if (hasPhoto) "पुन्हा फोटो काढा ✓" else "फोटो काढा"
-        Language.ENGLISH -> if (hasPhoto) "Retake Photo ✓" else "Capture Clinical Photo"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> if (hasPhoto) "Retake Photo ✓" else "Capture Clinical Photo"
     }
 
     fun screeningOutcomeTitle(lang: Language) = when (lang) {
@@ -157,7 +157,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "जांच का निष्कर्ष"
         Language.KANNADA -> "ತಪಾಸಣೆಯ ಫಲಿತಾಂಶ"
         Language.MARATHI -> "तपासणीचा निष्कर्ष"
-        Language.ENGLISH -> "Screening Outcome"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Screening Outcome"
     }
 
     fun outcomeNoConcern(lang: Language) = when (lang) {
@@ -165,7 +165,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "1. कोई चिंताजनक लक्षण नहीं"
         Language.KANNADA -> "1. ಯಾವುದೇ ಆತಂಕಕಾರಿ ಲಕ್ಷಣಗಳಿಲ್ಲ"
         Language.MARATHI -> "1. कोणतीही चिंताजनक लक्षणे नाहीत"
-        Language.ENGLISH -> "1. No concerning signs observed"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "1. No concerning signs observed"
     }
 
     fun outcomeFollowUp(lang: Language) = when (lang) {
@@ -173,7 +173,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "2. अवलोकन दर्ज; फॉलो-अप की सलाह"
         Language.KANNADA -> "2. ವೀಕ್ಷಣೆ ದಾಖಲಾಗಿದೆ; ಫಾಲೋ-ಅಪ್ ಅಗತ್ಯ"
         Language.MARATHI -> "2. नोंद झाली; पाठपुरावा आवश्यक"
-        Language.ENGLISH -> "2. Observation recorded; follow-up recommended"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "2. Observation recorded; follow-up recommended"
     }
 
     fun outcomeMedicalEval(lang: Language) = when (lang) {
@@ -181,7 +181,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "3. डॉक्टर की जांच आवश्यक (PHC/RBSK)"
         Language.KANNADA -> "3. ವೈದ್ಯಕೀಯ ತಪಾಸಣೆ ಅಗತ್ಯ (PHC/RBSK)"
         Language.MARATHI -> "3. वैद्यकीय तपासणी आवश्यक (PHC/RBSK)"
-        Language.ENGLISH -> "3. Medical evaluation recommended (PHC/RBSK)"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "3. Medical evaluation recommended (PHC/RBSK)"
     }
 
     fun referralCommentsLabel(lang: Language) = when (lang) {
@@ -189,7 +189,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "रेफरल / फॉलो-अप टिप्पणी"
         Language.KANNADA -> "ರೆಫರಲ್ / ಫಾಲೋ-ಅಪ್ ಟಿಪ್ಪಣಿ"
         Language.MARATHI -> "संदर्भ / पाठपुरावा नोंदी"
-        Language.ENGLISH -> "Referral / Follow-up Comments"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Referral / Follow-up Comments"
     }
 
     fun saveAndReferBtn(lang: Language) = when (lang) {
@@ -197,7 +197,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "सहेजें और रेफरल बनाएं"
         Language.KANNADA -> "ಉಳಿಸಿ ಮತ್ತು ರೆಫರಲ್ ರಚಿಸಿ"
         Language.MARATHI -> "जतन करा व संदर्भ नोंदवा"
-        Language.ENGLISH -> "Save & Generate Referral"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Save & Generate Referral"
     }
 
     fun cancelBtn(lang: Language) = when (lang) {
@@ -205,7 +205,7 @@ object HealthGalleryStrings {
         Language.HINDI -> "रद्द करें"
         Language.KANNADA -> "ರದ್ದು"
         Language.MARATHI -> "रद्द करा"
-        Language.ENGLISH -> "Cancel"
+        Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> "Cancel"
     }
 
     fun category(id: String, lang: Language): LocalizedHealthCategory = when (id) {
@@ -238,7 +238,7 @@ object HealthGalleryStrings {
                 listOf("कवटीचा सपाटपणा किंवा असमानता", "असामान्यपणे लहान किंवा मोठे डोके", "टाळू फुगलेली किंवा खोल गेलेली असणे"),
                 "डोक्याचा घेर तपासण्यासाठी PHC / बालरोगतज्ज्ञांना दाखवा."
             )
-            Language.ENGLISH -> LocalizedHealthCategory(
+            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedHealthCategory(
                 "1. Head Shapes & Skull Structures",
                 "Normal: Smooth symmetrical rounding; fontanelle soft & flat.",
                 "Observe for marked asymmetry, unusually small/large head circumference, or bulging soft spot.",
@@ -275,7 +275,7 @@ object HealthGalleryStrings {
                 listOf("बाहुलीत पांढरा/धूसर डाग (मोतीबिंदू लक्षण)", "तिरळेपणा किंवा डोळ्यांची असमानता", "पिवळसर/फिकट डोळे किंवा स्त्राव"),
                 "तातडीने डॉक्टरांना दाखवा (PHC / RBSK / नेत्रतज्ज्ञ)."
             )
-            Language.ENGLISH -> LocalizedHealthCategory(
+            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedHealthCategory(
                 "2. Eye Abnormalities & Early Cataracts",
                 "Normal: Clear black pupil, symmetrical white sclera, steady gaze.",
                 "Observe in daylight for cloudy/white pupil reflex, squinting, or persistent watering.",
@@ -312,7 +312,7 @@ object HealthGalleryStrings {
                 listOf("खूप फिकट किंवा पांढरी थर असलेली जीभ", "जिभेची मर्यादित हालचाल (टंग-टाय)", "दुभंगलेले ओठ/टाळू किंवा तोंडात फोड"),
                 "रक्तक्षय किंवा तोंडाच्या तपासणीसाठी PHC / दंतवैद्यांना दाखवा."
             )
-            Language.ENGLISH -> LocalizedHealthCategory(
+            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedHealthCategory(
                 "3. Tongue Colour & Oral Abnormalities",
                 "Normal: Moist pink tongue, intact palate, smooth swallowing.",
                 "Observe for pale/white tongue, deep fissures, tongue-tie limiting lift, or cleft palate.",
@@ -349,7 +349,7 @@ object HealthGalleryStrings {
                 listOf("खूप खाली असलेले कान", "सपाट नाक आणि डोळ्यांचा तिरकसपणा", "चेहऱ्यात असामान्य असमानता"),
                 "विकास व तपासणीसाठी RBSK / बालरोगतज्ज्ञांना दाखवा."
             )
-            Language.ENGLISH -> LocalizedHealthCategory(
+            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedHealthCategory(
                 "4. Syndromic Facial Features",
                 "Normal: Proportional facial symmetry typical for family heritage.",
                 "Observe gently for upward/downward eye slant, low-set ears, or flat nasal bridge.",
@@ -386,7 +386,7 @@ object HealthGalleryStrings {
                 listOf("सतत तोंड उघडे ठेवून श्वास घेणे", "चिमटलेल्या नाकपुड्या / डोळ्यांखाली काळी वर्तुळे", "सतत घोरणे किंवा नाकातून बोलणे"),
                 "श्वसनमार्गाच्या तपासणीसाठी PHC / ENT तज्ज्ञांना दाखवा."
             )
-            Language.ENGLISH -> LocalizedHealthCategory(
+            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedHealthCategory(
                 "5. Chronic Adenoid Facies Appearance",
                 "Normal: Relaxed closed lips breathing quietly through the nose.",
                 "Observe if child constantly breathes through an open mouth with nasal congestion.",
@@ -423,7 +423,7 @@ object HealthGalleryStrings {
                 listOf("जादा किंवा चिकटलेली बोटे", "त्वचेवरील असामान्य किंवा पांढरे डाग", "मानेजवळ किंवा जांघेत सूज"),
                 "शारीरिक व त्वचा तपासणीसाठी PHC / RBSK डॉक्टरांना दाखवा."
             )
-            Language.ENGLISH -> LocalizedHealthCategory(
+            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedHealthCategory(
                 "6. Other Unusual Physical Features",
                 "Normal: Five distinct fingers/toes, smooth skin tone.",
                 "Observe for extra/fused digits, unusual skin patches, or swelling.",
@@ -460,7 +460,7 @@ object HealthGalleryStrings {
                 listOf("फिकट/पांढरी नखे (रक्तक्षयाचे लक्षण)", "चमच्याच्या आकाराची पातळ नखे", "फुगलेली किंवा ठिसूळ नखे"),
                 "हिमोग्लोबिन / रक्तक्षय तपासणीसाठी PHC डॉक्टरांना दाखवा."
             )
-            Language.ENGLISH -> LocalizedHealthCategory(
+            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedHealthCategory(
                 "7. Nail Abnormalities",
                 "Normal: Smooth pink nail beds with gentle convex curve.",
                 "Observe for spoon-shaped nails (koilonychia), very pale beds, or clubbing.",
@@ -497,7 +497,7 @@ object HealthGalleryStrings {
                 listOf("3 वर्षांनंतरही वाकडे पाय (Bow legs)", "4 वर्षांनंतरही गुडघे एकमेकांना लागणे (Knock knees)", "लंगडणे किंवा पायांच्या लांबीत फरक"),
                 "व्हिटॅमिन D व हाडांच्या तपासणीसाठी PHC / अस्थिरोगतज्ज्ञांना दाखवा."
             )
-            Language.ENGLISH -> LocalizedHealthCategory(
+            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedHealthCategory(
                 "8. Bone & Leg Orientation (Bow Legs / Knock Knees)",
                 "Normal: Mild toddler bowing (<2y) straightens naturally by age 3-4.",
                 "Observe standing alignment: wide gap at knees (bow legs) or ankles apart when knees touch (knock knees).",
@@ -534,7 +534,7 @@ object HealthGalleryStrings {
                 listOf("खांदे किंवा कंबरेच्या उंचीत फरक", "कणा बाजूला वाकलेला असणे (Scoliosis)", "खूप पुढे वाकणे किंवा ताठ बसण्यास त्रास"),
                 "पाठीच्या कण्याच्या तपासणीसाठी PHC / RBSK डॉक्टरांना दाखवा."
             )
-            Language.ENGLISH -> LocalizedHealthCategory(
+            Language.ENGLISH, Language.TAMIL, Language.ODIA, Language.GUJARATI, Language.PUNJABI -> LocalizedHealthCategory(
                 "9. Spinal & Posture Abnormalities",
                 "Normal: Level shoulders and straight vertical spine when bending forward.",
                 "Observe back symmetry, uneven shoulder height, or marked hunching/swayback.",
