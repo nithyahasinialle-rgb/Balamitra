@@ -50,9 +50,9 @@ class OnDeviceIndicNluEngine : LLMEngine {
         private val childNameAliases = listOf(
             Triple("child_raju", "Raju", listOf("raju", "రాజు", "राजू", "ರಾಜು", "ராஜு", "ରାଜୁ", "રાજુ", "ਰਾਜੂ")),
             Triple("child_lakshmi", "Lakshmi", listOf("lakshmi", "laxmi", "లక్ష్మి", "లక్ష్మీ", "लक्ष्मी", "ಲಕ್ಷ್ಮಿ", "லட்சுமி", "ଲକ୍ଷ୍ମୀ", "લક્ષ્મી", "ਲਕਸ਼ਮੀ")),
-            Triple("child_chitti", "Chitti", listOf("chitti", "చిట్టి", "चिट्टी", "ಚಿಟ್ಟಿ", "சிட்டி", "ଚିଟ୍ଟି", "ચિટ્ટી", "ਚਿੱਟੀ")),
+            Triple("child_chitti", "Chitti", listOf("chitti", "చిట్టి", "चिट्टी", "चिंटी", "चिट्टि", "ಚಿಟ್ಟಿ", "ಚಿಟ್ಟೀ", "சிட்டி", "ଚିଟ୍ଟି", "ચિટ્ટી", "ચિટી", "ਚਿੱਟੀ")),
             Triple("child_suresh", "Suresh", listOf("suresh", "సురేష్", "सुरेश", "ಸುರೇಶ್", "சுரேஷ்", "ସୁରେଶ", "સુરેશ", "ਸੁਰੇਸ਼")),
-            Triple("child_anita", "Anita", listOf("anita", "anitha", "అనిత", "అనితా", "अनिता", "ಅನಿತಾ", "அனிதா", "ଅନିତା", "અનિતા", "ਅਨੀਤਾ")),
+            Triple("child_anita", "Anita", listOf("anita", "anitha", "అనిత", "అనితా", "అనీత", "अनिता", "अनीता", "ಅನಿತಾ", "ಅನಿತ", "அனிதா", "ଅନିତା", "અનિતા", "અનીતા", "ਅਨੀਤਾ")),
             Triple("child_ramesh", "Ramesh", listOf("ramesh", "రమేష్", "रमेश", "ರಮೇಶ್", "ரமேஷ்", "ରମେଶ", "રમેશ", "ਰਮੇਸ਼")),
             Triple("child_bhavani", "Bhavani", listOf("bhavani", "భవాని", "भवानी", "ಭವಾನಿ", "பவானி", "ଭବାନୀ", "ભવાની", "ਭਵਾਨੀ")),
             Triple("child_gopi", "Gopi", listOf("gopi", "గోపి", "గోపీ", "गोपी", "ಗೋಪಿ", "கோபி", "ଗୋପୀ", "ગોપી", "ਗੋਪੀ")),
@@ -88,11 +88,25 @@ class OnDeviceIndicNluEngine : LLMEngine {
             "తొమ్మిది" to "9", "ఎనిమిది" to "8", "ఏడు" to "7", "ఆరు" to "6",
             "ఐదు" to "5", "నాలుగు" to "4", "మూడు" to "3", "రెండు" to "2",
             "ఒకటి" to "1", "ఒక" to "1", "సున్నా" to "0",
-            // Hindi / Marathi 1-20
+            // Hindi / Marathi 1-25 + half units
+            "साढ़े पंद्रह" to "15.5", "साढ़े चौदह" to "14.5", "साढ़े तेरह" to "13.5", "साढ़े बारह" to "12.5",
+            "साढ़े ग्यारह" to "11.5", "साढ़े दस" to "10.5", "साढ़े नौ" to "9.5", "साढ़े आठ" to "8.5",
+            "साढ़े सात" to "7.5", "साढ़े छह" to "6.5", "साढ़े पाँच" to "5.5", "साढ़े पांच" to "5.5",
+            "साढ़े चार" to "4.5", "साढ़े तीन" to "3.5", "ढाई" to "2.5", "अडीच" to "2.5", "डेढ़" to "1.5", "दीड" to "1.5",
+            "पच्चीस" to "25", "बीस" to "20", "वीस" to "20", "उन्नीस" to "19", "अठारह" to "18", "सत्रह" to "17", "सोलह" to "16",
             "पंद्रह" to "15", "चौदह" to "14", "तेरह" to "13", "बारह" to "12",
             "ग्यारह" to "11", "दस" to "10", "नौ" to "9", "आठ" to "8",
             "सात" to "7", "छह" to "6", "सहा" to "6", "पाँच" to "5", "पांच" to "5",
             "चार" to "4", "तीन" to "3", "दो" to "2", "दोन" to "2", "एक" to "1",
+            // Gujarati / Punjabi half-units ("સાડા", "અઢી", "દોઢ", "ਸਾਢੇ", "ਢਾਈ")
+            "સાડા પંદર" to "15.5", "સાડા ચૌદ" to "14.5", "સાડા તેર" to "13.5", "સાડા બાર" to "12.5",
+            "સાડા અગિયાર" to "11.5", "સાડા દસ" to "10.5", "સાડા નવ" to "9.5", "સાડા આઠ" to "8.5",
+            "સાડા સાત" to "7.5", "સાડા છ" to "6.5", "સાડા પાંચ" to "5.5", "સાડા ચાર" to "4.5",
+            "સાડા ત્રણ" to "3.5", "અઢી" to "2.5", "દોઢ" to "1.5",
+            "ਸਾਢੇ ਪੰਦਰਾਂ" to "15.5", "ਸਾਢੇ ਚੌਦਾਂ" to "14.5", "ਸਾਢੇ ਤੇਰਾਂ" to "13.5", "ਸਾਢੇ ਬਾਰਾਂ" to "12.5",
+            "ਸਾਢੇ ਗਿਆਰਾਂ" to "11.5", "ਸਾਢੇ ਦਸ" to "10.5", "ਸਾਢੇ ਨੌਂ" to "9.5", "ਸਾਢੇ ਅੱਠ" to "8.5",
+            "ਸਾਢੇ ਸੱਤ" to "7.5", "ਸਾਢੇ ਛੇ" to "6.5", "ਸਾਢੇ ਪੰਜ" to "5.5", "ਸਾਢੇ ਚਾਰ" to "4.5",
+            "ਸਾਢੇ ਤਿੰਨ" to "3.5", "ਢਾਈ" to "2.5", "ਡੇਢ" to "1.5",
             // Kannada 1-15
             "ಹದಿನೈದು" to "15", "ಹದಿನಾಲ್ಕು" to "14", "ಹದಿಮೂರು" to "13", "ಹನ್ನೆರಡು" to "12",
             "ಹನ್ನೊಂದು" to "11", "ಹತ್ತು" to "10", "ಒಂಬತ್ತು" to "9", "ಎಂಟು" to "8",
@@ -129,9 +143,9 @@ class OnDeviceIndicNluEngine : LLMEngine {
             for ((word, digit) in spokenNumberReplacements) {
                 out = out.replace(word, " $digit ")
             }
-            // Convert spoken decimal markers ("పాయింట్", "point", "दशमलव", "ಪಾಯಿಂಟ್", "dot") between digits
+            // Convert spoken decimal markers ("పాయింట్", "पॉइंट", "point", "दशमलव", "ಪಾಯಿಂಟ್", "dot") between digits
             out = out.replace(
-                Regex("""(\d+)\s*(?:పాయింట్|పాయింటు|పుల్లి|point|dot|दशमलव|ಪಾಯಿಂಟ್)\s*(\d+)""", RegexOption.IGNORE_CASE),
+                Regex("""(\d+)\s*(?:పాయింట్|పాయింటు|పుల్లి|point|dot|पॉइंट|पॉइन्ट|पॉईंट|दशमलव|ಪಾಯಿಂಟ್|பாயிண்ட்|ପଏଣ୍ଟ|પોઈન્ટ|ਪੁਆਇੰਟ)\s*(\d+)""", RegexOption.IGNORE_CASE),
                 "$1.$2"
             )
             // Convert "12 , 8" or "12 . 8" to "12.8"
@@ -153,7 +167,7 @@ class OnDeviceIndicNluEngine : LLMEngine {
 
             // Pattern 1: Explicit unit after number (most reliable: "12.8 కిలోలు", "12.8 kg", "12.8 కేజీలు")
             val unitAfterRegex = Regex(
-                """(?<!\d)(\d{1,2}(?:\.\d{1,2})?)(?!\d)\s*(?:kilos?|kgs?|kilo|kilolu|కిలోలు|కిలోల|కిలోగ్రాములు|కిలోగ్రామ్|కిలో|కేజీలు|కేజీల|కేజీ|కేజి|కెజి|కెజీలు|కే\.జీ|किलोग्राम|किलो|ಕೆಜಿ|ಕಿಲೋ|கிலோ|କିଲୋ|કિલો|ਕਿਲੋ)""",
+                """(?<!\d)(\d{1,2}(?:\.\d{1,2})?)(?!\d)\s*(?:kilos?|kgs?|kilo|kilolu|కిలోలు|కిలోల|కిలోగ్రాములు|కిలోగ్రామ్|కిలో|కేజీలు|కేజీల|కేజీ|కేజి|కెజి|కెజీలు|కే\.జీ|किलोग्राम|किलो|किग्रा|केजी|ಕೆಜಿ|ಕಿಲೋ|கிலோ|கேஜி|କିଲୋ|କେଜି|કિલો|કેજી|ਕਿਲੋ|ਕੇਜੀ)""",
                 RegexOption.IGNORE_CASE
             )
             unitAfterRegex.find(normalized)?.let { m ->
@@ -163,7 +177,7 @@ class OnDeviceIndicNluEngine : LLMEngine {
 
             // Pattern 2: Weight keyword before number ("బరువు 12.8", "బరువు సుమారు 12.8", "weight is 12.8", "తೂಕ 12.8")
             val keywordBeforeRegex = Regex(
-                """(?:weight|wt|baruvu|vajan|vazand|vajand|wajan|bhar|edai|ojon|वेट|బరువు|వజన్|वजन|वज़न|ತೂಕ|எடை|ଓଜନ|વજન|ਵਜ਼ਨ)\s*(?:is|was|around|about|hai|undi|ahe|ide|సుమారు|దాదాపు|ఉంది|ఉన్నది|గా|అయింది|వచ్చింది|है|आहे|ಇದೆ|:|=|-)?\s*(\d{1,2}(?:\.\d{1,2})?)(?!\d)""",
+                """(?:weight|wt|baruvu|vajan|vazand|vajand|wajan|bhar|edai|ojon|वेट|బరువు|వజన్|वजन|वज़न|ತೂಕ|எடை|ଓଜନ|વજન|ભાર|ਵਜ਼ਨ|ਭਾਰ)\s*(?:is|was|around|about|hai|undi|ahe|ide|సుమారు|దాదాపు|ఉంది|ఉన్నది|గా|అయింది|వచ్చింది|है|आहे|ಇದೆ|:|=|-)?\s*(\d{1,2}(?:\.\d{1,2})?)(?!\d)""",
                 RegexOption.IGNORE_CASE
             )
             keywordBeforeRegex.find(normalized)?.let { m ->
@@ -198,7 +212,7 @@ class OnDeviceIndicNluEngine : LLMEngine {
 
         // 3. Extract height if mentioned
         val heightRegex = Regex(
-            """(\d{2,3}(?:\.\d{1,2})?)\s*(?:cm|cms|centimeters?|సెం\.మీ|సెంటీమీటర్లు|सेमी|ಸೆಂ\.ಮೀ|செ\.மீ|ସେ\.ମି|સે\.મી|ਸੈਂ\.ਮੀ)""",
+            """(\d{2,3}(?:\.\d{1,2})?)\s*(?:cm|cms|centimeters?|సెం\.మీ|సెంటీమీటర్లు|సెంటీమీటర్|सेमी|सेन्टीमीटर|सेंटीमीटर|ಸೆಂ\.ಮೀ|ಸೆಂಟಿಮೀಟರ್|ಸೆಮಿ|செ\.மீ|சென்டிமீட்டர்|சென்டிமீடர்|செமி|ସେ\.ମି|ସେମି|ସେଣ୍ଟିମିଟର|સે\.મી|સેમી|સેન્ટિમીટર|ਸੈਂ\.ਮੀ|ਸੈਂਟੀਮੀਟਰ|ਸੈਮੀ)""",
             RegexOption.IGNORE_CASE
         )
         val heightCm = heightRegex.find(normalized)?.groupValues?.get(1)?.toDoubleOrNull()
@@ -217,10 +231,11 @@ class OnDeviceIndicNluEngine : LLMEngine {
         // 5. Extract nutrition items (9 languages + Romanized regional ASR)
         val foods = mutableListOf<String>()
         if (lower.contains("rice") || lower.contains("annam") || lower.contains("chawal") || lower.contains("bhat") || lower.contains("saadam") || lower.contains("sadam") || text.contains("चावल") || text.contains("भात") || text.contains("అన్నం") || text.contains("బియ్యం") || text.contains("ಅನ್ನ") || text.contains("சாதம்") || text.contains("ଭାତ") || text.contains("ભાત") || text.contains("ਚੌਲ")) foods.add("Rice")
-        if (lower.contains("dal") || lower.contains("daal") || lower.contains("pappu") || lower.contains("paruppu") || text.contains("दाल") || text.contains("डाळ") || text.contains("పప్పు") || text.contains("ಬೇಳೆ") || text.contains("பருப்பு") || text.contains("ଡାଲି") || text.contains("દાળ") || text.contains("ਦਾਲ")) foods.add("Dal")
-        if (lower.contains("banana") || lower.contains("arati") || lower.contains("kela") || text.contains("केला") || text.contains("केळे") || text.contains("అరటిపండు") || text.contains("అరటి") || text.contains("ಬಾಳೆಹಣ್ಣು") || text.contains("வாழைப்பழம்") || text.contains("କଦଳୀ") || text.contains("કેળું") || text.contains("ਕੇਲਾ")) foods.add("Banana")
-        if (lower.contains("egg") || lower.contains("guddu") || lower.contains("guttu") || lower.contains("gudlu") || lower.contains("anda") || lower.contains("muttai") || lower.contains("dimba") || text.contains("अंडा") || text.contains("अंडी") || text.contains("గుడ్డు") || text.contains("గుట్టు") || text.contains("గుడ్లు") || text.contains("కోడిగుడ్డు") || text.contains("ಮೊಟ್ಟೆ") || text.contains("முட்டை") || text.contains("ଅଣ୍ଡା") || text.contains("ઈંડું") || text.contains("ਆਂਡਾ")) foods.add("Egg")
+        if (lower.contains("dal") || lower.contains("daal") || lower.contains("pappu") || lower.contains("paruppu") || lower.contains("varan") || text.contains("दाल") || text.contains("डाळ") || text.contains("वरण") || text.contains("పప్పు") || text.contains("ಬೇಳೆ") || text.contains("பருப்பு") || text.contains("ଡାଲି") || text.contains("દાળ") || text.contains("ਦਾਲ")) foods.add("Dal")
+        if (lower.contains("banana") || lower.contains("arati") || lower.contains("kela") || lower.contains("keli") || text.contains("केला") || text.contains("केळे") || text.contains("केळी") || text.contains("केळ") || text.contains("అరటిపండు") || text.contains("అరటి") || text.contains("ಬಾಳೆಹಣ್ಣು") || text.contains("வாழைப்பழம்") || text.contains("କଦଳୀ") || text.contains("કેળું") || text.contains("ਕੇਲਾ")) foods.add("Banana")
+        if (lower.contains("egg") || lower.contains("guddu") || lower.contains("guttu") || lower.contains("gudlu") || lower.contains("anda") || lower.contains("muttai") || lower.contains("dimba") || text.contains("अंडा") || text.contains("अंडी") || text.contains("గుడ్డు") || text.contains("గుట్టు") || text.contains("గుడ్లు") || text.contains("కోడిగుడ్డు") || text.contains("ಮೊಟ್ಟೆ") || text.contains("முட்டை") || text.contains("ଅଣ୍ଡା") || text.contains("ઈંડું") || text.contains("ਆਂਡਾ") || text.contains("ਅੰਡਾ")) foods.add("Egg")
         if (lower.contains("milk") || lower.contains("paalu") || lower.contains("doodh") || lower.contains("paal") || text.contains("दूध") || text.contains("పాలు") || text.contains("ಹಾಲು") || text.contains("பால்") || text.contains("କ୍ଷୀର") || text.contains("દૂધ") || text.contains("ਦੁੱਧ")) foods.add("Milk")
+        if (lower.contains("spinach") || lower.contains("palak") || lower.contains("palakura") || lower.contains("keerai") || text.contains("पालक") || text.contains("పాలకూర") || text.contains("ಪಾಲಕ್") || text.contains("கீரை") || text.contains("ପାଳଙ୍ଗ") || text.contains("પાલક") || text.contains("ਪਾਲਕ")) foods.add("Spinach")
         if (lower.contains("khichdi") || text.contains("खिचड़ी") || text.contains("కిచిడీ") || text.contains("ఖిచ్డీ") || text.contains("ಕಿಚಡಿ")) foods.add("Khichdi")
         if (lower.contains("roti") || lower.contains("chapati") || text.contains("रोटी") || text.contains("पोळी") || text.contains("రొట్టె") || text.contains("చపాతీ")) foods.add("Roti")
         if (lower.contains("upma") || text.contains("उपमा") || text.contains("ఉప్మా")) foods.add("Upma")
