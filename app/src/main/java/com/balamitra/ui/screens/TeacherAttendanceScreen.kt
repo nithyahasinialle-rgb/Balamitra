@@ -659,7 +659,12 @@ fun TeacherAttendanceScreen(
                             ),
                             shape = RoundedCornerShape(8.dp)
                         ) {
-                            Text(if (isPresent) ui.presentLabel else ui.absentLabel, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
+                            Text(
+                                text = if (isPresent) ui.presentLabel else ui.absentLabel,
+                                color = Color.White,
+                                fontSize = 10.5.sp,
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                     }
                 }
@@ -730,6 +735,8 @@ private fun EnrollFaceConsentDialog(
                     Text(ui.consentCheckboxLabel, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
                 }
                 if (consent) {
+                    val guardianDone = guardianCaptured != null
+                    val childDone = captured != null
                     // 1. Guardian picture captured as part of consent verification
                     Button(
                         onClick = {
@@ -740,12 +747,26 @@ private fun EnrollFaceConsentDialog(
                                 enrollCameraPermLauncher.launch(Manifest.permission.CAMERA)
                             }
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = DeepBlack, contentColor = BrandYellowPrimary),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (guardianDone) Color(0xFF27AE60) else DeepBlack,
+                            contentColor = Color.White
+                        ),
+                        shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Icon(Icons.Default.PersonAdd, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(if (guardianCaptured == null) ui.captureGuardianBtn else ui.retakeGuardianBtn, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                        Icon(
+                            imageVector = Icons.Default.PersonAdd,
+                            contentDescription = null,
+                            tint = if (guardianDone) Color.White else BrandYellowPrimary,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = if (!guardianDone) ui.captureGuardianBtn else ui.retakeGuardianBtn,
+                            color = Color.White,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                     guardianCaptured?.let { gBmp ->
                         Image(bitmap = gBmp.asImageBitmap(), contentDescription = null, modifier = Modifier.height(90.dp).clip(RoundedCornerShape(8.dp)))
@@ -761,12 +782,26 @@ private fun EnrollFaceConsentDialog(
                                 enrollCameraPermLauncher.launch(Manifest.permission.CAMERA)
                             }
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = BrandYellowPrimary, contentColor = DeepBlack),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (childDone) Color(0xFF27AE60) else BrandYellowPrimary,
+                            contentColor = if (childDone) Color.White else DeepBlack
+                        ),
+                        shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(if (captured == null) ui.captureChildBtn else ui.retakeChildBtn, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                        Icon(
+                            imageVector = Icons.Default.CameraAlt,
+                            contentDescription = null,
+                            tint = if (childDone) Color.White else DeepBlack,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = if (!childDone) ui.captureChildBtn else ui.retakeChildBtn,
+                            color = if (childDone) Color.White else DeepBlack,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                     captured?.let { bmp ->
                         Image(bitmap = bmp.asImageBitmap(), contentDescription = null, modifier = Modifier.height(90.dp).clip(RoundedCornerShape(8.dp)))
@@ -775,14 +810,30 @@ private fun EnrollFaceConsentDialog(
             }
         },
         confirmButton = {
+            val canSave = consent && captured != null && guardianCaptured != null
             Button(
-                enabled = consent && captured != null && guardianCaptured != null,
+                enabled = canSave,
                 onClick = { captured?.let { onEnrolled(it, guardianName, guardianCaptured) } },
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF27AE60), contentColor = Color.White)
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF27AE60),
+                    contentColor = Color.White,
+                    disabledContainerColor = Color(0xFFE2E8F0),
+                    disabledContentColor = Color(0xFF475569)
+                )
             ) {
-                Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(ui.saveTemplateBtn, fontSize = 11.5.sp)
+                Icon(
+                    imageVector = Icons.Default.CheckCircle,
+                    contentDescription = null,
+                    tint = if (canSave) Color.White else Color(0xFF475569),
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = ui.saveTemplateBtn,
+                    color = if (canSave) Color.White else Color(0xFF475569),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold
+                )
             }
         },
         dismissButton = { OutlinedButton(onClick = onDismiss) { Text(ui.cancelBtn) } }
