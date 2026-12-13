@@ -96,6 +96,7 @@ data class BalamitraUiState(
     val pendingVoiceConfirmation: VoiceCommandResult? = null,
     val dailySummaryText: String? = null,
     val isDailySummaryDialogOpen: Boolean = false,
+    val childStoryTargetSection: com.balamitra.core.model.ChildSection? = null,
     val duplicateChildWarning: String? = null,
     val growthHistory: List<GrowthObservationEntity> = emptyList(),
     val nutritionHistory: List<NutritionObservationEntity> = emptyList(),
@@ -912,7 +913,8 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
             lang = s.currentLanguage,
             children = s.children,
             pregnantWomen = s.pregnantWomen,
-            postnatalWomen = s.postnatalWomen
+            postnatalWomen = s.postnatalWomen,
+            currentChild = s.selectedChild
         )
         // The pre-primary teacher has no access to maternal records; voice must not open them either.
         val maternalTarget = result is VoiceCommandResult.OpenPregnant || result is VoiceCommandResult.OpenPostnatal ||
@@ -938,9 +940,17 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
                 _uiState.update {
                     it.copy(
                         activeTab = AppTab.CHILDREN,
+                        childStoryTargetSection = result.section,
                         universalVoiceReply = result.spokenReply,
                         isUniversalVoiceOpen = false
                     )
+                }
+                when (result.action) {
+                    com.balamitra.core.model.ChildVoiceAction.CONNECT_DOTS -> openConnectTheDots()
+                    com.balamitra.core.model.ChildVoiceAction.WHAT_CHANGED -> openWhatChanged()
+                    com.balamitra.core.model.ChildVoiceAction.WHY_THIS -> openWhyDialog()
+                    com.balamitra.core.model.ChildVoiceAction.PARENT_EXPLAIN -> openParentExplainDialog()
+                    com.balamitra.core.model.ChildVoiceAction.NONE -> {}
                 }
             }
             is VoiceCommandResult.OpenPregnant -> {
@@ -1066,6 +1076,19 @@ class BalamitraViewModel(private val repository: ChildRepository) : ViewModel() 
                         )
                     }
                 }
+            }
+        }
+    }
+
+    fun clearChildStoryTargetSection() {
+        _uiState.update { it.copy(childStoryTargetSection = null) }
+    }
+
+    fun setPendingAttendancePresence(isPresent: Boolean) {
+        val pending = _uiState.value.pendingVoiceConfirmation
+        if (pending is VoiceCommandResult.MarkAttendanceConfirm) {
+            _uiState.update {
+                it.copy(pendingVoiceConfirmation = pending.copy(isPresent = isPresent))
             }
         }
     }

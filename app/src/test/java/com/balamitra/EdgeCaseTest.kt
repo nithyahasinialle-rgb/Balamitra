@@ -23,7 +23,7 @@ class EdgeCaseTest {
     private fun child(id: String, name: String, age: Int = 4) =
         ChildEntity(id = id, name = name, ageYears = age, gender = "M", preferredLanguage = "te", baselineNotes = "")
 
-    private val kids = listOf(child("c1", "Raju"), child("c2", "Shiva"), child("c3", "Anji"))
+    private val kids = listOf(child("c1", "Raju"), child("c2", "Shiva"), child("c3", "Anji"), child("c4", "Chitti"))
 
     private fun route(text: String) =
         UniversalVoiceRouter.route(text, Language.ENGLISH, kids, emptyList(), emptyList())
@@ -151,5 +151,33 @@ class EdgeCaseTest {
         // the same labels in Hindi and Telugu
         assertTrue(SafetyGuardrail.containsDiagnosticClaims("बच्चे को ऑटिज़्म है"))
         assertTrue(SafetyGuardrail.containsDiagnosticClaims("పిల్లవాడికి పోషకాహార లోపం ఉంది"))
+    }
+
+    // ---------- Absent vs Present & Section Auto-Scroll ----------
+
+    @Test
+    fun voice_teluguAbsentGairhaajaruIsAbsent() {
+        val r = UniversalVoiceRouter.route("ఇవాళ చిట్టి గైర్హాజరు", Language.TELUGU, kids, emptyList(), emptyList())
+        assertTrue(r is VoiceCommandResult.MarkAttendanceConfirm && !r.isPresent)
+    }
+
+    @Test
+    fun voice_englishAndRomanizedAbsentPhrases() {
+        val r1 = UniversalVoiceRouter.route("raju didn't come today", Language.ENGLISH, kids, emptyList(), emptyList())
+        assertTrue(r1 is VoiceCommandResult.MarkAttendanceConfirm && !r1.isPresent)
+        val r2 = UniversalVoiceRouter.route("raju ivalla raledu", Language.TELUGU, kids, emptyList(), emptyList())
+        assertTrue(r2 is VoiceCommandResult.MarkAttendanceConfirm && !r2.isPresent)
+    }
+
+    @Test
+    fun voice_sectionScrollAndDialogQueries() {
+        val r1 = UniversalVoiceRouter.route("what activity should chitti perform", Language.ENGLISH, kids, emptyList(), emptyList())
+        assertTrue(r1 is VoiceCommandResult.OpenChild && r1.section == com.balamitra.core.model.ChildSection.ACTIVITY)
+
+        val r2 = UniversalVoiceRouter.route("chitti diet", Language.ENGLISH, kids, emptyList(), emptyList())
+        assertTrue(r2 is VoiceCommandResult.OpenChild && r2.section == com.balamitra.core.model.ChildSection.DIET)
+
+        val r3 = UniversalVoiceRouter.route("connect the dots for chitti", Language.ENGLISH, kids, emptyList(), emptyList())
+        assertTrue(r3 is VoiceCommandResult.OpenChild && r3.action == com.balamitra.core.model.ChildVoiceAction.CONNECT_DOTS)
     }
 }

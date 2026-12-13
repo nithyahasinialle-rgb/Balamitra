@@ -1,13 +1,20 @@
 package com.balamitra.ai
 
 import com.balamitra.core.model.AgeCategory
+import com.balamitra.core.model.ChildSection
+import com.balamitra.core.model.ChildVoiceAction
 import com.balamitra.core.model.Language
 import com.balamitra.data.local.ChildEntity
 import com.balamitra.data.local.PostnatalWomanEntity
 import com.balamitra.data.local.PregnantWomanEntity
 
 sealed class VoiceCommandResult {
-    data class OpenChild(val child: ChildEntity, val spokenReply: String) : VoiceCommandResult()
+    data class OpenChild(
+        val child: ChildEntity,
+        val spokenReply: String,
+        val section: ChildSection = ChildSection.TOP,
+        val action: ChildVoiceAction = ChildVoiceAction.NONE
+    ) : VoiceCommandResult()
     data class OpenPregnant(val woman: PregnantWomanEntity, val spokenReply: String) : VoiceCommandResult()
     data class OpenPostnatal(val woman: PostnatalWomanEntity, val spokenReply: String) : VoiceCommandResult()
     data class Navigate(val destination: String, val spokenReply: String) : VoiceCommandResult()
@@ -54,7 +61,8 @@ object UniversalVoiceRouter {
         lang: Language,
         children: List<ChildEntity>,
         pregnantWomen: List<PregnantWomanEntity>,
-        postnatalWomen: List<PostnatalWomanEntity>
+        postnatalWomen: List<PostnatalWomanEntity>,
+        currentChild: ChildEntity? = null
     ): VoiceCommandResult {
         val clean = utterance.trim()
         val lower = clean.lowercase()
@@ -91,21 +99,113 @@ object UniversalVoiceRouter {
             )
         }
 
-        // 4b. Mark Attendance Command (includes Romanized regional: haazaru, hajar, haazri, upasthit, gairhaazaru, gairhajar, raaledu, vachadu)
-        if (containsAny(lower, "attendance", "present", "absent", "haazaru", "hajar", "haajar", "haazri", "hazri", "haziri", "hajir", "upasthit", "upasthiti", "gairhaazaru", "gairhajar", "gairhaazri", "gair", "anupasthit", "raaledu", "raledu", "vachadu", "vachindi", "ochadu", "ochindi", "హాజరు", "ఉపస్థితి", "గైరు", "उपस्थिति", "हाजिर", "गैरहाजिर", "अनुपस्थित", "ಹಾಜರಾತಿ", "ಗೈರು", "हजेरी", "गैरहजर", "வருகை", "உள்ளே", "ଉପସ୍ଥିତି", "ଅନୁପସ୍ଥିତ", "હાજરી", "ગેરહાજર", "ਹਾਜ਼ਰੀ", "ਗੈਰਹਾਜ਼ਰ")) {
-            val matchedChild = matchChild(lower, children)
+        // 4b. Mark Attendance Command (check ABSENT/negations FIRST across all 9 languages + Romanized!)
+        val isAbsentPhrase = containsAny(
+            lower,
+            "absent", "didn't come", "didnt come", "did not come", "not come", "not came", "not present", "is away", "on leave",
+            "gairhaazaru", "gairhajar", "gairhaazri", "gairhajri", "gair", "anupasthit",
+            "raledu", "raaledu", "rale", "nahi aaya", "nahi aayi", "nahi aye",
+            "bandilla", "varavillai", "aala nahi", "aali nahi",
+            "గైర్హాజరు", "గైర్హాజర్", "గైర్", "గైరు", "రాలేదు", "రాలే", "రావట్లేదు",
+            "गैरहाजिर", "गैरहाज़िर", "गैर", "अनुपस्थित", "नहीं आया", "नहीं आई", "नहीं आए",
+            "ಗೈರು", "ಬಂದಿಲ್ಲ", "गैरहजर", "आला नाही", "आली नाही",
+            "வரவில்லை", "இல்லை", "ଆସିନାହିଁ", "ଅନୁପସ୍ଥିତ", "આવ્યો નથી", "આવી નથી", "ગેરહાજર", "ਨਹੀਂ ਆਇਆ", "ਨਹੀਂ ਆਈ", "ਗੈਰਹਾਜ਼ਰ"
+        )
+        val isPresentPhrase = containsAny(
+            lower,
+            "attendance", "present", "came today", "haazaru", "hajar", "haajar", "haazri", "hazri", "haziri", "hajir",
+            "upasthit", "upasthiti", "vachadu", "vachindi", "ochadu", "ochindi",
+            "హాజరు", "ఉపస్థితి", "వచ్చాడు", "వచ్చింది",
+            "उपस्थिति", "हाजिर", "उपस्थित", "आया", "आई",
+            "ಹಾಜರಾತಿ", "ಬಂದಿದ್ದಾರೆ", "हजेरी", "आला", "आली",
+            "வருகை", "வந்தான்", "வந்தாள்", "ଉପସ୍ଥିତି", "ଆସିଛି", "હાજરી", "આવ્યો", "આવી", "ਹਾਜ਼ਰੀ", "ਆਇਆ", "ਆਈ"
+        )
+        if (isAbsentPhrase || isPresentPhrase) {
+            val matchedChild = matchChild(lower, children) ?: currentChild
             if (matchedChild != null) {
-                val isAbsent = containsAny(lower, "absent", "gairhaazaru", "gairhajar", "gairhaazri", "gair", "anupasthit", "raaledu", "raledu", "nahi aaya", "nahi aayi", "గైరు", "రాలేదు", "अनुपस्थित", "गैरहाजिर", "ಗೈರು", "गैरहजर", "இல்லை", "ଅନୁପସ୍ଥିତ", "ગેરહાજર", "ਗੈਰਹਾਜ਼ਰ")
+                val isAbsent = isAbsentPhrase
                 return VoiceCommandResult.MarkAttendanceConfirm(
                     matchedChild,
                     !isAbsent,
-                    reply(lang, "Confirm marking ${matchedChild.name} as ${if (!isAbsent) "Present" else "Absent"}?", "${matchedChild.name} ను ${if (!isAbsent) "హాజరు" else "గైరు"} గా నమోదు చేయాలా?", "क्या ${matchedChild.name} को ${if (!isAbsent) "उपस्थित" else "अनुपस्थित"} दर्ज करें?", "${matchedChild.name} ಅವರನ್ನು ದಾಖಲಿಸಬೇಕೆ?", "${matchedChild.name} यांची हजेरी नोंदवायची का?")
+                    reply(
+                        lang,
+                        "Confirm marking ${matchedChild.name} as ${if (!isAbsent) "Present" else "Absent"}?",
+                        "${matchedChild.name} ను ${if (!isAbsent) "హాజరు" else "గైర్హాజరు (Absent)"} గా నమోదు చేయాలా?",
+                        "क्या ${matchedChild.name} को ${if (!isAbsent) "उपस्थित" else "अनुपस्थित (Absent)"} दर्ज करें?",
+                        "${matchedChild.name} ಅವರನ್ನು ${if (!isAbsent) "ಹಾಜರು" else "ಗೈರು (Absent)"} ಎಂದು ದಾಖಲಿಸಬೇಕೆ?",
+                        "${matchedChild.name} यांची ${if (!isAbsent) "हजेरी" else "गैरहजेरी (Absent)"} नोंदवायची का?"
+                    )
                 )
             }
             return VoiceCommandResult.Navigate(
                 "ATTENDANCE",
                 reply(lang, "Opening Attendance Register.", "హాజరు పట్టికను తెరుస్తున్నాను.", "उपस्थिति रजिस्टर खोल रही हूँ।", "ಹಾಜರಾತಿ ಪುಸ್ತಕ ತೆರೆಯಲಾಗುತ್ತಿದೆ.", "हजेरी नोंदवही उघडत आहे.")
             )
+        }
+
+        // 4c. Child Record Section Queries (Activity, Diet/Nutrition, Connect the Dots, What Changed, Why This, Parent, Speech, Timeline)
+        val queryChild = matchChild(lower, children) ?: currentChild
+        if (queryChild != null) {
+            if (containsAny(lower, "connect the dots", "connect dots", "dots", "pattern", "చుక్కలు", "కనెక్ట్", "कड़ी", "डॉट्स", "ಪ್ಯಾಟರ್ನ್", "जोडा")) {
+                return VoiceCommandResult.OpenChild(
+                    queryChild,
+                    reply(lang, "Opening Connect the Dots for ${queryChild.name}.", "${queryChild.name} కోసం కనెక్ట్ ది డాట్స్ తెరుస్తున్నాను.", "${queryChild.name} के लिए कड़ियाँ जोड़ें खोल रही हूँ।", "${queryChild.name} ಪ್ಯಾಟರ್ನ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ.", "${queryChild.name} साठी कडी जोडा उघडत आहे."),
+                    section = ChildSection.INTELLIGENCE,
+                    action = ChildVoiceAction.CONNECT_DOTS
+                )
+            }
+            if (containsAny(lower, "what changed", "changed", "growth", "trajectory", "ఎదుగుదల", "మార్పు", "बदला", "वृद्धि", "ಬದಲಾವಣೆ", "बदल")) {
+                return VoiceCommandResult.OpenChild(
+                    queryChild,
+                    reply(lang, "Showing what changed for ${queryChild.name}.", "${queryChild.name} ఎదుగుదల మార్పులు చూపుతున్నాను.", "${queryChild.name} में क्या बदला दिखा रही हूँ।", "${queryChild.name} ಬದಲಾವಣೆ ತೋರಿಸಲಾಗುತ್ತಿದೆ.", "${queryChild.name} मधील बदल दाखवत आहे."),
+                    section = ChildSection.TOP,
+                    action = ChildVoiceAction.WHAT_CHANGED
+                )
+            }
+            if (containsAny(lower, "why this", "evidence", "reason", "ఎందుకు", "ఆధారం", "क्यों", "सबूत", "ಏಕೆ", "का")) {
+                return VoiceCommandResult.OpenChild(
+                    queryChild,
+                    reply(lang, "Showing evidence for ${queryChild.name}.", "${queryChild.name} ఆధారాలు చూపుతున్నాను.", "${queryChild.name} का प्रमाण दिखा रही हूँ।", "${queryChild.name} ಸಾಕ್ಷ್ಯ ತೋರಿಸಲಾಗುತ್ತಿದೆ.", "${queryChild.name} चा पुरावा दाखवत आहे."),
+                    section = ChildSection.INTELLIGENCE,
+                    action = ChildVoiceAction.WHY_THIS
+                )
+            }
+            if (containsAny(lower, "parent", "explain", "తల్లిదండ్రు", "అమ్మానాన్న", "माता-पिता", "अभिभावक", "पालक", "ಪೋಷಕ")) {
+                return VoiceCommandResult.OpenChild(
+                    queryChild,
+                    reply(lang, "Opening parent explanation for ${queryChild.name}.", "${queryChild.name} తల్లిదండ్రుల వివరణ తెరుస్తున్నాను.", "${queryChild.name} के अभिभावक संदेश खोल रही हूँ।", "${queryChild.name} ಪೋಷಕರ ವಿವರಣೆ ತೆರೆಯಲಾಗುತ್ತಿದೆ.", "${queryChild.name} पालक संदेश उघडत आहे."),
+                    section = ChildSection.ACTIVITY,
+                    action = ChildVoiceAction.PARENT_EXPLAIN
+                )
+            }
+            if (containsAny(lower, "activity", "perform", "play", "game", "task", "should do", "కార్యాచరణ", "ఆట", "చేయాలి", "गतिविधि", "खेल", "करें", "ಚಟುವಟಿಕೆ", "उपक्रम", "செயல்பாடு", "କାର୍ଯ୍ୟ", "પ્રવૃત્તિ", "ਗਤੀਵਿਧੀ")) {
+                return VoiceCommandResult.OpenChild(
+                    queryChild,
+                    reply(lang, "Scrolling to recommended activity for ${queryChild.name}.", "${queryChild.name} కోసం సూచించిన కార్యాచరణను చూపుతున్నాను.", "${queryChild.name} की गतिविधि दिखा रही हूँ।", "${queryChild.name} ಚಟುವಟಿಕೆ ತೋರಿಸಲಾಗುತ್ತಿದೆ.", "${queryChild.name} चा उपक्रम दाखवत आहे."),
+                    section = ChildSection.ACTIVITY
+                )
+            }
+            if (containsAny(lower, "diet", "nutrition", "dds", "meal plan", "food plan", "ఆహారం", "పోషకాహారం", "భోజనం", "पोषण", "आहार", "भोजन", "ಪೋಷಣೆ", "ಆಹಾರ", "உணவு", "ஊட்டச்சத்து", "ପୋଷଣ", "ଖାଦ್ಯ", "પોષણ", "ખોરાਕ", "ਪੋਸ਼ਣ", "ਖੁਰਾਕ")) {
+                return VoiceCommandResult.OpenChild(
+                    queryChild,
+                    reply(lang, "Scrolling to nutrition & diet intelligence for ${queryChild.name}.", "${queryChild.name} పోషకాహార వివరాలు చూపుతున్నాను.", "${queryChild.name} का पोषण विवरण दिखा रही हूँ।", "${queryChild.name} ಪೋಷಣೆ ವಿವರ ತೋರಿಸಲಾಗುತ್ತಿದೆ.", "${queryChild.name} चे पोषण तपशील दाखवत आहे."),
+                    section = ChildSection.DIET
+                )
+            }
+            if (containsAny(lower, "speech", "therapy", "disabled", "disability", "special need", "మాట", "స్పీచ్", "थैरेपी", "बोलना", "ಮಾತು", "वाचा")) {
+                return VoiceCommandResult.OpenChild(
+                    queryChild,
+                    reply(lang, "Scrolling to speech & developmental guidance for ${queryChild.name}.", "${queryChild.name} మాటల & అభివృద్ధి మార్గదర్శనం చూపుతున్నాను.", "${queryChild.name} का वाणी और विकास मार्गदर्शन दिखा रही हूँ।", "${queryChild.name} ಮಾತು ಮಾರ್ಗದರ್ಶನ ತೋರಿಸಲಾಗುತ್ತಿದೆ.", "${queryChild.name} वाचा मार्गदर्शन दाखवत आहे."),
+                    section = ChildSection.SPEECH
+                )
+            }
+            if (containsAny(lower, "timeline", "history", "past", "కాలక్రమం", "చరిత్ర", "इतिहास", "ಇತಿಹಾಸ")) {
+                return VoiceCommandResult.OpenChild(
+                    queryChild,
+                    reply(lang, "Scrolling to event timeline for ${queryChild.name}.", "${queryChild.name} చరిత్ర కాలక్రమాన్ని చూపుతున్నాను.", "${queryChild.name} का इतिहास दिखा रही हूँ।", "${queryChild.name} ಇತಿಹಾಸ ತೋರಿಸಲಾಗುತ್ತಿದೆ.", "${queryChild.name} चा इतिहास दाखवत आहे."),
+                    section = ChildSection.TIMELINE
+                )
+            }
         }
 
         // 5. Data Entry Check (weight, height, meals, milestones in native OR Romanized regional scripts -> direct Save/Don't Save popup)

@@ -19,6 +19,23 @@ enum class Language(
     PUNJABI("pa", "Punjabi", "ਪੰਜਾਬੀ", "pa-IN")
 }
 
+enum class ChildSection {
+    TOP,
+    DIET,
+    SPEECH,
+    INTELLIGENCE,
+    ACTIVITY,
+    TIMELINE
+}
+
+enum class ChildVoiceAction {
+    NONE,
+    CONNECT_DOTS,
+    WHAT_CHANGED,
+    WHY_THIS,
+    PARENT_EXPLAIN
+}
+
 enum class UserRole(val id: String) {
     ANGANWADI_WORKER("ANGANWADI_WORKER"),
     PRE_PRIMARY_TEACHER("PRE_PRIMARY_TEACHER"),

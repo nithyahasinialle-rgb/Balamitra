@@ -32,6 +32,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
@@ -150,13 +152,30 @@ fun UniversalVoiceDialog(
                     )
                 }
 
-                // 1-Tap Voice Command Examples (Navigation + Updating Details)
+                // Test Cases (Tap to Try)
+                Text(
+                    text = when (state.currentLanguage) {
+                        Language.TELUGU -> "టెస్ట్ కేసులు (ట్యాప్ చేసి ప్రయత్నించండి):"
+                        Language.HINDI -> "टेस्ट केस (टैप करके आज़माएं):"
+                        Language.KANNADA -> "ಟೆಸ್ಟ್ ಕೇಸ್‌ಗಳು (ಟ್ಯಾಪ್ ಮಾಡಿ):"
+                        Language.MARATHI -> "चाचणी उदाहरणे (टॅप करा):"
+                        Language.TAMIL -> "சோதனை உதாரணங்கள் (தட்டவும்):"
+                        Language.ODIA -> "ଟେଷ୍ଟ କେସ୍ (ଟ୍ୟାପ୍ କରନ୍ତୁ):"
+                        Language.GUJARATI -> "ટેસ્ટ કેસ (ટૅપ કરો):"
+                        Language.PUNJABI -> "ਟੈਸਟ ਕੇਸ (ਟੈਪ ਕਰੋ):"
+                        Language.ENGLISH -> "Test Cases (Tap to Try):"
+                    },
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF566573)
+                )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf(
                         "Raju weight 9.8 kg, ate egg",
+                        "What activity should Chitti perform",
+                        "Raju didn't come today",
                         "Open health gallery",
                         "Sunitha record open cheyyandi",
-                        "Mark Raju present",
                         "Today summary"
                     ).forEach { sample ->
                         AssistChip(
@@ -187,19 +206,41 @@ fun UniversalVoiceDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(10.dp))
-                            .background(Color(0xFFFEF9E7))
-                            .padding(10.dp)
+                            .background(if (pending.isPresent) Color(0xFFE8F5E9) else Color(0xFFFDEDEC))
+                            .padding(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        Text(pending.spokenReply, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = "${pending.child.name} — ${if (pending.isPresent) "Present" else "Absent"}",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 13.sp,
+                            color = if (pending.isPresent) Color(0xFF1E8449) else Color(0xFFC0392B)
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FilterChip(
+                                selected = pending.isPresent,
+                                onClick = { viewModel.setPendingAttendancePresence(true) },
+                                label = { Text("Present", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Color(0xFFD4EFDF))
+                            )
+                            FilterChip(
+                                selected = !pending.isPresent,
+                                onClick = { viewModel.setPendingAttendancePresence(false) },
+                                label = { Text("Absent", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Color(0xFFFADBD8))
+                            )
+                        }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button(
                                 onClick = { viewModel.confirmPendingVoiceAction() },
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF27AE60), contentColor = Color.White)
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (pending.isPresent) Color(0xFF27AE60) else Color(0xFFC0392B),
+                                    contentColor = Color.White
+                                )
                             ) {
                                 Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(15.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Confirm", fontSize = 11.5.sp)
+                                Text("Confirm", fontSize = 11.5.sp, color = Color.White)
                             }
                             OutlinedButton(onClick = { viewModel.setUniversalVoiceOpen(false) }) {
                                 Text("Cancel", fontSize = 11.5.sp)
@@ -212,8 +253,8 @@ fun UniversalVoiceDialog(
         confirmButton = {
             Button(
                 onClick = { if (commandText.isNotBlank()) viewModel.processUniversalVoiceCommand(commandText) },
-                colors = ButtonDefaults.buttonColors(containerColor = DeepBlack, contentColor = Color.White)
-            ) { Text("Run Command") }
+                colors = ButtonDefaults.buttonColors(containerColor = BrandYellowPrimary, contentColor = DeepBlack)
+            ) { Text("Run Command", fontWeight = FontWeight.Bold, color = DeepBlack) }
         },
         dismissButton = { OutlinedButton(onClick = onDismiss) { Text("Close") } }
     )

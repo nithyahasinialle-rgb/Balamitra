@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -79,8 +80,34 @@ fun ChildStoryScreen(
     val fullDateFormat = SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault())
     var isSpeechGuidelinesExpanded by remember { mutableStateOf(child.specialNeedsType == "SPEECH_HEARING") }
     var showAllSpeechMilestones by remember { mutableStateOf(false) }
+    val listState = rememberLazyListState()
+
+    androidx.compose.runtime.LaunchedEffect(state.childStoryTargetSection, child.id, state.multiDayNutritionResult, rec) {
+        val target = state.childStoryTargetSection ?: return@LaunchedEffect
+        val hasDiet = state.multiDayNutritionResult != null
+        val hasAdaptive = child.specialNeedsType != "NONE"
+        val dietIdx = 1
+        val speechIdx = 1 + (if (hasDiet) 1 else 0) + (if (hasAdaptive) 1 else 0)
+        val intelIdx = speechIdx + 1
+        val activityIdx = intelIdx + 1
+        val timelineIdx = activityIdx + (if (rec != null) 1 else 0)
+        val scrollIdx = when (target) {
+            com.balamitra.core.model.ChildSection.TOP -> 0
+            com.balamitra.core.model.ChildSection.DIET -> if (hasDiet) dietIdx else 0
+            com.balamitra.core.model.ChildSection.SPEECH -> {
+                isSpeechGuidelinesExpanded = true
+                speechIdx
+            }
+            com.balamitra.core.model.ChildSection.INTELLIGENCE -> intelIdx
+            com.balamitra.core.model.ChildSection.ACTIVITY -> if (rec != null) activityIdx else intelIdx
+            com.balamitra.core.model.ChildSection.TIMELINE -> timelineIdx
+        }
+        listState.animateScrollToItem(scrollIdx)
+        viewModel.clearChildStoryTargetSection()
+    }
 
     LazyColumn(
+        state = listState,
         modifier = modifier
             .fillMaxSize()
             .padding(horizontal = 16.dp, vertical = 10.dp),
