@@ -232,4 +232,49 @@ class EdgeCaseTest {
             assertTrue("Expected valid weight for [$lang]: $text", (OnDeviceIndicNluEngine.extractWeightKg(text) ?: 0.0) >= 7.0)
         }
     }
+
+    @Test
+    fun nlu_extractsChildNameAndWeightAcrossAll9Languages() = kotlinx.coroutines.runBlocking {
+        val engine = OnDeviceIndicNluEngine()
+        val cases = listOf(
+            "en" to "Raju weight is 10.5 kg ate egg",
+            "te" to "రాజు బరువు 12.8 కిలోలు గుడ్డు తిన్నాడు",
+            "hi" to "राजू का वजन 11.5 किलो है दाल खाया",
+            "kn" to "ರಾಜು ತೂಕ 11.5 ಕೆಜಿ ಹಾಲು ಕುಡಿದನು",
+            "mr" to "राजूचे वजन 10.5 किलो आहे",
+            "ta" to "ராஜு எடை 11 கிலோ முட்டை சாப்பிட்டான்",
+            "or" to "ରାଜୁ ଓଜନ 10 କିଲୋ ଅଣ୍ଡା ଖାଇଲା",
+            "gu" to "રાજુનું વજન 10.5 કિલો છે",
+            "pa" to "ਰਾਜੂ ਦਾ ਵਜ਼ਨ 11 ਕਿਲੋ ਹੈ"
+        )
+        for ((code, text) in cases) {
+            val (draft, _) = engine.extractStructuredObservation(text, code)
+            assertEquals("Failed childName for [$code]", "Raju", draft.childName)
+            assertTrue("Failed weightKg for [$code]", (draft.weightKg ?: 0.0) >= 10.0)
+        }
+    }
+
+    @Test
+    fun nlu_spokenNumberWordsInTamilGujaratiPunjabiTelugu() {
+        assertEquals(10.0, OnDeviceIndicNluEngine.extractWeightKg("ராஜு எடை பத்து கிலோ") ?: -1.0, 0.01)
+        assertEquals(10.0, OnDeviceIndicNluEngine.extractWeightKg("રાજુ વજન દસ કિલો") ?: -1.0, 0.01)
+        assertEquals(10.0, OnDeviceIndicNluEngine.extractWeightKg("ਰਾਜੂ ਵਜ਼ਨ ਦਸ ਕਿਲੋ") ?: -1.0, 0.01)
+        assertEquals(12.5, OnDeviceIndicNluEngine.extractWeightKg("రాజు బరువు పన్నెండున్నర కిలోలు") ?: -1.0, 0.01)
+    }
+
+    @Test
+    fun voice_allSectionQueriesAndWordBoundaries() {
+        val shivaniKids = listOf(child("c_shiva", "Shiva"), child("c_chitti", "Chitti"))
+        val noFalseShiva = UniversalVoiceRouter.route("Shivani record", Language.ENGLISH, shivaniKids, emptyList(), emptyList())
+        assertTrue(noFalseShiva is VoiceCommandResult.SearchQuery)
+
+        val speech = UniversalVoiceRouter.route("chitti speech therapy", Language.ENGLISH, shivaniKids, emptyList(), emptyList())
+        assertTrue(speech is VoiceCommandResult.OpenChild && speech.section == com.balamitra.core.model.ChildSection.SPEECH)
+
+        val timeline = UniversalVoiceRouter.route("chitti timeline", Language.ENGLISH, shivaniKids, emptyList(), emptyList())
+        assertTrue(timeline is VoiceCommandResult.OpenChild && timeline.section == com.balamitra.core.model.ChildSection.TIMELINE)
+
+        val parent = UniversalVoiceRouter.route("explain to chitti parent", Language.ENGLISH, shivaniKids, emptyList(), emptyList())
+        assertTrue(parent is VoiceCommandResult.OpenChild && parent.action == com.balamitra.core.model.ChildVoiceAction.PARENT_EXPLAIN)
+    }
 }

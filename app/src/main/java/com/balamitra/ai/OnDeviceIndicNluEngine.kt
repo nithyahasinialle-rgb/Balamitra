@@ -48,25 +48,25 @@ class OnDeviceIndicNluEngine : LLMEngine {
 
     companion object {
         private val childNameAliases = listOf(
-            Triple("child_raju", "Raju", listOf("raju", "రాజు", "राजू", "ರಾಜು")),
-            Triple("child_lakshmi", "Lakshmi", listOf("lakshmi", "లక్ష్మి", "లక్ష్మీ", "लक्ष्मी", "ಲಕ್ಷ್ಮಿ")),
-            Triple("child_chitti", "Chitti", listOf("chitti", "చిట్టి", "चिट्टी", "ಚಿಟ್ಟಿ")),
-            Triple("child_suresh", "Suresh", listOf("suresh", "సురేష్", "सुरेश", "ಸುರೇಶ್")),
-            Triple("child_anita", "Anita", listOf("anita", "అనిత", "అనితా", "अनिता", "ಅನಿತಾ")),
-            Triple("child_ramesh", "Ramesh", listOf("ramesh", "రమేష్", "रमेश", "ರಮೇಶ್")),
-            Triple("child_bhavani", "Bhavani", listOf("bhavani", "భవాని", "भवानी", "ಭವಾನಿ")),
-            Triple("child_gopi", "Gopi", listOf("gopi", "గోపి", "గోపీ", "गोपी", "ಗೋಪಿ")),
-            Triple("child_durga", "Durga", listOf("durga", "దుర్గ", "దుర్గా", "दुर्गा", "ದುರ್ಗಾ")),
-            Triple("child_shiva", "Shiva", listOf("shiva", "శివ", "शिव", "शिवा", "ಶಿವ")),
-            Triple("child_radha", "Radha", listOf("radha", "రాధ", "రాధా", "राधा", "ರಾಧಾ")),
-            Triple("child_mahesh", "Mahesh", listOf("mahesh", "మహేష్", "महेश", "ಮಹೇಶ್")),
-            Triple("child_anji", "Anji", listOf("anji", "అంజి", "अंजी", "ಅಂಜಿ")),
-            Triple("child_venkatesh", "Venkatesh", listOf("venkatesh", "వెంకటేష్", "वेंकटेश", "ವೆಂಕಟೇಶ್")),
-            Triple("child_swapna", "Swapna", listOf("swapna", "స్వప్న", "स्वप्ना", "ಸ್ವಪ್ನ")),
-            Triple("child_aarav_infant", "Aarav", listOf("aarav", "ఆరవ్", "आरव", "ಆರವ್")),
-            Triple("child_diya_infant", "Diya", listOf("diya", "దియా", "दिया", "ದಿಯಾ")),
-            Triple("child_karthik_7y", "Karthik", listOf("karthik", "కార్తీక్", "कार्तिक", "ಕಾರ್ತಿಕ್")),
-            Triple("child_ravi", "Ravi", listOf("ravi", "రవి", "रवि", "ರವಿ"))
+            Triple("child_raju", "Raju", listOf("raju", "రాజు", "राजू", "ರಾಜು", "ராஜு", "ରାଜୁ", "રાજુ", "ਰਾਜੂ")),
+            Triple("child_lakshmi", "Lakshmi", listOf("lakshmi", "laxmi", "లక్ష్మి", "లక్ష్మీ", "लक्ष्मी", "ಲಕ್ಷ್ಮಿ", "லட்சுமி", "ଲକ୍ଷ୍ମୀ", "લક્ષ્મી", "ਲਕਸ਼ਮੀ")),
+            Triple("child_chitti", "Chitti", listOf("chitti", "చిట్టి", "चिट्टी", "ಚಿಟ್ಟಿ", "சிட்டி", "ଚିଟ୍ଟି", "ચિટ્ટી", "ਚਿੱਟੀ")),
+            Triple("child_suresh", "Suresh", listOf("suresh", "సురేష్", "सुरेश", "ಸುರೇಶ್", "சுரேஷ்", "ସୁରେଶ", "સુરેશ", "ਸੁਰੇਸ਼")),
+            Triple("child_anita", "Anita", listOf("anita", "anitha", "అనిత", "అనితా", "अनिता", "ಅನಿತಾ", "அனிதா", "ଅନିତା", "અનિતા", "ਅਨੀਤਾ")),
+            Triple("child_ramesh", "Ramesh", listOf("ramesh", "రమేష్", "रमेश", "ರಮೇಶ್", "ரமேஷ்", "ରମେଶ", "રમેશ", "ਰਮੇਸ਼")),
+            Triple("child_bhavani", "Bhavani", listOf("bhavani", "భవాని", "भवानी", "ಭವಾನಿ", "பவானி", "ଭବାନୀ", "ભવાની", "ਭਵਾਨੀ")),
+            Triple("child_gopi", "Gopi", listOf("gopi", "గోపి", "గోపీ", "गोपी", "ಗೋಪಿ", "கோபி", "ଗୋପୀ", "ગોપી", "ਗੋਪੀ")),
+            Triple("child_durga", "Durga", listOf("durga", "దుర్గ", "దుర్గా", "दुर्गा", "ದುರ್ಗಾ", "துர்கா", "ଦୁର୍ଗା", "દુર્ગા", "ਦੁਰਗਾ")),
+            Triple("child_shiva", "Shiva", listOf("shiva", "siva", "శివ", "शिव", "शिवा", "ಶಿವ", "சிவா", "ଶିବ", "શિવ", "ਸ਼ਿਵ")),
+            Triple("child_radha", "Radha", listOf("radha", "రాధ", "రాధా", "राधा", "ರಾಧಾ", "ராதா", "ରାଧା", "રાધા", "ਰਾਧਾ")),
+            Triple("child_mahesh", "Mahesh", listOf("mahesh", "మహేష్", "महेश", "ಮಹೇಶ್", "மகேஷ்", "ମହେଶ", "મહેશ", "ਮਹੇਸ਼")),
+            Triple("child_anji", "Anji", listOf("anji", "అంజి", "अंजी", "ಅಂಜಿ", "அஞ்சி", "ଅଞ୍ଜି", "અંજી", "ਅੰਜੀ")),
+            Triple("child_venkatesh", "Venkatesh", listOf("venkatesh", "వెంకటేష్", "वेंकटेश", "ವೆಂಕಟೇಶ್", "வெங்கடேஷ்", "ଭେଙ୍କଟେଶ", "વેંકટેશ", "ਵੈਂਕਟੇਸ਼")),
+            Triple("child_swapna", "Swapna", listOf("swapna", "స్వప్న", "स्वप्ना", "ಸ್ವಪ್ನ", "ஸ்வப்னா", "ସ୍ୱପ୍ନା", "સ્વપ્ના", "ਸਵਪਨਾ")),
+            Triple("child_aarav_infant", "Aarav", listOf("aarav", "ఆరవ్", "आरव", "ಆರವ್", "ஆரவ்", "ଆରଭ", "આરવ", "ਆਰਵ")),
+            Triple("child_diya_infant", "Diya", listOf("diya", "దియా", "दिया", "ದಿಯಾ", "தியா", "ଦିଆ", "દિયા", "ਦੀਆ")),
+            Triple("child_karthik_7y", "Karthik", listOf("karthik", "కార్తీక్", "कार्तिक", "ಕಾರ್ತಿಕ್", "கார்த்திக்", "କାର୍ତ୍ତିକ", "કાર્તિક", "ਕਾਰਤਿਕ")),
+            Triple("child_ravi", "Ravi", listOf("ravi", "రవి", "रवि", "ರವಿ", "ரவி", "ରବି", "રવિ", "ਰਵੀ"))
         )
 
         // Ordered longest-first so compound words like "పన్నెండున్నర" match before "పన్నెండు" or "రెండు"
@@ -97,7 +97,27 @@ class OnDeviceIndicNluEngine : LLMEngine {
             "ಹದಿನೈದು" to "15", "ಹದಿನಾಲ್ಕು" to "14", "ಹದಿಮೂರು" to "13", "ಹನ್ನೆರಡು" to "12",
             "ಹನ್ನೊಂದು" to "11", "ಹತ್ತು" to "10", "ಒಂಬತ್ತು" to "9", "ಎಂಟು" to "8",
             "ಏಳು" to "7", "ಆರು" to "6", "ಐದು" to "5", "ನಾಲ್ಕು" to "4",
-            "ಮೂರು" to "3", "ಎರಡು" to "2", "ಒಂದು" to "1"
+            "ಮೂರು" to "3", "ಎರಡು" to "2", "ಒಂದು" to "1",
+            // Tamil 1-15
+            "பதினைந்து" to "15", "பதினான்கு" to "14", "பதிமூன்று" to "13", "பன்னிரண்டு" to "12",
+            "பதினொன்று" to "11", "பத்து" to "10", "ஒன்பது" to "9", "எட்டு" to "8",
+            "ஏழு" to "7", "ஆறு" to "6", "ஐந்து" to "5", "நான்கு" to "4",
+            "மூன்று" to "3", "இரண்டு" to "2", "ஒன்று" to "1",
+            // Odia 1-15
+            "ପନ୍ଦର" to "15", "ଚଉଦ" to "14", "ତେର" to "13", "ବାର" to "12",
+            "ଏଗାର" to "11", "ଦଶ" to "10", "ନଅ" to "9", "ଆଠ" to "8",
+            "ସାତ" to "7", "ଛଅ" to "6", "ପାଞ୍ଚ" to "5", "ଚାରି" to "4",
+            "ତିନି" to "3", "ଦୁଇ" to "2", "ଏକ" to "1",
+            // Gujarati 1-15
+            "પંદર" to "15", "ચૌદ" to "14", "તેર" to "13", "બાર" to "12",
+            "અગિયાર" to "11", "દસ" to "10", "નવ" to "9", "આઠ" to "8",
+            "સાત" to "7", "છ" to "6", "પાંચ" to "5", "ચાર" to "4",
+            "ત્રણ" to "3", "બે" to "2", "એક" to "1",
+            // Punjabi 1-15
+            "ਪੰਦਰਾਂ" to "15", "ਚੌਦਾਂ" to "14", "ਤੇਰਾਂ" to "13", "ਬਾਰਾਂ" to "12",
+            "ਗਿਆਰਾਂ" to "11", "ਦਸ" to "10", "ਨੌਂ" to "9", "ਅੱਠ" to "8",
+            "ਸੱਤ" to "7", "ਛੇ" to "6", "ਪੰਜ" to "5", "ਚਾਰ" to "4",
+            "ਤਿੰਨ" to "3", "ਦੋ" to "2", "ਇੱਕ" to "1"
         )
 
         /**
@@ -163,9 +183,12 @@ class OnDeviceIndicNluEngine : LLMEngine {
         val lower = text.lowercase()
         val normalized = normalizeSpokenNumbers(text)
 
-        // 1. Detect child name and ID across all 18+ seeded children & 5 scripts
+        // 1. Detect child name and ID across all 19 seeded children & 9 scripts
         val matchedChild = childNameAliases.firstOrNull { (_, _, aliases) ->
-            aliases.any { alias -> lower.contains(alias) || text.contains(alias) }
+            aliases.any { alias ->
+                if (alias.all { it.code < 128 }) Regex("(?<![a-z])" + Regex.escape(alias) + "(?![a-z])").containsMatchIn(lower)
+                else text.contains(alias)
+            }
         }
         val detectedName = matchedChild?.second ?: contextChild?.name ?: "Child"
         val detectedId = matchedChild?.first ?: contextChild?.id ?: "child_ravi"
@@ -175,7 +198,7 @@ class OnDeviceIndicNluEngine : LLMEngine {
 
         // 3. Extract height if mentioned
         val heightRegex = Regex(
-            """(\d{2,3}(?:\.\d{1,2})?)\s*(?:cm|cms|centimeters?|సెం\.మీ|సెంటీమీటర్లు|सेमी|ಸೆಂ\.ಮೀ)""",
+            """(\d{2,3}(?:\.\d{1,2})?)\s*(?:cm|cms|centimeters?|సెం\.మీ|సెంటీమీటర్లు|सेमी|ಸೆಂ\.ಮೀ|செ\.மீ|ସେ\.ମି|સે\.મી|ਸੈਂ\.ਮੀ)""",
             RegexOption.IGNORE_CASE
         )
         val heightCm = heightRegex.find(normalized)?.groupValues?.get(1)?.toDoubleOrNull()
@@ -209,10 +232,10 @@ class OnDeviceIndicNluEngine : LLMEngine {
         val devObservations = mutableListOf<String>()
         var targetDomain = DevelopmentDomain.LANGUAGE_COGNITIVE
 
-        if (lower.contains("colour") || lower.contains("color") || text.contains("रंग") || text.contains("రంగు") || text.contains("ಬಣ್ಣ")) {
+        if (lower.contains("colour") || lower.contains("color") || text.contains("रंग") || text.contains("రంగు") || text.contains("ಬಣ್ಣ") || text.contains("வண்ணம்") || text.contains("ରଙ୍ଗ") || text.contains("રંગ") || text.contains("ਰੰਗ")) {
             devObservations.add("Identifies primary colours independently")
         }
-        if (lower.contains("instruction") || lower.contains("help") || text.contains("निर्देश") || text.contains("సూచనలు") || text.contains("సహాయం")) {
+        if (lower.contains("instruction") || lower.contains("help") || text.contains("निर्देश") || text.contains("సూచనలు") || text.contains("సహాయం") || text.contains("வழிகாட்டுதல்") || text.contains("ନିର୍ଦ୍ଦେଶ") || text.contains("સૂચના") || text.contains("ਨਿਰਦੇਸ਼")) {
             devObservations.add("Follows sequential instructions with supportive worker guidance")
         }
         if (lower.contains("block") || lower.contains("stack") || lower.contains("toy") || text.contains("బొమ్మ") || text.contains("పేర్చ") || text.contains("బ్లాక్") || text.contains("खिलौने")) {

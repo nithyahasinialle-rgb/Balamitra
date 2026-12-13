@@ -148,7 +148,8 @@ object UniversalVoiceRouter {
         if (Regex("(?<![a-z])ate(?![a-z])").containsMatchIn(lower) || containsAny(
                 lower,
                 "kg", "kgs", "kilo", "kilos", "kilolu", "weight", "baruvu", "vajan", "vazand", "vajand", "wajan", "bhar", "edai", "ojon",
-                "वेट", "किग्रा", "cm", "height", "ettu", "unchai",
+                "वेट", "किग्रा", "cm", "height", "ettu", "unchai", "lambai", "uyaram", "uchata",
+                "लंबाई", "कद", "उंची", "ఎత్తు", "ಎತ್ತರ", "உயரம்", "ଉଚ୍ଚତା", "ઊંચાઈ", "ਲੰਬਾਈ",
                 "rice", "dal", "egg", "milk", "banana", "khichdi", "roti", "meal", "food",
                 "annam", "pappu", "guddu", "guttu", "gudlu", "paalu", "arati", "tinnadu", "tinnadi", "maatalu", "rangulu",
                 "chawal", "daal", "anda", "doodh", "kela", "khaya", "khayi", "khadha",
