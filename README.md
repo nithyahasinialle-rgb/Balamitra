@@ -38,27 +38,28 @@ We wanted to build something that supports that work rather than adding another 
 | Metric / Capability | Coverage in BALAMITRA |
 | --- | --- |
 | **Field Visits Completed** | **3 Anganwadi centres + 1 government pre-primary school** |
-| **Supported Languages** | **5 languages** (Telugu, Hindi, English, Kannada, Marathi) |
+| **Supported Languages** | **9 languages** (Telugu, Hindi, English, Kannada, Marathi, Tamil, Odia, Gujarati, Punjabi) + Romanized/mixed-script speech |
+| **Unified Voice UX** | **Single-tap Voice FAB** (long-press typing fallback) — opens all 5 tabs, searches records, marks attendance & logs data |
 | **Role-Based Dashboards** | **3 roles** (Anganwadi Worker, Pre-Primary Teacher, Combined Access) |
 | **Age-Wise Child Groups** | **5 categories** (0–6m, 6–12m, 1–3y, 3–6y, 6y+) |
-| **Visual Health Screening Gallery** | **9 Normal vs Refer guides** with automatic PHC/RBSK doctor referral alerts |
+| **Visual Health Screening Gallery** | **9 Normal vs Refer guides** (all 9 languages) with automatic PHC/RBSK doctor referral alerts |
 | **Developmental Domains Tracked** | **5 domains** (Cognitive, Language, Physical/Motor, Social/Emotional, Adaptive) |
-| **Offline-First Local Database** | **15 Room SQLite entities** + conflict-safe sync queue |
-| **Biometric & Government Exports** | On-device facial attendance (consent-gated) + Poshan Tracker CSV export |
+| **Offline-First DB & Outbox Sync** | **15+ Room SQLite entities**, OS `TrafficStats` telemetry, **SHA-256 JSON delta outbox** & **3-tier conflict resolution** |
+| **Attendance & Biometric Privacy** | **Photo-optional** voice/manual attendance + optional `LOCAL_ONLY` encrypted facial attendance with **guardian consent photo** |
+| **Parent Communication & Exports** | 9-language **Explain to Parent** with live Android **TextToSpeech** + WhatsApp/SMS share & ICDS V2.4 **Poshan Tracker CSV** export |
+| **Automated Verification** | **59 JUnit tests across 6 suites** (319 multilingual voice/NLU cases, 81 health gallery checks, 26 edge-case regressions) |
 
 ---
 
 # What BALAMITRA does
 
-## 1. Voice-based observations
+## 1. Unified 9-Language Voice Assistant
 
-Workers can record observations and navigate the app through voice in:
+Workers can record observations, mark attendance, and navigate all tabs (`Today`, `Children`, `Maternal`, `Classroom`, `Insights`) through a single-tap voice button (with long-press typing fallback) in:
 
-**Telugu | Hindi | English | Kannada | Marathi**
+**Telugu | Hindi | English | Kannada | Marathi | Tamil | Odia | Gujarati | Punjabi**
 
-Instead of filling out another form, the worker can describe what she observed naturally.
-
-The voice input is processed and converted into structured information that can be stored against the child's profile and used by the rest of the system.
+Instead of filling out another form, the worker can speak naturally—including mixed-script/Romanized phrases (e.g., *"bacche ka records open keejiye"*, *"eeroju nenem cheyyali"*, *"raju ivalla raledu"*). The on-device NLU engine extracts structured child data (weight, height, meals, milestones) and asks for confirmation before saving to SQLite.
 
 ---
 

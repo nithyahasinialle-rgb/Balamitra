@@ -158,4 +158,33 @@ class MultilingualAndSyncUpgradeTest {
         assertTrue(galleryCmd is VoiceCommandResult.OpenHealthGallery)
         assertTrue((galleryCmd as VoiceCommandResult.OpenHealthGallery).spokenReply.isNotBlank())
     }
+
+    @Test
+    fun allFiveTabsOpenIndependentlyAcrossIndicAndRomanizedSpeech() {
+        val allChildren = SeedData.children + ExtendedSeedData.extraAgeCategoryChildren
+        val cases = listOf(
+            Triple(Language.HINDI, "bacche ka records open keejiye", "CHILDREN"),
+            Triple(Language.HINDI, "mathru evam shishyu records open keejiye", "MATERNAL"),
+            Triple(Language.HINDI, "aaj mujhe kya karna hai?", "TODAY"),
+            Triple(Language.TELUGU, "eeroju nenem cheyyali", "TODAY"),
+            Triple(Language.TELUGU, "వివరాలు చూపించు", "INSIGHTS"),
+            Triple(Language.TAMIL, "வகுப்பறை திற", "CLASSROOM"),
+            Triple(Language.KANNADA, "ತಾಯಿ ಆರೈಕೆ ತೆರೆಯಿರಿ", "MATERNAL"),
+            Triple(Language.MARATHI, "मुले नोंदणी उघडा", "CHILDREN"),
+            Triple(Language.ODIA, "ଆଜିର କାମ", "TODAY"),
+            Triple(Language.GUJARATI, "વિશ્લેષણ બતાવો", "INSIGHTS"),
+            Triple(Language.PUNJABI, "ਬੱਚੇ ਦਿਖਾਓ", "CHILDREN")
+        )
+        cases.forEach { (lang, text, expectedDest) ->
+            val res = UniversalVoiceRouter.route(
+                utterance = text,
+                lang = lang,
+                children = allChildren,
+                pregnantWomen = ExtendedSeedData.pregnantWomen,
+                postnatalWomen = ExtendedSeedData.postnatalWomen
+            )
+            assertTrue("Expected Navigate($expectedDest) for [$lang] '$text', got $res", res is VoiceCommandResult.Navigate)
+            assertEquals(expectedDest, (res as VoiceCommandResult.Navigate).destination)
+        }
+    }
 }

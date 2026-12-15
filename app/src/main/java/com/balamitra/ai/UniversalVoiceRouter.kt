@@ -524,7 +524,7 @@ object UniversalVoiceRouter {
         }
 
         // 7. Navigation Commands (includes Romanized regional words)
-        if (Regex("(?<![a-z])(?:anc|pnc)(?![a-z])").containsMatchIn(lower) || containsAny(lower, "pregnant", "postnatal", "maternal", "garbhini", "garbhavati", "garodar", "balinta", "prasuta", "గర్భిణి", "గర్భవతి", "బాలింత", "मातृ", "गर्भवती", "ಗರ್ಭಿಣಿ", "गरोदर", "கர்ப்பிணி", "ଗର୍ଭବତୀ", "ગર્ભવતી", "ਗਰਭਵਤੀ")) {
+        if (Regex("(?<![a-z])(?:anc|pnc)(?![a-z])").containsMatchIn(lower) || containsAny(lower, "pregnant", "postnatal", "maternal", "matru", "mathru", "maatu", "shishu", "shishyu", "garbhini", "garbhavati", "garodar", "balinta", "prasuta", "mahila", "mother", "తల్లి", "మాతృ", "గర్భిణి", "గర్భవతి", "బాలింత", "मातृ", "माता", "गर्भवती", "शिशु", "प्रसूति", "ತಾಯಿ", "ಗರ್ಭಿಣಿ", "ಬಾಣಂತಿ", "आई", "गरोदर", "प्रसूती", "தாய்", "கர்ப்பிணி", "பிரசவம்", "ମାତୃ", "ଗର୍ଭବତୀ", "ପ୍ରସୂତି", "માતૃ", "ગર્ભવતી", "પ્રસૂતિ", "ਮਾਤਾ", "ਗਰਭਵਤੀ", "ਜਣੇਪਾ")) {
             return VoiceCommandResult.Navigate(
                 "MATERNAL",
                 reply(
@@ -541,7 +541,7 @@ object UniversalVoiceRouter {
                 )
             )
         }
-        if (containsAny(lower, "classroom", "teacher", "face", "taragati", "kaksha", "తరగతి", "ముఖ", "कक्षा", "फेस", "ತರಗತಿ", "ವರ್ಗ", "ಮುಖ", "वर्ग", "चेहरा", "வகுப்பு", "வகுப்பறை", "ଶ୍ରେଣୀ", "વર્ગ", "ਕਲਾਸ", "ਜਮਾਤ")) {
+        if (containsAny(lower, "classroom", "teacher", "face", "taragati", "kaksha", "varga", "jamaat", "shreni", "తరగతి", "ముఖ", "టీచర్", "कक्षा", "फेस", "चेहरा", "शिक्षक", "ತರಗತಿ", "ವರ್ಗ", "ಮುಖ", "वर्ग", "चेहरा", "வகுப்பு", "வகுப்பறை", "ஆசிரியர்", "ଶ୍ରେଣୀ", "ମୁହଁ", "વર્ગ", "ચહેરો", "ਕਲਾਸ", "ਜਮਾਤ", "ਚਿਹਰਾ")) {
             return VoiceCommandResult.Navigate(
                 "CLASSROOM",
                 reply(
@@ -558,7 +558,7 @@ object UniversalVoiceRouter {
                 )
             )
         }
-        if (containsAny(lower, "children", "kids", "register", "pillalu", "bacche", "bachche", "makkalu", "mule", "పిల్లలు", "बच्चे", "ಮಕ್ಕಳು", "मुले", "குழந்தைகள்", "ପିଲାମାନେ", "બાળકો", "ਬੱਚੇ")) {
+        if (containsAny(lower, "children", "kids", "register", "pillalu", "bacche", "bachche", "bacho", "bachon", "bacchon", "balak", "makkalu", "mule", "mulanchi", "kuzhandai", "pilamane", "balako", "పిల్లలు", "పిల్లల", "బాలలు", "बच्चे", "बच्चों", "बालक", "ಮಕ್ಕಳು", "ಮಕ್ಕಳ", "मुले", "मुलांची", "बाल", "குழந்தைகள்", "குழந்தை", "ପିଲାମାନେ", "ଶିଶୁ", "બાળકો", "ਬੱਚੇ", "ਬੱਚਿਆਂ")) {
             return VoiceCommandResult.Navigate(
                 "CHILDREN",
                 reply(
@@ -575,7 +575,7 @@ object UniversalVoiceRouter {
                 )
             )
         }
-        if (containsAny(lower, "insight", "dashboard", "analytics", "visleshana", "విశ్లేషణ", "विश्लेषण", "ವಿಶ್ಲೇಷಣೆ", "தகவல்கள்", "ତଥ୍ୟ", "વિશ્લેષણ", "ਵਿਸ਼ਲੇਸ਼ਣ")) {
+        if (containsAny(lower, "insight", "dashboard", "analytics", "vivaralu", "visleshana", "vishleshan", "antardrishti", "vivaran", "వివరాలు", "విశ్లేషణ", "నివేదిక", "अंतर्दृष्टि", "विश्लेषण", "रिपोर्ट", "ವಿಶ್ಲೇಷಣೆ", "ವರದಿ", "माहिती", "अहवाल", "தகவல்கள்", "அறிக்கை", "ତଥ୍ୟ", "ବିଶ୍ଳେଷଣ", "વિશ્લેષણ", "ਅੰਕੜੇ", "ਵਿਸ਼ਲੇਸ਼ਣ")) {
             return VoiceCommandResult.Navigate(
                 "INSIGHTS",
                 reply(
@@ -592,7 +592,7 @@ object UniversalVoiceRouter {
                 )
             )
         }
-        if (containsAny(lower, "today", "home", "nedu", "aaj", "indru", "నేడు", "ఈరోజు పని", "నేటి పని", "आज", "आजचे काम", "ಇಂದು", "ಇಂದಿನ ಕೆಲಸ", "ಇಂದಿನ ಕಾರ್ಯ", "இன்று", "இன்றைய வேலை", "இன்றைய பணி", "ଆଜି", "ଆଜିର କାମ", "આજ", "આજનું કામ", "ਅੱਜ", "ਅੱਜ ਦਾ ਕੰਮ")) {
+        if (containsAny(lower, "today", "home", "nedu", "aaj", "eroju", "eeroju", "ee roju", "indru", "indu", "aaji", "aaje", "ajj", "kya karna", "nenem cheyyali", "emi cheyyali", "kya kaam", "నేడు", "ఈరోజు", "నేటి", "ఏం చేయాలి", "आज", "आजचे", "क्या करना", "काम", "ಇಂದು", "ಇಂದಿನ", "ಏನು ಮಾಡಬೇಕು", "ಕೆಲಸ", "काय करायचे", "இன்று", "இன்றைய", "என்ன செய்ய", "ଆଜି", "ଆଜିର", "କଣ କରିବାକୁ", "આજ", "આજે", "શું કરવું", "ਅੱਜ", "ਕੀ ਕਰਨਾ", "ਕੰਮ")) {
             return VoiceCommandResult.Navigate(
                 "TODAY",
                 reply(
